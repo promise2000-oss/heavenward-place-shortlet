@@ -25,10 +25,10 @@ export const SITE = {
     hours: 'Reservations & concierge: Monday – Saturday, 8:00 AM – 8:00 PM (WAT). Emergency line available to guests in residence.',
   },
   social: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/heavenwardplace' },
-    { label: 'Instagram', href: 'https://www.instagram.com/heavenwardplace' },
-    { label: 'X', href: 'https://x.com/heavenwardplace' },
-    { label: 'Facebook', href: 'https://www.facebook.com/heavenwardplace' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/heavenward-place' },
+    // { label: 'Instagram', href: 'https://www.instagram.com/heavenwardplace' },
+    // { label: 'X', href: 'https://x.com/heavenwardplace' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61594527231227' },
   ],
 } as const;
 
