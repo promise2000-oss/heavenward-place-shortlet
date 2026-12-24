@@ -5,16 +5,16 @@ import { InsightsBrowser } from '@/components/insights/InsightsBrowser';
 import { insightPosts, insightCategories } from '@/data/insights';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Insights',
+  title: 'Insights — Corporate Housing & Lagos Accommodation Guides',
   path: '/insights',
   description:
-    'Hospitality, corporate housing, business opportunities, investment education, market insights, real estate and business lifestyle from Heavenward Place.',
+    'Practical guides from Heavenward Place on corporate housing in Lagos, relocating a team, shortlet and serviced accommodation, and business opportunity due diligence.',
   keywords: [
-    'corporate housing articles',
+    'corporate housing Lagos guide',
+    'shortlet versus serviced apartments',
+    'business travel accommodation Lagos',
     'investment education Nigeria',
     'due diligence guide',
-    'Lagos real estate market',
-    'business lifestyle Nigeria',
   ],
 });
 

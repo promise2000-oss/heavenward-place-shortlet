@@ -9,7 +9,7 @@ import { RichContent, ArticleCard, slugify } from '@/components/insights/RichCon
 import { Container, Badge } from '@/components/ui/primitives';
 
 export function generateStaticParams() {
-  return insightPosts.map((p) => ({ slug: p.slug }));
+  return insightPosts.filter((p) => p.status === 'PUBLISHED').map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -88,7 +88,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                 <li className="text-[#FF9800]" aria-hidden="true">
                   /
                 </li>
-                <li className="text-white/90">{categoryLabel.toUpperCase()}</li>
+                <li className="text-white/90">{post.title.toUpperCase()}</li>
               </ol>
             </nav>
 

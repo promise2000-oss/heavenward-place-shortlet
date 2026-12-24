@@ -57,23 +57,24 @@ export function Hero() {
             >
               <Logo variant="light" height={46} href={null} className="mb-10" />
 
-              <p className="eyebrow text-[#FF9800]">— Premium Corporate Housing · Lagos</p>
+              <p className="eyebrow text-[#FF9800]">
+                — Official Website · Luxury Shortlets &amp; Corporate Housing · Lagos
+              </p>
 
               <h1
                 id="hero-heading"
                 className="mt-7 text-balance font-display text-[2.6rem] leading-[0.94] text-white sm:text-6xl lg:text-[4.5rem]"
               >
-                Stay.
+                Heavenward Place
                 <br />
-                Experience.
-                <br />
-                <span className="text-[#FF9800]">Explore Opportunities.</span>
+                <span className="text-[#FF9800]">Lagos Shortlets</span>
               </h1>
 
               <p className="mt-8 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-slate-200 sm:text-[1.15rem]">
-                Secure, serviced residences for corporate clients, business travellers,
-                expatriates and individuals — and a curated introduction to selected business
-                and investment opportunities across six categories.
+                The official Heavenward Place website for luxury shortlet apartments, serviced
+                apartments and executive accommodation in Lagos — for corporate clients,
+                business travellers, expatriates and individuals. Stay. Experience. Explore
+                Opportunities.
               </p>
 
               <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">

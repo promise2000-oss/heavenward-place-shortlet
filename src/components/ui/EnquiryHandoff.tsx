@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { SITE } from '@/data/site';
+import { track } from '@/lib/analytics';
 import { CheckCircleIcon, MailIcon, PhoneIcon } from '@/components/ui/icons';
 
 /**
@@ -119,7 +120,10 @@ export function EnquiryHandoff({
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <a
           href={mailtoHref(subject, body)}
-          onClick={() => setSent(true)}
+          onClick={() => {
+            setSent(true);
+            track('email_enquiry', { source: 'handoff' });
+          }}
           className="inline-flex items-center justify-center gap-2.5 border border-[#FF9800] bg-[#FF9800] px-7 py-3.5 font-label text-[10.5px] tracking-[0.2em] text-black transition-colors duration-400 hover:bg-transparent hover:text-[#FF9800]"
         >
           <MailIcon className="h-4 w-4" />
@@ -127,7 +131,10 @@ export function EnquiryHandoff({
         </a>
         <a
           href={whatsappHref(body)}
-          onClick={() => setSent(true)}
+          onClick={() => {
+            setSent(true);
+            track('whatsapp_enquiry', { source: 'handoff' });
+          }}
           className="inline-flex items-center justify-center gap-2.5 border border-black px-7 py-3.5 font-label text-[10.5px] tracking-[0.2em] text-black transition-colors duration-400 hover:bg-black hover:text-white"
         >
           SEND ON WHATSAPP

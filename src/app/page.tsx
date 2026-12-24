@@ -21,14 +21,16 @@ export const metadata: Metadata = buildMetadata({
   path: '/',
   title: undefined,
   description:
-    'Heavenward Place provides premium corporate housing and serviced shortlet apartments in Lagos for corporate clients, business travellers, expatriates and individuals — and introduces selected business and investment opportunities across six categories.',
+    'Heavenward Place is the official website for luxury shortlet apartments, serviced apartments and corporate housing in Lagos, Nigeria. Executive and extended-stay accommodation for business travellers, corporate clients and individuals.',
   keywords: [
-    'corporate housing Lagos',
+    'Heavenward Place',
+    'Heavenward Place shortlet',
+    'Heavenward Place Lagos',
+    'luxury shortlet apartments Lagos',
     'serviced apartments Lagos',
-    'shortlet accommodation Nigeria',
-    'executive apartments Victoria Island',
-    'long stay accommodation Lagos',
-    'business travel accommodation Nigeria',
+    'corporate accommodation Lagos',
+    'executive apartments Lagos',
+    'extended stay accommodation Lagos',
   ],
 });
 
@@ -53,8 +55,6 @@ export default function HomePage() {
     imageCount: property.images.length,
     amenities: property.amenities,
     minStayNights: property.minStayNights,
-    rating: property.rating,
-    reviewCount: property.reviewCount,
     isFeatured: property.isFeatured,
     // Signed-out visitors see the Hospitality rate — the primary offer.
     displayPrice: displayNightly(property, 'HOSPITALITY'),

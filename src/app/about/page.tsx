@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import { buildMetadata } from '@/lib/seo';
 import { Container, Section, SectionHeading, Badge } from '@/components/ui/primitives';
 import { Reveal, Stagger, StaggerItem, Parallax } from '@/components/motion/Motion';
 import { BUSINESS_SERVICES } from '@/data/site';
@@ -11,15 +11,16 @@ import { ArrowRight } from '@/components/ui/primitives';
 import { PageHeader } from '@/components/layout/PageHeader';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About Heavenward Place',
+  title: 'About — Corporate Housing & Shortlets in Lagos',
   path: '/about',
   description:
-    'Who we are, our vision and mission, our hospitality services, and how the Business & Investment opportunity concept works. Elegant, modern, trustworthy, welcoming.',
+    'Learn about Heavenward Place, a Lagos shortlet and corporate housing brand offering serviced apartments, executive accommodation and concierge services for business and leisure stays.',
   keywords: [
     'about Heavenward Place',
+    'Heavenward Place Lagos',
     'corporate housing company Lagos',
+    'luxury shortlet apartments Lagos',
     'premium serviced apartments Nigeria',
-    'business opportunity discovery Nigeria',
   ],
 });
 
@@ -397,17 +398,6 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbJsonLd([
-              { name: 'Home', url: '/' },
-              { name: 'About', url: '/about' },
-            ]),
-          ),
-        }}
-      />
     </>
   );
 }

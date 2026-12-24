@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/primitives';
 import { formatNaira } from '@/lib/money';
 import { quoteFromRate, type PriceQuote } from '@/lib/quote';
 import { checkAvailability, type DateBlock } from '@/lib/availability';
-import { CheckCircleIcon, StarIcon } from '@/components/ui/icons';
+import { CheckCircleIcon } from '@/components/ui/icons';
 import { track } from '@/lib/analytics';
 import type { Property } from '@/data/types';
 
@@ -97,11 +97,6 @@ export function BookingCard({
               <p className="mt-1.5 font-display text-3xl text-black">{formatNaira(displayPrice)}</p>
               <p className="mt-1 text-[0.78rem] text-slate-500">per night</p>
             </div>
-            <span className="flex items-center gap-1.5">
-              <StarIcon className="h-4 w-4 text-[#FF9800]" />
-              <span className="text-[0.85rem] font-bold text-black">{property.rating.toFixed(1)}</span>
-              <span className="text-[0.75rem] text-slate-500">({property.reviewCount})</span>
-            </span>
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-px border border-slate-200 bg-slate-200">

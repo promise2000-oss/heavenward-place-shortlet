@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { buildMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import { buildMetadata, breadcrumbJsonLd, propertyJsonLd } from '@/lib/seo';
 import { displayNightly, indicativeWeeklyTotals } from '@/lib/pricing';
 import { findPropertyBySlug, listProperties } from '@/lib/catalog';
 import { AVAILABILITY_BLOCKS } from '@/data/blocks';
@@ -18,7 +18,6 @@ import {
   PinIcon,
   ShieldIcon,
   SparkleIcon,
-  StarIcon,
   UsersIcon,
   WifiIcon,
 } from '@/components/ui/icons';
@@ -39,15 +38,17 @@ export async function generateMetadata({
   const property = findPropertyBySlug(slug);
   if (!property) return buildMetadata({ title: 'Residence not found', path: `/stay/${slug}`, noIndex: true });
 
+  const sizeLabel = property.bedrooms === 0 ? 'Studio' : `${property.bedrooms}-bedroom`;
   return buildMetadata({
-    title: `${property.name} — ${property.bedrooms || 'Studio'} ${property.bedrooms === 1 ? 'bedroom' : 'bedrooms'} in ${property.area}`,
+    title: `${property.name} — ${sizeLabel} ${property.type} in ${property.area}, Lagos`,
     path: `/stay/${property.slug}`,
-    description: property.shortDescription,
-    image: property.images[0]?.url,
+    description: `${property.shortDescription} ${sizeLabel}, ${property.bathrooms} bathroom${property.bathrooms === 1 ? '' : 's'}, up to ${property.maxGuests} guests in ${property.area}, Lagos. Published nightly rate and live availability.`,
+    image: property.images.find((i) => i.isCover)?.url ?? property.images[0]?.url,
     keywords: [
-      `${property.type} ${property.area}`,
-      `serviced apartment ${property.area} Lagos`,
-      `${property.bedrooms} bedroom shortlet Lagos`,
+      `${property.type.toLowerCase()} ${property.area.toLowerCase()}`,
+      `shortlet apartments ${property.area.toLowerCase()} Lagos`,
+      `serviced apartments ${property.area.toLowerCase()} Lagos`,
+      `${property.bedrooms || 'studio'} bedroom accommodation Lagos`,
     ],
   });
 }
@@ -123,11 +124,6 @@ export default async function PropertyPage({
             </h1>
 
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9rem] text-slate-600">
-              <span className="flex items-center gap-1.5">
-                <StarIcon className="h-4 w-4 text-[#FF9800]" />
-                <strong className="font-bold text-black">{property.rating.toFixed(1)}</strong>
-                ({property.reviewCount} reviews)
-              </span>
               <span className="flex items-center gap-1.5">
                 <PinIcon className="h-4 w-4 text-[#FF9800]" />
                 {property.area}, {property.city}
@@ -371,10 +367,31 @@ export default async function PropertyPage({
               </Link>
               .
             </p>
+            <p className="flex items-center gap-2.5 text-[0.88rem] text-slate-600">
+              <SparkleIcon className="h-4 w-4 text-[#FF9800]" />
+              Comparing options?{' '}
+              <Link href="/stay" className="link-underline-hover font-semibold text-black">
+                Browse all Heavenward Place residences in Lagos
+              </Link>
+              , or read our{' '}
+              <Link
+                href="/insights/what-corporate-housing-should-solve-for-a-relocating-team"
+                className="link-underline-hover font-semibold text-black"
+              >
+                corporate housing checklist
+              </Link>
+              .
+            </p>
           </div>
         </Container>
       </Section>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(propertyJsonLd(property, displayPrice)),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DURATION, EASE } from '@/components/motion/Motion';
 import { Badge } from '@/components/ui/primitives';
-import { BathIcon, BedIcon, PinIcon, StarIcon, UsersIcon } from '@/components/ui/icons';
+import { BathIcon, BedIcon, PinIcon, UsersIcon } from '@/components/ui/icons';
 import { formatNaira } from '@/lib/money';
 import { track } from '@/lib/analytics';
 
@@ -23,8 +23,6 @@ export interface PropertyCardData {
   imageCount: number;
   amenities: string[];
   minStayNights: number;
-  rating: number;
-  reviewCount: number;
   isFeatured: boolean;
   displayPrice: number;
   weekly: { total: number; discount: string };
@@ -94,13 +92,6 @@ export function PropertyCard({
           <div className="flex items-center justify-between gap-3">
             <span className="font-label text-[9px] tracking-[0.26em] text-[#e08600]">
               {property.type.toUpperCase()}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <StarIcon className="h-3.5 w-3.5 text-[#FF9800]" />
-              <span className="text-[0.8rem] font-bold text-black">
-                {property.rating.toFixed(1)}
-              </span>
-              <span className="text-[0.75rem] text-slate-500">({property.reviewCount})</span>
             </span>
           </div>
 

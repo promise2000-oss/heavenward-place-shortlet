@@ -24,10 +24,10 @@ availability calendar and the search all run in the visitor's browser.
 | Enquiry category inheritance, acknowledgement, Office Visit / Apartment next steps | Complete |
 | Booking request flow (dates → details → hand-off) | Complete |
 | Contact, concierge, interest, assisted search | Complete — all hand off to the guest |
-| SEO: static metadata, sitemap, robots, JSON-LD, OG image | Complete |
+| SEO: brand-focused metadata, canonical config, sitemap, robots, JSON-LD, OG image | Complete (production domain env required) |
 | Security headers (CSP, HSTS, frame, referrer, permissions) | Complete |
 | Seed content: 6 residences, 6 categories, articles, legal pages | Complete |
-| Automated tests | 273 unit + 142 end-to-end assertions |
+| Automated tests | 297 unit + 255 end-to-end assertions |
 | Server, database, API, auth, payments, admin console | **Removed — by design** |
 | Rendering | Fully static, except `/book/[slug]` |
 
@@ -44,8 +44,8 @@ Open <http://localhost:3000>. No environment variables, no database, no API keys
 and no external services. The whole site runs from seed data.
 
 ```bash
-npm test          # 273 unit tests
-npm run verify    # 142 end-to-end assertions against a running server
+npm test          # 297 unit tests
+npm run verify    # 255 end-to-end assertions against a running server
 npm run typecheck
 npm run lint
 ```
@@ -125,7 +125,7 @@ The copy says exactly this rather than implying an enquiry was logged.
 | **Admin console** | Inherently a backend tool. Its content is seed data in `src/data/`, ready to be edited there. |
 | **Curated signed links** | A signed, expiring token needs a secret on a server. An unsigned query parameter would be trivially forged, so the site publishes one rate and the partner rate list openly. |
 | **Server-side disclaimer logging** | The acknowledgement is stored in the guest's own `localStorage`, keyed by version. The panel says plainly that we do not receive it and keep no record, instead of implying a compliance trail that does not exist. |
-| **Analytics** | `track()` is a no-op. The call sites stay, so wiring a real provider is a one-function change. |
+| **Analytics** | Disabled by default. Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` to activate GA4 via `src/components/analytics/Analytics.tsx`; all existing `track()` call sites forward events. |
 
 ---
 
@@ -258,7 +258,7 @@ must exist on disk.
 |---|---|
 | Content-Security-Policy, HSTS, `X-Frame-Options: DENY`, nosniff, Referrer-Policy, Permissions-Policy | `src/lib/security/headers.ts` via `next.config.ts` |
 | `poweredByHeader: false` | `next.config.ts` |
-| No third-party scripts, no analytics, no cookies set by JavaScript | — |
+| No third-party scripts or cookies by default; optional GA4 loads only when a measurement ID is configured | `src/components/analytics/Analytics.tsx`, `src/lib/security/headers.ts` |
 | `power` CSP denies camera, microphone, geolocation and payment | `headers.ts` |
 | Prohibited-claims scan over all customer-facing copy | `lib/copy-guard.ts` |
 
@@ -274,8 +274,8 @@ nothing, so it has nothing to leak.**
 ## Testing
 
 ```bash
-npm test          # 273 unit tests
-npm run verify    # 142 end-to-end assertions
+npm test          # 297 unit tests
+npm run verify    # 255 end-to-end assertions
 npm run typecheck
 npm run lint      # 0 errors
 ```
@@ -302,13 +302,16 @@ npm run verify               # in another
 
 ## Environment
 
-Everything has a working default; nothing is required.
+Everything runs without a `.env` locally, but **one variable is required for a production deploy**: `NEXT_PUBLIC_SITE_URL`.
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_APP_URL` | Absolute site URL for metadata, sitemap, robots |
+| `NEXT_PUBLIC_SITE_URL` | **Required in production.** Confirmed official origin driving canonicals, sitemap, robots, Open Graph, Twitter and JSON-LD. Never use a preview or localhost URL here. |
+| `NEXT_PUBLIC_APP_URL` | Legacy alias for `NEXT_PUBLIC_SITE_URL` |
 | `NEXT_PUBLIC_SUPPORT_PHONE` / `_EMAIL` / `_WHATSAPP` | Contact details, and the hand-off targets |
-| `NEXT_PUBLIC_ANALYTICS_ID` | Reserved; analytics is currently a no-op |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Public GA4 measurement ID (`G-…`). Leaving it blank keeps analytics disabled. |
+
+See [SEO.md](./SEO.md) for the SEO configuration, Google Search Console, Google Business Profile and monitoring guides.
 
 **The build has no network dependency.** That is deliberate — see
 [Why the webfonts are vendored](#why-the-webfonts-are-vendored).
@@ -319,7 +322,7 @@ Everything has a working default; nothing is required.
 
 Any static host. `npm run build` produces a self-contained `.next` output.
 
-- **Vercel** — zero config. Set `NEXT_PUBLIC_APP_URL` to the production origin.
+- **Vercel** — set `NEXT_PUBLIC_SITE_URL` to the official production origin at build time.
 - **Nginx / S3+CloudFront / Netlify** — `npm run build`, then serve `.next`
   with the Node server (`npm start`) or export the static assets.
 - Security headers are emitted at build time, so a CDN needs no extra config.

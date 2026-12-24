@@ -81,8 +81,6 @@ export interface Property {
   isActive: boolean;
   isFeatured: boolean;
   serviceEligible: boolean;
-  rating: number;
-  reviewCount: number;
 }
 
 export interface OpportunityCategory {

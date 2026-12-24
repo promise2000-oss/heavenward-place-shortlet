@@ -5,15 +5,18 @@
  * navigation so nothing is hard-coded in a page.
  */
 
+import { SITE_URL } from '@/lib/site-url';
+
 export const SITE = {
   name: 'Heavenward Place',
   shortName: 'Heavenward',
   legalName: 'Heavenward Place',
-  url: process.env.NEXT_PUBLIC_APP_URL ?? 'https://heavenward-place.vercel.app',
+  url: SITE_URL,
   tagline: 'More Than A Place, It’s A Higher Calling.',
   direction: 'Stay. Experience. Explore Opportunities.',
+  homepageTitle: 'Heavenward Place — Luxury Shortlet & Serviced Apartments in Lagos',
   description:
-    'Heavenward Place provides premium corporate housing and shortlet apartments for corporate clients, business travellers, expatriates and individuals — and introduces selected business and investment opportunities across six categories.',
+    'Heavenward Place is a Lagos shortlet and serviced apartment brand offering luxury shortlet apartments, corporate housing and executive accommodation for business travellers, corporate clients, expatriates and individuals — alongside a curated introduction to selected business and investment opportunities.',
   locale: 'en_NG',
   twitter: '@heavenwardplace',
   contact: {

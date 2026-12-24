@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { organizationJsonLd } from '@/lib/seo';
+import { absoluteUrl, organizationJsonLd } from '@/lib/seo';
+import { Analytics } from '@/components/analytics/Analytics';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SITE } from '@/data/site';
@@ -8,7 +9,7 @@ import { SITE } from '@/data/site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.direction}`,
+    default: SITE.homepageTitle,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -27,6 +28,23 @@ export const metadata: Metadata = {
   },
   category: 'travel',
   alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: absoluteUrl('/'),
+    title: SITE.homepageTitle,
+    description: SITE.description,
+    siteName: SITE.name,
+    locale: SITE.locale,
+    images: [
+      { url: absoluteUrl('/opengraph-image'), width: 1200, height: 630, alt: SITE.homepageTitle },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE.homepageTitle,
+    description: SITE.description,
+    images: [absoluteUrl('/opengraph-image')],
+  },
 };
 
 export const viewport: Viewport = {
@@ -50,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      */
     <html lang="en-NG" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-screen bg-white antialiased">
+        <Analytics />
         <script
           type="application/ld+json"
           // Structured data is a static, first-party constant.

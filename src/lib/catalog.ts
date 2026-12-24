@@ -23,7 +23,7 @@ export interface PropertyFilter {
   minStayNights?: number;
   amenities?: string[];
   query?: string;
-  sort?: 'featured' | 'price_asc' | 'price_desc' | 'rating';
+  sort?: 'featured' | 'price_asc' | 'price_desc';
 }
 
 export function listProperties(filter: PropertyFilter = {}): Property[] {
@@ -60,9 +60,6 @@ export function listProperties(filter: PropertyFilter = {}): Property[] {
       break;
     case 'price_desc':
       sorted.sort((a, b) => b.baseNightlyPrice - a.baseNightlyPrice);
-      break;
-    case 'rating':
-      sorted.sort((a, b) => b.rating - a.rating);
       break;
     default:
       break;

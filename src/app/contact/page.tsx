@@ -8,15 +8,16 @@ import { FAQS } from '@/data/faqs';
 import { Accordion } from '@/components/ui/overlay';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Contact',
+  title: 'Contact & Booking Enquiries — Lagos Accommodation',
   path: '/contact',
   description:
-    'Speak to Heavenward Place about serviced accommodation in Lagos, concierge services, or selected business and investment opportunities. Phone, email, WhatsApp and contact form.',
+    'Contact Heavenward Place to enquire about shortlet apartments, serviced accommodation, extended stays or concierge services in Lagos. Call, email, WhatsApp or send an enquiry.',
   keywords: [
+    'Heavenward Place booking',
     'contact Heavenward Place',
+    'shortlet enquiry Lagos',
     'corporate housing enquiry Lagos',
     'serviced apartment enquiry',
-    'opportunity enquiry Nigeria',
   ],
 });
 

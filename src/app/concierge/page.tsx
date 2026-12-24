@@ -10,10 +10,10 @@ import { CarIcon as CarAlt, ChefIcon as ChefAlt } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Concierge',
+  title: 'Concierge & Extended-Stay Services in Lagos',
   path: '/concierge',
   description:
-    'Airport pickup, premium private chef, housekeeping, chauffeur hire and technical support for your Heavenward Place stay. Request during booking or after check-in.',
+    'Airport pickup, private chef, housekeeping, chauffeur hire and in-apartment support for Heavenward Place shortlet and corporate stays in Lagos, including 7+ night complimentary benefits.',
   keywords: [
     'concierge services Lagos',
     'airport pickup Lagos',

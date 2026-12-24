@@ -8,17 +8,19 @@ import type { PropertyCardData } from '@/components/stay/PropertyCard';
 import { CONCIERGE_SERVICES } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Stay With Us',
+  title: 'Luxury Shortlet & Serviced Apartments in Lagos',
   path: '/stay',
   description:
-    'Browse and filter premium serviced apartments in Lagos. Live availability, published nightly rates, housekeeping, airport pickup and private chef included.',
+    'Explore Heavenward Place shortlet apartments, serviced apartments, executive suites and corporate accommodation in Lagos — Victoria Island, Ikoyi, Lekki Phase 1, Ikeja and Italoh. Published nightly rates in NGN.',
   keywords: [
+    'shortlet apartments Lagos',
+    'luxury shortlet apartments Lagos',
     'serviced apartments Lagos',
-    'corporate housing Lagos',
-    'shortlet apartments Nigeria',
-    'Victoria Island apartments',
-    'Ikeja serviced apartment',
-    'Lekki penthouse',
+    'furnished apartments for rent Lagos',
+    'corporate accommodation Lagos',
+    'executive apartments Lagos',
+    'short-term apartment rentals Lagos',
+    'long stay accommodation Lagos',
   ],
 });
 
@@ -69,8 +71,6 @@ export default async function StayPage({
     imageCount: property.images.length,
     amenities: property.amenities,
     minStayNights: property.minStayNights,
-    rating: property.rating,
-    reviewCount: property.reviewCount,
     isFeatured: property.isFeatured,
     displayPrice: displayNightly(property, 'HOSPITALITY'),
     weekly: {

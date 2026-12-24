@@ -113,9 +113,6 @@ export function StayBrowser({
       case 'price_high':
         sorted.sort((a, b) => b.displayPrice - a.displayPrice);
         break;
-      case 'rating':
-        sorted.sort((a, b) => b.rating - a.rating);
-        break;
       default:
         break;
     }

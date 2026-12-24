@@ -3,7 +3,8 @@ import type { Property } from './types';
 /**
  * Seed inventory — 6 sample apartments with varied bedrooms, areas and prices.
  * Photography is tasteful placeholder imagery from Unsplash until the real
- * property library is supplied.
+ * property library is supplied. Guest ratings and review counts are deliberately
+ * absent: verified reviews must come from the business owner before publication.
  */
 export const properties: Property[] = [
   {
@@ -114,8 +115,6 @@ export const properties: Property[] = [
     isActive: true,
     isFeatured: true,
     serviceEligible: true,
-    rating: 4.9,
-    reviewCount: 128,
   },
   {
     id: 'prop_mariner',
@@ -233,8 +232,6 @@ export const properties: Property[] = [
     isActive: true,
     isFeatured: true,
     serviceEligible: true,
-    rating: 4.9,
-    reviewCount: 96,
   },
   {
     id: 'prop_meridian',
@@ -354,8 +351,6 @@ export const properties: Property[] = [
     isActive: true,
     isFeatured: true,
     serviceEligible: true,
-    rating: 5.0,
-    reviewCount: 41,
   },
   {
     id: 'prop_courtyard',
@@ -446,8 +441,6 @@ export const properties: Property[] = [
     isActive: true,
     isFeatured: true,
     serviceEligible: true,
-    rating: 4.7,
-    reviewCount: 212,
   },
   {
     id: 'prop_orchard',
@@ -560,8 +553,6 @@ export const properties: Property[] = [
     isActive: true,
     isFeatured: false,
     serviceEligible: true,
-    rating: 4.8,
-    reviewCount: 74,
   },
   {
     id: 'prop_palmgrove',
@@ -678,8 +669,6 @@ export const properties: Property[] = [
     isActive: true,
     isFeatured: true,
     serviceEligible: true,
-    rating: 4.9,
-    reviewCount: 33,
   },
 ];
 

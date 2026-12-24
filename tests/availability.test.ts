@@ -347,6 +347,7 @@ describe('no backend', () => {
       '/opportunities/agro-real-estate', '/opportunities/rental-income-property',
       '/opportunities/precious-metals', '/opportunities/precious-stones',
       '/opportunities/joint-venture', '/opportunities/distribution-income',
+      '/insights/what-corporate-housing-should-solve-for-a-relocating-team',
     ];
     known.forEach((r) => routes.add(r));
 

@@ -11,6 +11,20 @@
  * of which this site uses.
  */
 export function createSecurityHeaders() {
+  /*
+   * Analytics origins are added only when a GA4 measurement ID is configured,
+   * so the default static build keeps its strict zero-third-party policy.
+   */
+  const gaConfigured = Boolean(
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ||
+      process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim(),
+  );
+  const gaScript = gaConfigured ? ' https://www.googletagmanager.com' : '';
+  const gaConnect = gaConfigured
+    ? ' https://www.google-analytics.com https://www.googletagmanager.com'
+    : '';
+  const gaImage = gaConfigured ? ' https://www.google-analytics.com' : '';
+
   return [
     {
       source: '/:path*',
@@ -29,12 +43,12 @@ export function createSecurityHeaders() {
           value: [
             "default-src 'self'",
             // Next.js injects inline bootstrap; styles carry inline custom properties.
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            `script-src 'self' 'unsafe-inline' 'unsafe-eval'${gaScript}`,
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' data: https://fonts.gstatic.com",
             'img-src ' +
-              "'self' data: blob: https://images.unsplash.com https://res.cloudinary.com",
-            "connect-src 'self'",
+              `'self' data: blob: https://images.unsplash.com https://res.cloudinary.com${gaImage}`,
+            `connect-src 'self'${gaConnect}`,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",

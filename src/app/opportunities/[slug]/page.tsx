@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
-import { getCategory, getOpportunity, opportunitiesForCategory } from '@/data/opportunities';
+import {
+  getCategory,
+  getOpportunity,
+  opportunities,
+  opportunitiesForCategory,
+  opportunityCategories,
+} from '@/data/opportunities';
 import { currentDisclaimer, areas } from '@/lib/catalog';
 import { DisclaimerGate } from '@/components/opportunities/DisclaimerGate';
 import { OpportunityDetail } from '@/components/opportunities/OpportunityDetail';
@@ -12,9 +18,8 @@ interface Params {
 
 export async function generateStaticParams() {
   return [
-    ...['agro-real-estate', 'rental-income-property', 'precious-metals', 'precious-stones', 'joint-venture', 'distribution-income'].map(
-      (slug) => ({ slug }),
-    ),
+    ...opportunityCategories.map((c) => ({ slug: c.slug })),
+    ...opportunities.filter((o) => o.status === 'PUBLISHED').map((o) => ({ slug: o.slug })),
   ];
 }
 

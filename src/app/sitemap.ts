@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE } from '@/data/site';
+import { absoluteUrl } from '@/lib/seo';
 import { listProperties } from '@/lib/catalog';
 import { legalPages } from '@/data/legal';
 import { insightPosts } from '@/data/insights';
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const propertyRoutes: MetadataRoute.Sitemap = listProperties().map((p) => ({
     url: `/stay/${p.slug}`,
-    changeFrequency: 'daily',
+    changeFrequency: 'weekly',
     priority: 0.9,
   }));
 
@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...staticRoutes, ...propertyRoutes, ...opportunityRoutes, ...articleRoutes, ...legalRoutes].map(
     (entry) => ({
       ...entry,
-      url: `${SITE.url}${entry.url}`,
+      url: absoluteUrl(entry.url),
       lastModified: entry.lastModified ?? now,
     }),
   );

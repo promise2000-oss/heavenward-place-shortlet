@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/data/site';
+import { absoluteUrl } from '@/lib/seo';
 
 /**
- * The booking flow is a private, per-residence page with no content worth
- * indexing, so it is disallowed. `/*?*` covers anything carrying a query
- * string, which is where curated links used to live.
+ * Canonical URLs already consolidate query-string variants onto clean paths.
+ * The `/*?*` rule is a secondary crawl-budget guard for filtered/shareable
+ * links; it never blocks static assets, the sitemap or indexable content.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/book', '/book/', '/*?*'],
       },
     ],
-    sitemap: `${SITE.url}/sitemap.xml`,
+    sitemap: absoluteUrl('/sitemap.xml'),
     host: SITE.url,
   };
 }

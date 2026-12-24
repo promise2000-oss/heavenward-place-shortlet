@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Heavenward Place — Stay. Experience. Explore Opportunities.';
+export const alt = 'Heavenward Place — Luxury Shortlet & Serviced Apartments in Lagos';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -88,7 +88,7 @@ export default function OpenGraphImage() {
             Explore Opportunities.
           </span>
           <span style={{ color: '#C9C9C9', fontSize: 26, lineHeight: 1.4 }}>
-            Premium corporate housing in Lagos for corporate clients, business travellers, expatriates and individuals.
+            Luxury shortlet apartments, serviced apartments and corporate housing in Lagos.
           </span>
         </div>
 

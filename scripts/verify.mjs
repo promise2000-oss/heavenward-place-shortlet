@@ -422,6 +422,88 @@ console.log('\n12. SEO surface');
   ok('booking page is noindex', /name="robots" content="noindex/.test(book));
 }
 
+console.log('\n12b. SEO metadata, canonicals and structured data');
+{
+  const SEO_PAGES = [
+    '/', '/about', '/stay', '/stay/the-azure-residence-victoria-island',
+    '/stay/the-courtyard-studio-ikeja', '/concierge', '/contact', '/insights',
+    '/insights/lagos-corporate-housing-demand-2026', '/legal/terms',
+  ];
+  const titles = new Map();
+  const canonicalOrigin = (html) =>
+    html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]?.match(/^https?:\/\/[^/]+/)?.[0];
+  let expectedOrigin = null;
+
+  for (const path of SEO_PAGES) {
+    const { text } = await get(path);
+    const title = text.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = text.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    const canonical = text.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const ogTitle = text.match(/<meta property="og:title" content="([^"]+)"/)?.[1];
+    const twitterCard = text.match(/<meta name="twitter:card" content="([^"]+)"/)?.[1];
+    const origin = canonicalOrigin(text);
+
+    ok(`${path} has a unique title`, Boolean(title) && !titles.has(title), title ?? 'missing');
+    if (title) titles.set(title, path);
+    ok(`${path} has a meta description`, Boolean(description && description.length >= 60));
+    ok(`${path} has a canonical URL`, Boolean(canonical));
+    ok(`${path} has Open Graph + Twitter metadata`, Boolean(ogTitle && twitterCard === 'summary_large_image'));
+    ok(`${path} has one H1`, (text.match(/<h1\b/g) ?? []).length === 1);
+    ok(`${path} brand not duplicated in title`, !/Heavenward Place.*Heavenward Place/i.test(title ?? ''));
+    ok(`${path} canonical has no query string`, !canonical?.includes('?'));
+    if (!expectedOrigin) expectedOrigin = origin;
+    ok(`${path} canonical origin is consistent`, origin === expectedOrigin, `${origin}`);
+  }
+
+  const { text: sitemap } = await get('/sitemap.xml');
+  const { text: robots } = await get('/robots.txt');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  ok('sitemap has no duplicate URLs', new Set(locs).size === locs.length, `${locs.length} URLs`);
+  ok('sitemap URLs use the canonical origin', locs.every((u) => u.startsWith(`${expectedOrigin}/`)));
+  ok('sitemap has no query-string URLs', !locs.some((u) => u.includes('?')));
+  ok('robots.txt points to the same sitemap origin', robots.includes(`${expectedOrigin}/sitemap.xml`));
+
+  const jsonLd = (html) =>
+    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((m) => {
+        try { return JSON.parse(m[1]); } catch { return null; }
+      });
+
+  const homeGraph = jsonLd((await get('/')).text).find((d) => d?.['@graph']);
+  const homeTypes = homeGraph?.['@graph']?.map((n) => n['@type']) ?? [];
+  ok('home JSON-LD is valid and contains Organization, WebSite and LodgingBusiness',
+    homeTypes.includes('Organization') && homeTypes.includes('WebSite') && homeTypes.includes('LodgingBusiness'),
+    homeTypes.join(', '));
+
+  const propertySchema = jsonLd((await get('/stay/the-azure-residence-victoria-island')).text)
+    .find((d) => d?.['@type'] === 'Apartment');
+  ok('property has valid Apartment schema', Boolean(propertySchema));
+  ok('property schema has offers, occupancy and amenities', Boolean(
+    propertySchema?.offers?.price &&
+    propertySchema?.offers?.priceCurrency === 'NGN' &&
+    propertySchema?.occupancy?.value &&
+    propertySchema?.amenityFeature?.length,
+  ));
+  ok('no fabricated aggregateRating or reviews in property schema',
+    !propertySchema?.aggregateRating && !propertySchema?.review);
+
+  const articleSchema = jsonLd((await get('/insights/lagos-corporate-housing-demand-2026')).text)
+    .find((d) => d?.['@type'] === 'Article');
+  ok('article has valid Article schema', Boolean(articleSchema?.headline && articleSchema?.publisher));
+  ok('article page has BreadcrumbList schema',
+    jsonLd((await get('/insights/lagos-corporate-housing-demand-2026')).text)
+      .some((d) => d?.['@type'] === 'BreadcrumbList'));
+
+  let allJsonLdValid = true;
+  for (const path of SEO_PAGES) {
+    const parsed = jsonLd((await get(path)).text);
+    if (parsed.some((d) => d === null)) allJsonLdValid = false;
+  }
+  ok('all JSON-LD blocks parse as valid JSON', allJsonLdValid);
+  ok('no fabricated ratings shown on property pages',
+    !/reviews\)|\b4\.[0-9]\s*\(/i.test((await get('/stay/the-azure-residence-victoria-island')).text));
+}
+
 console.log('\n13. Nothing broken is referenced');
 {
   const home = await get('/');

@@ -1,32 +1,33 @@
 'use client';
 
 /**
- * First-party analytics.
+ * First-party analytics adapter.
  *
- * There is no server, so this deliberately collects nothing. `track()` is kept
- * as a no-op so the call sites stay honest about *what* is measured, and so
- * wiring a real provider later is a one-function change rather than a sweep
- * through every component.
- *
- * What it must never become: a place where guest-identifying data is captured.
- * `properties` is restricted to primitives for that reason.
+ * Without `NEXT_PUBLIC_GA_MEASUREMENT_ID`, this deliberately collects nothing —
+ * the static site works with no external service and no cookies. When a public
+ * GA4 measurement ID is configured, every existing `track()` call site forwards
+ * a privacy-conscious event (primitives only, never guest-identifying data).
  */
 
-export function track(
-  _name: string,
-  _properties?: Record<string, string | number | boolean | null>,
-) {
-  // Intentionally empty. See the module comment.
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ||
+  process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim() ||
+  null;
+
+type Gtag = (command: string, ...args: unknown[]) => void;
+
+declare global {
+  interface Window {
+    gtag?: Gtag;
+    dataLayer?: unknown[];
+  }
 }
 
-/**
- * Track a page view whenever the route changes.
- *
- * Stateless by design: depending on state instead of the route meant the effect
- * only ran once with the initial path, so a client-side navigation — the case
- * this hook exists for — was never recorded.
- */
-export function usePageView(path?: string) {
-  void path;
-  track('page_view', path ? { path } : undefined);
+export function track(
+  name: string,
+  properties?: Record<string, string | number | boolean | null>,
+) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') return;
+  if (typeof window.gtag !== 'function') return;
+  window.gtag('event', name, properties ?? {});
 }
