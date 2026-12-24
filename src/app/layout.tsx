@@ -67,8 +67,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      * anchor scrolling (e.g. the skip link) stays smooth.
      */
     <html lang="en-NG" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className="min-h-screen bg-white antialiased">
+      <head>
         <Analytics />
+      </head>
+      <body className="min-h-screen bg-white antialiased">
         <script
           type="application/ld+json"
           // Structured data is a static, first-party constant.

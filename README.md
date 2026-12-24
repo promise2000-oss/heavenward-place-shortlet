@@ -125,7 +125,7 @@ The copy says exactly this rather than implying an enquiry was logged.
 | **Admin console** | Inherently a backend tool. Its content is seed data in `src/data/`, ready to be edited there. |
 | **Curated signed links** | A signed, expiring token needs a secret on a server. An unsigned query parameter would be trivially forged, so the site publishes one rate and the partner rate list openly. |
 | **Server-side disclaimer logging** | The acknowledgement is stored in the guest's own `localStorage`, keyed by version. The panel says plainly that we do not receive it and keep no record, instead of implying a compliance trail that does not exist. |
-| **Analytics** | Disabled by default. Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` to activate GA4 via `src/components/analytics/Analytics.tsx`; all existing `track()` call sites forward events. |
+| **Analytics** | Single GTM container tag (`GTM-T8X85NNP`) in `<head>` on every page via `src/components/analytics/Analytics.tsx`; existing `track()` call sites push custom events to `dataLayer`. |
 
 ---
 
@@ -258,7 +258,7 @@ must exist on disk.
 |---|---|
 | Content-Security-Policy, HSTS, `X-Frame-Options: DENY`, nosniff, Referrer-Policy, Permissions-Policy | `src/lib/security/headers.ts` via `next.config.ts` |
 | `poweredByHeader: false` | `next.config.ts` |
-| No third-party scripts or cookies by default; optional GA4 loads only when a measurement ID is configured | `src/components/analytics/Analytics.tsx`, `src/lib/security/headers.ts` |
+| One Google Tag Manager container tag in `<head>`; CSP allows GTM/GA4 origins only while the container is enabled | `src/components/analytics/Analytics.tsx`, `src/lib/security/headers.ts` |
 | `power` CSP denies camera, microphone, geolocation and payment | `headers.ts` |
 | Prohibited-claims scan over all customer-facing copy | `lib/copy-guard.ts` |
 
@@ -309,7 +309,7 @@ Everything runs without a `.env` locally, but **one variable is required for a p
 | `NEXT_PUBLIC_SITE_URL` | **Required in production.** Confirmed official origin driving canonicals, sitemap, robots, Open Graph, Twitter and JSON-LD. Never use a preview or localhost URL here. |
 | `NEXT_PUBLIC_APP_URL` | Legacy alias for `NEXT_PUBLIC_SITE_URL` |
 | `NEXT_PUBLIC_SUPPORT_PHONE` / `_EMAIL` / `_WHATSAPP` | Contact details, and the hand-off targets |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Public GA4 measurement ID (`G-…`). Leaving it blank keeps analytics disabled. |
+| `NEXT_PUBLIC_GTM_ID` | Public Google Tag Manager container ID (default `GTM-T8X85NNP`). Set to empty to disable. |
 
 See [SEO.md](./SEO.md) for the SEO configuration, Google Search Console, Google Business Profile and monitoring guides.
 

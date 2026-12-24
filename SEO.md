@@ -68,19 +68,29 @@ No `AggregateRating`, `review`, price-range, certification or street-level
 lodging address is emitted. Verified reviews/addresses must be supplied by the
 business owner before being added. Structured data does not guarantee rich results.
 
-## 4. Google Analytics 4 (optional)
+## 4. Google Tag Manager (single Google tag)
 
-1. Create a GA4 property and copy the public **Measurement ID** (`G-…`).
-2. Set `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-…` in the build environment.
-3. Rebuild and deploy. `src/components/analytics/Analytics.tsx` loads gtag with
-   `send_page_view: false` and emits exactly one `page_view` per route change.
-   CSP gains GA4 origins automatically only when the ID is set.
-4. Existing events forwarded via `track()`: `page_view`, `property_viewed`,
-   `booking_started`, `add_on_selected`, `search_submitted`,
-   `assisted_search_submitted`, `enquiry_submitted`, `email_enquiry`,
-   `whatsapp_enquiry`, `concierge_requested`, `opportunities_viewed`,
-   `disclaimer_acknowledged`, `interest_type_selected`, `interest_submitted`,
-   `next_step_selected`, `property_gallery_opened`.
+The site loads **one Google container tag**, `GTM-T8X85NNP`, immediately in
+`<head>` on every page via `src/components/analytics/Analytics.tsx`
+(`beforeInteractive` Next.js scripts), together with the `dataLayer`/`gtag`
+shim. No separate GA4 `gtag/js` loader is present, so there is no duplicate
+Google tag.
+
+- Override via `NEXT_PUBLIC_GTM_ID`; set it to an empty string to disable.
+- CSP in `src/lib/security/headers.ts` permits `www.googletagmanager.com` and
+  `www.google-analytics.com` only while the container is enabled.
+- **Page views** are fired by the tags configured inside the GTM container;
+  this codebase does not emit a second `page_view` event.
+- Existing `track()` call sites push dataLayer custom events (`event` key plus
+  primitive properties) for GTM triggers:
+  `property_viewed`, `booking_started`, `add_on_selected`, `search_submitted`,
+  `assisted_search_submitted`, `enquiry_submitted`, `email_enquiry`,
+  `whatsapp_enquiry`, `concierge_requested`, `opportunities_viewed`,
+  `disclaimer_acknowledged`, `interest_type_selected`, `interest_submitted`,
+  `next_step_selected`, `property_gallery_opened`, `opportunities_viewed`.
+- In GTM, configure a GA4 Configuration tag (with your verified Measurement ID)
+  plus GA4 Event tags / triggers for the custom events above, and a History
+  Change or Navigation trigger if SPA route changes need extra page views.
 
 No private credentials belong in `NEXT_PUBLIC_*` variables.
 
@@ -150,7 +160,7 @@ Required from the owner:
   `twitter:site` (`@heavenwardplace`).
 - Genuine property photography to replace all Unsplash placeholders.
 - Verified guest reviews/ratings (currently omitted rather than fabricated).
-- GA4 measurement ID (if analytics is wanted).
+- GA4 measurement ID for the GTM container's GA4 Configuration tag (if analytics is wanted).
 - Google Search Console ownership verification (manual).
 - Google Business Profile authorisation and eligibility evidence (manual).
 - Legal review of `src/data/legal.ts` (currently flagged pending legal review).

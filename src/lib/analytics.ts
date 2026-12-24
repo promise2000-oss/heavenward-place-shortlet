@@ -1,25 +1,24 @@
-'use client';
-
 /**
- * First-party analytics adapter.
+ * Single Google tag / analytics adapter.
  *
- * Without `NEXT_PUBLIC_GA_MEASUREMENT_ID`, this deliberately collects nothing —
- * the static site works with no external service and no cookies. When a public
- * GA4 measurement ID is configured, every existing `track()` call site forwards
- * a privacy-conscious event (primitives only, never guest-identifying data).
+ * The site loads exactly one Google container tag (`GTM-T8X85NNP` by default,
+ * overridable with `NEXT_PUBLIC_GTM_ID`) via `src/components/analytics/Analytics.tsx`.
+ * Page views are handled by that container's own tags, so this module never
+ * emits a duplicate `page_view`.
+ *
+ * Existing `track()` call sites forward privacy-conscious primitive-only custom
+ * events to `dataLayer` for GTM triggers. When no container ID is configured,
+ * `track()` is a no-op and nothing leaves the browser.
  */
 
-export const GA_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ||
-  process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim() ||
-  null;
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || 'GTM-T8X85NNP';
 
 type Gtag = (command: string, ...args: unknown[]) => void;
 
 declare global {
   interface Window {
     gtag?: Gtag;
-    dataLayer?: unknown[];
+    dataLayer?: Array<Record<string, unknown>>;
   }
 }
 
@@ -27,7 +26,7 @@ export function track(
   name: string,
   properties?: Record<string, string | number | boolean | null>,
 ) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') return;
-  if (typeof window.gtag !== 'function') return;
-  window.gtag('event', name, properties ?? {});
+  if (!GTM_ID || typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: name, ...(properties ?? {}) });
 }

@@ -502,6 +502,21 @@ console.log('\n12b. SEO metadata, canonicals and structured data');
   ok('all JSON-LD blocks parse as valid JSON', allJsonLdValid);
   ok('no fabricated ratings shown on property pages',
     !/reviews\)|\b4\.[0-9]\s*\(/i.test((await get('/stay/the-azure-residence-victoria-island')).text));
+
+  /* Exactly one Google tag (GTM container) on every page, injected in <head>. */
+  for (const path of ['/', '/stay', '/stay/the-azure-residence-victoria-island', '/insights', '/contact']) {
+    const { text } = await get(path);
+    const tags = text.match(/<script[^>]+src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=/g) ?? [];
+    ok(`${path} has exactly one Google tag`, tags.length === 1, `found ${tags.length}`);
+    ok(`${path} has the dataLayer/gtag shim`, text.includes('window.dataLayer = window.dataLayer || []'));
+    ok(`${path} Google tag is in <head>`, text.indexOf('gtm.js?id=') < text.indexOf('</head>'));
+  }
+  const { res: homeRes } = await get('/');
+  const csp = homeRes.headers.get('content-security-policy') ?? '';
+  ok('CSP permits the Google tag and GA collection',
+    csp.includes('https://www.googletagmanager.com') && csp.includes('https://www.google-analytics.com'));
+  ok('no standalone gtag/js Google tag',
+    !/googletagmanager\.com\/gtag\/js/.test((await get('/')).text));
 }
 
 console.log('\n13. Nothing broken is referenced');

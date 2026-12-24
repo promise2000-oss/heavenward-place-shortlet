@@ -12,18 +12,19 @@
  */
 export function createSecurityHeaders() {
   /*
-   * Analytics origins are added only when a GA4 measurement ID is configured,
-   * so the default static build keeps its strict zero-third-party policy.
+   * Google Tag Manager origins are added when the container tag is enabled
+   * (default). Setting NEXT_PUBLIC_GTM_ID='' disables the tag and restores the
+   * strict zero-third-party policy.
    */
-  const gaConfigured = Boolean(
-    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ||
-      process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim(),
-  );
-  const gaScript = gaConfigured ? ' https://www.googletagmanager.com' : '';
-  const gaConnect = gaConfigured
+  const gtmConfigured = process.env.NEXT_PUBLIC_GTM_ID?.trim() !== '';
+  const gaScript = gtmConfigured ? ' https://www.googletagmanager.com' : '';
+  const gaConnect = gtmConfigured
+    ? ' https://www.googletagmanager.com https://www.google-analytics.com'
+    : '';
+  const gaImage = gtmConfigured
     ? ' https://www.google-analytics.com https://www.googletagmanager.com'
     : '';
-  const gaImage = gaConfigured ? ' https://www.google-analytics.com' : '';
+  const gaFrame = gtmConfigured ? ' https://www.googletagmanager.com' : '';
 
   return [
     {
@@ -49,6 +50,7 @@ export function createSecurityHeaders() {
             'img-src ' +
               `'self' data: blob: https://images.unsplash.com https://res.cloudinary.com${gaImage}`,
             `connect-src 'self'${gaConnect}`,
+            `frame-src 'self'${gaFrame}`,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",
