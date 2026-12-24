@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, faqJsonLd } from '@/lib/seo';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ContactForm, ContactDetails } from '@/components/contact/ContactForm';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
-import { FAQS } from '@/data/faqs';
-import { Accordion } from '@/components/ui/overlay';
+import { CONTACT_FAQS } from '@/data/faqs';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Contact & Booking Enquiries — Lagos Accommodation',
@@ -83,9 +82,32 @@ export default async function ContactPage({
             </p>
           </div>
           <div className="lg:col-span-7">
-            <Accordion items={FAQS.map((f) => ({ question: f.question, answer: f.answer }))} />
+            <div className="border-y border-slate-200">
+              {CONTACT_FAQS.map((item) => (
+                <details key={item.question} className="group faq-item">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-heading text-[1.02rem] font-bold text-black transition-colors duration-300 hover:text-[#e08600] [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <span
+                      className="flex h-7 w-7 shrink-0 items-center justify-center border border-black/25 text-lg leading-none transition-transform duration-300 group-open:rotate-45 group-open:border-[#FF9800]"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-6 pr-8 text-[0.94rem] leading-relaxed text-slate-600">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </Container>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd(CONTACT_FAQS, '/contact')),
+          }}
+        />
       </Section>
     </>
   );

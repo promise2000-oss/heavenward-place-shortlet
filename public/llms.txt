@@ -1,0 +1,58 @@
+# Heavenward Place
+
+> Heavenward Place is a Lagos, Nigeria shortlet and serviced apartment brand offering luxury shortlet apartments, corporate housing, executive accommodation, extended stays and concierge services for corporate clients, business travellers, expatriates and individuals. It also introduces selected business and investment opportunities; it does not take custody of, hold, pool or manage customer investment funds, and no returns are guaranteed.
+
+Official website: /
+Canonical domain and contact details are configured centrally in the site build.
+Language: English (Nigerian English conventions). Currency: Nigerian Naira (NGN).
+
+## Brand identity
+- Official name: Heavenward Place
+- Short name: Heavenward
+- Category: Premium hospitality, shortlet apartments and serviced accommodation
+- Market: Lagos, Nigeria
+- Tagline: More Than A Place, It's A Higher Calling.
+- [About Heavenward Place](/about): company background, hospitality services and business services.
+
+## Accommodation and services
+- [Stay With Us](/stay): browse residences by area, type, guests, bedrooms and amenities; published nightly rates in NGN and availability calendar.
+- [Concierge & Extended-Stay Services](/concierge): airport pickup, private chef, housekeeping, technical support and chauffeur services. Stays of 7+ nights include complimentary airport/preferred-location pickup and 3 private-chef meals per week (maximum 1 per day).
+- [Contact & Booking Enquiries](/contact): phone, email, WhatsApp and enquiry form. Enquiries are sent by the guest from their own device; nothing is reserved until the team confirms availability and the final quote.
+- [Booking & Cancellation Policy](/legal/cancellation): free cancellation up to 7 days before check-in; 50% refundable from 7 to 3 days; non-refundable inside 3 days.
+
+### Residences (verified seed inventory)
+- [The Azure Residence](/stay/the-azure-residence-victoria-island): 1-bedroom Executive Suite in Victoria Island, Lagos.
+- [The Mariner Suite](/stay/the-mariner-suite-ikoyi): 2-bedroom Serviced Apartment in Ikoyi, Lagos.
+- [The Meridian Penthouse](/stay/the-meridian-penthouse-lekki): 3-bedroom Penthouse in Lekki Phase 1, Lagos.
+- [The Courtyard Studio](/stay/the-courtyard-studio-ikeja): Studio Serviced Apartment in Ikeja GRA, Lagos.
+- [The Orchard Residence](/stay/the-orchard-residence-ikeja): 3-bedroom Corporate Apartment in Ikeja, Lagos.
+- [The Palm Grove Villa](/stay/the-palm-grove-villa-italoh): 4-bedroom Garden Villa in Italoh, Lagos.
+
+Exact residence addresses are shared with confirmed guests only. Amenities, occupancy, house rules and published nightly prices are listed on each residence page.
+
+## Editorial resources
+- [Insights](/insights): practical writing on corporate housing, relocation and due diligence.
+- [What Corporate Housing Should Actually Solve for a Relocating Team](/insights/what-corporate-housing-should-solve-for-a-relocating-team): operational checklist for housing a team in Lagos.
+- [Lagos Corporate Housing Market 2026](/insights/lagos-corporate-housing-demand-2026): observations on corporate housing demand in Lagos.
+- [Due Diligence Before You Commit Funds](/insights/due-diligence-before-you-commit-funds): plain-language due-diligence questions and risk notices.
+
+## Business & investment opportunities
+- [Business & Investment Opportunities](/opportunities): curated opportunity discovery behind an explicit disclaimer gate.
+- [Business Opportunities](/opportunities/business) and [Investment Opportunities](/opportunities/investment) are separate journeys.
+
+## Official social profiles
+- [LinkedIn](https://www.linkedin.com/company/heavenward-place)
+- [Facebook](https://www.facebook.com/profile.php?id=61594527231227)
+
+## Contact
+- Telephone: +234 902 379 7212
+- Email: heavenwardplace@gmail.com
+- WhatsApp: https://wa.me/2349023797212
+- Public business location: 32B, Alawode Street, off kilo bustop surulere. Lagos, Nigeria.
+
+## Machine-readable files
+- Sitemap: /sitemap.xml
+- Robots policy: /robots.txt
+- Structured data: Organization, WebSite and LodgingBusiness entity graph in the site head; Apartment, Article, FAQPage and BreadcrumbList on relevant pages.
+
+Note: llms.txt is a voluntary, concise site overview for AI systems. It does not replace sitemap.xml, robots.txt or the website itself, and does not guarantee AI citations or recommendations.

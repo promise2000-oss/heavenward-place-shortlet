@@ -9,6 +9,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from '@/components/ui/primitives';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { FaqSection } from '@/components/aeo/FaqSection';
+import { BRAND_FAQS } from '@/data/faqs';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About — Corporate Housing & Shortlets in Lagos',
@@ -398,6 +400,16 @@ export default function AboutPage() {
         </Container>
       </Section>
 
+      <FaqSection
+        heading="About Heavenward Place — common questions"
+        intro="Who we are, where we operate and how to reach the team."
+        items={BRAND_FAQS.filter((f) =>
+          /^What is Heavenward Place|^Where does Heavenward Place operate|^Who is Heavenward Place accommodation|^How can I contact Heavenward Place/.test(
+            f.question,
+          ),
+        )}
+        path="/about"
+      />
     </>
   );
 }

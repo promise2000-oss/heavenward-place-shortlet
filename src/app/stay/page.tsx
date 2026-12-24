@@ -6,6 +6,8 @@ import { displayNightly, indicativeWeeklyTotals } from '@/lib/pricing';
 import { listProperties, publishedPriceBounds, areas, propertyTypes, allAmenities } from '@/lib/catalog';
 import type { PropertyCardData } from '@/components/stay/PropertyCard';
 import { CONCIERGE_SERVICES } from '@/data/types';
+import { accommodationFaqs } from '@/data/faqs';
+import { FaqSection } from '@/components/aeo/FaqSection';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Luxury Shortlet & Serviced Apartments in Lagos',
@@ -129,6 +131,13 @@ export default async function StayPage({
           </div>
         </div>
       </div>
+
+      <FaqSection
+        heading="Shortlet & serviced apartment questions"
+        intro="Published rates, Lagos neighbourhoods, long-stay benefits and how to enquire."
+        items={accommodationFaqs(bounds, areas)}
+        path="/stay"
+      />
     </>
   );
 }

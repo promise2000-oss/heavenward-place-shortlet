@@ -56,6 +56,13 @@ const visible = (html) =>
 /** The markup itself, for structural assertions. */
 const markup = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ');
 
+/** Parse every JSON-LD block in a document; invalid JSON becomes null. */
+const jsonLd = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => {
+      try { return JSON.parse(m[1]); } catch { return null; }
+    });
+
 /* ═════════════════════════════════════════════════════════════════════════════
    Confidentiality
 
@@ -409,7 +416,7 @@ console.log('\n12. SEO surface');
   }
   const { text: robots } = await get('/robots.txt');
   ok('robots allows the site', /Allow: \//.test(robots));
-  ok('robots does not disallow everything', !/Disallow: \/\s*$/m.test(robots));
+  ok('robots allows general crawlers (training-only opt-outs are scoped)', /User-Agent: \*\s*\nAllow: \//.test(robots));
   const { text: sitemap } = await get('/sitemap.xml');
   ok('sitemap lists the home page', sitemap.includes('/</loc>') || sitemap.includes('https://'));
   ok('sitemap excludes the booking flow', !sitemap.includes('/book'));
@@ -463,12 +470,6 @@ console.log('\n12b. SEO metadata, canonicals and structured data');
   ok('sitemap has no query-string URLs', !locs.some((u) => u.includes('?')));
   ok('robots.txt points to the same sitemap origin', robots.includes(`${expectedOrigin}/sitemap.xml`));
 
-  const jsonLd = (html) =>
-    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-      .map((m) => {
-        try { return JSON.parse(m[1]); } catch { return null; }
-      });
-
   const homeGraph = jsonLd((await get('/')).text).find((d) => d?.['@graph']);
   const homeTypes = homeGraph?.['@graph']?.map((n) => n['@type']) ?? [];
   ok('home JSON-LD is valid and contains Organization, WebSite and LodgingBusiness',
@@ -517,6 +518,65 @@ console.log('\n12b. SEO metadata, canonicals and structured data');
     csp.includes('https://www.googletagmanager.com') && csp.includes('https://www.google-analytics.com'));
   ok('no standalone gtag/js Google tag',
     !/googletagmanager\.com\/gtag\/js/.test((await get('/')).text));
+}
+
+console.log('\n12c. AEO / GEO / AIO surface');
+{
+  /* Documented AI crawler policy from src/lib/ai-crawlers.ts */
+  const { text: robots } = await get('/robots.txt');
+  for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User']) {
+    ok(`robots allows ${agent}`, new RegExp(`User-Agent: ${agent}\\s*\\nAllow: /`, 'i').test(robots));
+  }
+  for (const agent of ['GPTBot', 'Google-Extended', 'ClaudeBot', 'CCBot', 'Bytespider', 'Applebot-Extended']) {
+    ok(`robots opts out training crawler ${agent}`,
+      new RegExp(`User-Agent: ${agent}[\\s\\S]*?Disallow: /`, 'i').test(robots));
+  }
+  ok('robots excludes /book for the general rule', /User-Agent: \*\s*\nAllow: \/\s*\nDisallow: \/book/.test(robots));
+
+  /* llms.txt */
+  const { res: llmsRes, text: llms } = await get('/llms.txt');
+  ok('/llms.txt served', llmsRes.status === 200);
+  ok('llms.txt identifies Heavenward Place and Lagos',
+    llms.includes('# Heavenward Place') && llms.includes('Lagos, Nigeria'));
+  ok('llms.txt lists verified neighbourhoods',
+    ['Victoria Island', 'Ikoyi', 'Lekki Phase 1', 'Ikeja GRA', 'Ikeja', 'Italoh'].every((a) => llms.includes(a)));
+  const llmsLinks = [...llms.matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]);
+  ok('llms.txt has internal links', llmsLinks.length >= 12, `${llmsLinks.length} links`);
+  const brokenLlms = [];
+  for (const href of [...new Set(llmsLinks)]) {
+    const { status } = await get(href);
+    if (status !== 200) brokenLlms.push(`${href} (${status})`);
+  }
+  ok('every llms.txt link resolves', brokenLlms.length === 0, brokenLlms.join(', '));
+
+  /* FAQPage JSON-LD must mirror server-rendered visible answers */
+  const faqPaths = ['/', '/stay', '/stay/the-azure-residence-victoria-island', '/about', '/contact'];
+  for (const path of faqPaths) {
+    const { text } = await get(path);
+    const faq = jsonLd(text).find((d) => d?.['@type'] === 'FAQPage');
+    ok(`${path} has valid FAQPage schema`, Boolean(faq?.mainEntity?.length), `${faq?.mainEntity?.length ?? 0} questions`);
+    const plain = visible(text);
+    const missing = (faq?.mainEntity ?? []).filter(
+      (q) => !plain.includes(q.name) || !plain.includes(q.acceptedAnswer?.text),
+    );
+    ok(`${path} FAQ questions and answers are in rendered HTML`, missing.length === 0,
+      missing.map((q) => q.name).join(', '));
+    ok(`${path} uses native <details> for FAQ`, /<details\b/.test(text));
+  }
+
+  const homeGraph2 = jsonLd((await get('/')).text).find((d) => d?.['@graph']);
+  const org = homeGraph2?.['@graph']?.find((n) => n['@type'] === 'Organization');
+  ok('Organization declares Lagos and verified areas in areaServed',
+    Array.isArray(org?.areaServed) && org.areaServed.length >= 6);
+  ok('Organization declares knowsAbout accommodation topics', Array.isArray(org?.knowsAbout) && org.knowsAbout.length >= 3);
+
+  const { text: sitemap2 } = await get('/sitemap.xml');
+  const lastmods = [...sitemap2.matchAll(/<lastmod>/g)].length;
+  const datedUrls = [...sitemap2.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+    .filter(([, block]) => /<loc>[^<]*\/(insights|legal)\//.test(block)).length;
+  ok('sitemap lastmod is limited to dated articles and legal pages',
+    lastmods === datedUrls, `${lastmods} lastmod entries for ${datedUrls} dated URLs`);
+  ok('pages declare en-NG language', /<html lang="en-NG"/.test((await get('/')).text));
 }
 
 console.log('\n13. Nothing broken is referenced');

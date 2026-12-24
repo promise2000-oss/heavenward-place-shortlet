@@ -62,6 +62,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
               author: post.author,
               image: post.coverImage,
               slug: post.slug,
+              category: post.category,
             }),
           ),
         }}

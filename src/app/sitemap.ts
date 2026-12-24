@@ -9,8 +9,6 @@ import { publishedBusinessOpportunities } from '@/data/business-opportunities';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: '/', changeFrequency: 'weekly', priority: 1 },
     { url: '/stay', changeFrequency: 'daily', priority: 0.95 },
@@ -60,15 +58,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const legalRoutes: MetadataRoute.Sitemap = legalPages.map((p) => ({
     url: `/legal/${p.slug}`,
+    lastModified: new Date(p.updatedAt),
     changeFrequency: 'yearly' as const,
     priority: 0.3,
   }));
 
+  /*
+   * Only emit lastModified where an accurate source date exists (article
+   * publication date, legal page update date). A build timestamp on every URL
+   * would falsely signal freshness to crawlers.
+   */
   return [...staticRoutes, ...propertyRoutes, ...opportunityRoutes, ...articleRoutes, ...legalRoutes].map(
     (entry) => ({
       ...entry,
       url: absoluteUrl(entry.url),
-      lastModified: entry.lastModified ?? now,
     }),
   );
 }

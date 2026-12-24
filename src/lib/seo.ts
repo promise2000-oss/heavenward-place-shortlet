@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE } from '@/data/site';
+import { areas } from '@/data/properties';
 import { absoluteSiteUrl } from '@/lib/site-url';
 import type { Property } from '@/data/types';
 
@@ -129,7 +130,17 @@ export function organizationJsonLd() {
           addressRegion: 'Lagos',
           addressCountry: 'NG',
         },
-        areaServed: { '@type': 'City', name: 'Lagos' },
+        areaServed: [
+          { '@type': 'City', name: 'Lagos' },
+          ...areas.map((area) => ({ '@type': 'Place', name: `${area}, Lagos` })),
+        ],
+        knowsAbout: [
+          'Shortlet apartments in Lagos',
+          'Serviced apartments in Lagos',
+          'Corporate housing in Lagos',
+          'Executive accommodation in Lagos',
+          'Extended-stay accommodation in Lagos',
+        ],
         sameAs: SITE.social.map((s) => s.href),
         contactPoint: {
           '@type': 'ContactPoint',
@@ -191,6 +202,27 @@ export function organizationJsonLd() {
   };
 }
 
+/**
+ * FAQPage structured data mirroring the visible answer-first FAQ section.
+ *
+ * Google limits FAQ rich results to authoritative government and health sites,
+ * but valid FAQPage markup remains useful for entity and question understanding
+ * by answer engines and generative search systems.
+ */
+export function faqJsonLd(items: Array<{ question: string; answer: string }>, path: string) {
+  const url = absoluteUrl(path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
 export function breadcrumbJsonLd(trail: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',
@@ -211,8 +243,10 @@ export function articleJsonLd(post: {
   author: string;
   image: string;
   slug?: string;
+  category?: string;
 }) {
   const url = absoluteUrl(`/insights/${post.slug ?? ''}`);
+  const hospitality = post.category === 'hospitality' || post.category === 'corporate-housing';
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -222,6 +256,8 @@ export function articleJsonLd(post: {
     image: [absoluteUrl(post.image)],
     datePublished: post.publishedAt,
     inLanguage: 'en-NG',
+    ...(hospitality ? { about: { '@id': LODGING_ID } } : {}),
+    isPartOf: { '@id': WEBSITE_ID },
     author: { '@type': 'Organization', '@id': ORG_ID, name: post.author },
     publisher: {
       '@type': 'Organization',

@@ -151,9 +151,55 @@ Required from the owner:
 | Engagement & enquiries | GA4 → Events (`booking_started`, `enquiry_submitted`, `email_enquiry`, `whatsapp_enquiry`) |
 | Referral & direct brand lift | GA4 → Acquisition → Traffic acquisition |
 
+## 8b. AEO, GEO & AIO implementation
+
+**Answer-first content:** `src/data/faqs.ts` holds verified Q&A sets rendered by
+`src/components/aeo/FaqSection.tsx` (or native `<details>` on `/contact`) on the
+homepage, `/stay`, `/about`, `/contact` and every property page. Every answer is
+present in the initial server-rendered HTML and mirrored verbatim in `FAQPage`
+JSON-LD. Google currently limits FAQ rich results to authoritative government
+and health sites; FAQPage markup here is for accurate question/answer extraction,
+not assumed rich results.
+
+**LLMs.txt:** `public/llms.txt` is a concise, maintainable overview of the
+brand, services, verified Lagos areas, residences, editorial resources, contact
+channels and machine-readable files. It uses root-relative URLs so it works on
+the confirmed production domain without inventing a hostname. Keep it in sync
+with `src/data/site.ts` and `src/data/properties.ts` whenever contact details or
+inventory change. It is a voluntary convention — not a guaranteed indexing
+mechanism or ranking factor, and not a replacement for `sitemap.xml`,
+`robots.txt` or the website.
+
+**AI crawler policy (`src/lib/ai-crawlers.ts`):**
+- Search and answer-engine retrieval crawlers (`Googlebot`, `Bingbot`,
+  `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Perplexity-User`,
+  `Claude-SearchBot`, `Claude-User`) are explicitly allowed the same public
+  content as `*`, excluding `/book` and query-string variants.
+- Training/dataset crawlers (`GPTBot`, `Google-Extended`, `ClaudeBot`,
+  `anthropic-ai`, `CCBot`, `Bytespider`, `Applebot-Extended`) are opted out by
+  default to respect content ownership.
+- **Implication:** this favours citation/retrieval eligibility in AI search while
+  opting out of model-training collection. It does not guarantee inclusion in
+  any AI product. Review user-agent names against current platform documentation
+  and obtain the owner's consent before changing `TRAINING_CRAWLERS`.
+
+**Content freshness:** `sitemap.xml` emits `lastmod` only for dated articles and
+legal pages; build timestamps are not used as fake freshness signals.
+
+**AI visibility monitoring (manual):** GTM/GA4 can show AI referral traffic
+(e.g. referrals from chatgpt.com, perplexity.ai, gemini.google.com) under
+Acquisition, and branded enquiry counts under Events. Direct citation tracking
+is not available from GSC/GA4; run a monthly manual check of the primary brand
+queries and 5–10 accommodation questions across supported AI search experiences,
+recording whether Heavenward Place is mentioned, cited accurately, and linked.
+Do not report AI visibility scores or recommendations without evidence.
+
 ## 9. Outstanding business-owner input
 
 - Official production domain (`NEXT_PUBLIC_SITE_URL`).
+- Approval of the AI crawler policy in `src/lib/ai-crawlers.ts` (in particular
+  the training-crawler opt-out) and confirmation of contact details published in
+  `public/llms.txt`.
 - Confirmation of phone, email, WhatsApp number, public business address and
   operating areas.
 - Confirmation of LinkedIn, Facebook and any X/Instagram URLs; verify or remove

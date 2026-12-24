@@ -27,7 +27,7 @@ availability calendar and the search all run in the visitor's browser.
 | SEO: brand-focused metadata, canonical config, sitemap, robots, JSON-LD, OG image | Complete (production domain env required) |
 | Security headers (CSP, HSTS, frame, referrer, permissions) | Complete |
 | Seed content: 6 residences, 6 categories, articles, legal pages | Complete |
-| Automated tests | 297 unit + 255 end-to-end assertions |
+| Automated tests | 297 unit + 309 end-to-end assertions |
 | Server, database, API, auth, payments, admin console | **Removed — by design** |
 | Rendering | Fully static, except `/book/[slug]` |
 
@@ -45,7 +45,7 @@ and no external services. The whole site runs from seed data.
 
 ```bash
 npm test          # 297 unit tests
-npm run verify    # 255 end-to-end assertions against a running server
+npm run verify    # 309 end-to-end assertions against a running server
 npm run typecheck
 npm run lint
 ```

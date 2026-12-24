@@ -23,6 +23,8 @@ import {
 } from '@/components/ui/icons';
 import { formatNaira } from '@/lib/money';
 import { PropertyDetailClient } from '@/components/stay/PropertyDetailClient';
+import { FaqSection } from '@/components/aeo/FaqSection';
+import { propertyFaqs } from '@/data/faqs';
 import Link from 'next/link';
 
 export async function generateStaticParams() {
@@ -385,6 +387,13 @@ export default async function PropertyPage({
           </div>
         </Container>
       </Section>
+
+      <FaqSection
+        heading={`Questions about ${property.name}`}
+        intro="Accommodation details, location and how to enquire about this residence."
+        items={propertyFaqs(property)}
+        path={`/stay/${property.slug}`}
+      />
 
       <script
         type="application/ld+json"

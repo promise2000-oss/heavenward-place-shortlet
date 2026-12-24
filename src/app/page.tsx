@@ -15,6 +15,8 @@ import {
 import { displayNightly, indicativeWeeklyTotals } from '@/lib/pricing';
 import { featuredProperties } from '@/lib/catalog';
 import { latestPosts } from '@/data/insights';
+import { BRAND_FAQS } from '@/data/faqs';
+import { FaqSection } from '@/components/aeo/FaqSection';
 import type { PropertyCardData } from '@/components/stay/PropertyCard';
 
 export const metadata: Metadata = buildMetadata({
@@ -81,6 +83,12 @@ export default function HomePage() {
       <HowItWorks />
       <TrustSection />
       <ConciergeBenefits />
+      <FaqSection
+        heading="Common questions about Heavenward Place"
+        intro="Direct answers about the brand, accommodation types, Lagos coverage and how enquiries work."
+        items={BRAND_FAQS}
+        path="/"
+      />
       <InsightsTeaser posts={posts} />
       <ContactCta />
     </>
