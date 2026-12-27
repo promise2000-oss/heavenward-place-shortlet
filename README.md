@@ -275,7 +275,7 @@ nothing, so it has nothing to leak.**
 
 ```bash
 npm test          # 297 unit tests
-npm run verify    # 255 end-to-end assertions
+npm run verify    # 309 end-to-end assertions
 npm run typecheck
 npm run lint      # 0 errors
 ```
