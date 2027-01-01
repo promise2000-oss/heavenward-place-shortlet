@@ -78,7 +78,8 @@ export default async function PropertyPage({
   const displayPrice = displayNightly(property, 'HOSPITALITY');
   const weekly = indicativeWeeklyTotals(property, 'HOSPITALITY');
 
-  const blocks = blocksForProperty(AVAILABILITY_BLOCKS, property.id);
+  const availabilityBlocks = cmsRecords(cms, 'availabilityBlocks', AVAILABILITY_BLOCKS);
+  const blocks = blocksForProperty(availabilityBlocks, property.id);
 
   const facts = [
     { icon: BedIcon, label: property.bedrooms === 0 ? 'Studio' : `${property.bedrooms} bedroom${property.bedrooms === 1 ? '' : 's'}` },
