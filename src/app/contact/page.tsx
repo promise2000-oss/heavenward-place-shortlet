@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ContactForm, ContactDetails } from '@/components/contact/ContactForm';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { CONTACT_FAQS } from '@/data/faqs';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Contact & Booking Enquiries — Lagos Accommodation',
@@ -30,6 +31,8 @@ export default async function ContactPage({
    * client component opts it out of prerendering, which meant the contact form
    * — the most important element on the page — was absent from the HTML.
    */
+  const cms = await getPublishedCMSContent();
+  const contactFaqs = cmsRecords(cms, 'faqs', CONTACT_FAQS.map((item) => ({ ...item, group: 'contact' }))).filter((item: any) => !item.group || item.group === 'contact');
   const params = await searchParams;
   const raw = params.category;
   const requested = Array.isArray(raw) ? raw[0] : raw;
@@ -83,7 +86,7 @@ export default async function ContactPage({
           </div>
           <div className="lg:col-span-7">
             <div className="border-y border-slate-200">
-              {CONTACT_FAQS.map((item) => (
+              {contactFaqs.map((item: any) => (
                 <details key={item.question} className="group faq-item">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-heading text-[1.02rem] font-bold text-black transition-colors duration-300 hover:text-[#e08600] [&::-webkit-details-marker]:hidden">
                     <span>{item.question}</span>
@@ -105,7 +108,7 @@ export default async function ContactPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd(CONTACT_FAQS, '/contact')),
+            __html: JSON.stringify(faqJsonLd(contactFaqs, '/contact')),
           }}
         />
       </Section>
