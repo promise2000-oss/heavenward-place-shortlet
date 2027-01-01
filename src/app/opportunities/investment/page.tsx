@@ -31,7 +31,7 @@ export default async function InvestmentJourneyPage() {
   const categoryItems = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', seedCategories);
   const opportunityItems = cmsRecords<Opportunity>(cms, 'opportunities', seedOpportunities);
   const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
-  const introSection = findCMSSection(cms, '/opportunities/investment', 'investment-intro');
+  const introSection = findCMSSection(cms, '/opportunities/investment', 'investment-header');
   const listingSection = findCMSSection(cms, '/opportunities/investment', 'investment-listings');
   const opportunityListSection = findCMSSection(cms, '/opportunities/investment', 'investment-offers');
   const interestSection = findCMSSection(cms, '/opportunities/investment', 'investment-interest');
