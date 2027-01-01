@@ -16,7 +16,7 @@ export type PublicCMSContent = {
   brand?: { orange?: string; black?: string; cream?: string; creamSoft?: string; white?: string };
   navigation?: Array<{ label: string; href: string; visible?: boolean }>;
   footer?: { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: Array<{label:string;href:string;visible?:boolean}> };
-  pages?: Array<{ slug: string; name?: string; sections: PublicCMSSection[] }>;
+  pages?: Array<{ slug: string; name?: string; seoTitle?: string; seoDescription?: string; seoKeywords?: string[]; ogImage?: string; noIndex?: boolean; sections: PublicCMSSection[] }>;
   collections?: Record<string, unknown[]>;
 };
 
