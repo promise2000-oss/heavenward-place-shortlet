@@ -7,6 +7,8 @@ import { AVAILABILITY_BLOCKS } from '@/data/blocks';
 import { blocksForProperty } from '@/lib/availability';
 import { BookingFlow } from '@/components/book/BookingFlow';
 import { properties } from '@/data/properties';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import type { Property } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Complete Your Booking',
@@ -31,6 +33,8 @@ export function generateStaticParams() {
   return properties.map((property) => ({ slug: property.slug }));
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function BookPage({
   params,
   searchParams,
@@ -39,7 +43,8 @@ export default async function BookPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug } = await params;
-  const property = findPropertyBySlug(slug);
+  const cms = await getPublishedCMSContent();
+  const property = cmsRecords<Property>(cms, 'properties', properties).find((item) => item.slug === slug && item.isActive) ?? findPropertyBySlug(slug);
   if (!property) notFound();
 
   /*
