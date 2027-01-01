@@ -101,6 +101,8 @@ export default async function StayPage({
   const listingsSection = findCMSSection(cms, '/stay', 'stay-listings');
   const benefitsSection = findCMSSection(cms, '/stay', 'stay-benefits');
   const faqSection = findCMSSection(cms, '/stay', 'stay-faq');
+  const allFaqs = cmsRecords(cms, 'faqs', accommodationFaqs(bounds, areaOptions).map((item) => ({ ...item, group: 'stay' })));
+  const stayFaqs = allFaqs.filter((item: any) => item.group === 'stay');
 
   return (
     <>
@@ -149,7 +151,7 @@ export default async function StayPage({
       {faqSection?.visible !== false && <FaqSection
         heading={faqSection?.heading || "Shortlet & serviced apartment questions"}
         intro={faqSection?.body || "Published rates, Lagos neighbourhoods, long-stay benefits and how to enquire."}
-        items={accommodationFaqs(bounds, areaOptions)}
+        items={stayFaqs}
         path="/stay"
       />}
     </>
