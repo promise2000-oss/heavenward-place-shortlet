@@ -644,8 +644,9 @@ export function ContactCta({ cms }: { cms?: PublicCMSSection } = {}) {
     <Section tone="black" id="contact-cta" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }} className="overflow-hidden">
       <Parallax distance={50} className="absolute inset-0 -z-10">
         <Image
-          src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=80"
+          src={cms?.backgroundImage || cms?.imageUrl || "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=80"}
           alt=""
+          unoptimized
           fill
           sizes="100vw"
           className="object-cover"
