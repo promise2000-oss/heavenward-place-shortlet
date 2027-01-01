@@ -41,6 +41,7 @@ export async function PageHeader({
       <Parallax distance={60} className="absolute inset-0 -z-10">
         <Image
           src={image}
+          unoptimized
           alt=""
           fill
           priority
