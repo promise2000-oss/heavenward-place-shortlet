@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ContactForm, ContactDetails } from '@/components/contact/ContactForm';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { CONTACT_FAQS } from '@/data/faqs';
-import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Contact & Booking Enquiries — Lagos Accommodation',
@@ -33,6 +33,8 @@ export default async function ContactPage({
    */
   const cms = await getPublishedCMSContent();
   const contactFaqs = cmsRecords(cms, 'faqs', CONTACT_FAQS.map((item) => ({ ...item, group: 'contact' }))).filter((item: any) => !item.group || item.group === 'contact');
+  const formSection = findCMSSection(cms, '/contact', 'contact-form');
+  const faqSection = findCMSSection(cms, '/contact', 'contact-faq');
   const params = await searchParams;
   const raw = params.category;
   const requested = Array.isArray(raw) ? raw[0] : raw;
@@ -51,7 +53,7 @@ export default async function ContactPage({
         breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }]}
       />
 
-      <Section tone="white">
+      {formSection?.visible !== false && <Section tone="white" style={{ backgroundColor: formSection?.backgroundColor || undefined, backgroundImage: formSection?.backgroundImage ? `url("${formSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5 xl:col-span-4">
             <ContactDetails />
@@ -62,16 +64,16 @@ export default async function ContactPage({
             </Suspense>
           </div>
         </Container>
-      </Section>
+      </Section>}
 
-      <Section tone="cream-soft">
+      {faqSection?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: faqSection?.backgroundColor || undefined, backgroundImage: faqSection?.backgroundImage ? `url("${faqSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="FAQ"
+              eyebrow={faqSection?.eyebrow || "FAQ"}
               rule
-              title="Questions we are asked most"
-              intro="If your question is not here, ask it directly — we would rather answer it than have you guess."
+              title={faqSection?.heading || "Questions we are asked most"}
+              intro={faqSection?.body || "If your question is not here, ask it directly — we would rather answer it than have you guess."}
             />
             <p className="mt-8 border-l-[3px] border-[#FF9800] bg-white p-6 text-[0.9rem] leading-relaxed text-slate-700">
               For anything relating to business or investment opportunities, please read the{' '}
@@ -111,7 +113,7 @@ export default async function ContactPage({
             __html: JSON.stringify(faqJsonLd(contactFaqs, '/contact')),
           }}
         />
-      </Section>
+      </Section>}
     </>
   );
 }
