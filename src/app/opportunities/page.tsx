@@ -30,7 +30,7 @@ export default function OpportunitiesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Business & Investment"
+        cmsSlug="/opportunities" eyebrow="Business & Investment"
         title="Two journeys. Chosen once, never mixed."
         intro="Heavenward Place introduces selected Business Opportunities and Investment Opportunities. They work differently, so each has its own journey — pick one and you will only ever see that journey's content. We present opportunities at a high level, capture your interest and start a relationship: we do not run a public marketplace, and we do not promise returns."
         image="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=2200&q=80"
