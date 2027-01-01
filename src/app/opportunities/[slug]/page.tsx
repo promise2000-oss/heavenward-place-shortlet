@@ -55,8 +55,8 @@ export default async function OpportunityPage({ params }: { params: Promise<Para
   const cms = await getPublishedCMSContent();
   const categoryItems = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', opportunityCategories);
   const opportunityItems = cmsRecords<Opportunity>(cms, 'opportunities', opportunities);
-  const category = categoryItems.find((item) => item.slug === slug) ?? getCategory(slug);
-  const opportunity = opportunityItems.find((item) => item.slug === slug) ?? getOpportunity(slug);
+  const category = categoryItems.find((item) => item.slug === slug);
+  const opportunity = opportunityItems.find((item) => item.slug === slug);
 
   if (!category && !opportunity) notFound();
 
