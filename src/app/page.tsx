@@ -23,6 +23,8 @@ import { properties as seedProperties } from '@/data/properties';
 import type { Property } from '@/data/types';
 import type { InsightPost } from '@/data/types';
 import { insightPosts as seedPosts } from '@/data/insights';
+import { WHY_POINTS, TRUST_POINTS, PROCESS_HOSPITALITY, PROCESS_OPPORTUNITY } from '@/data/site';
+import { opportunityCategories as seedOpportunityCategories } from '@/data/opportunities';
 
 export const metadata: Metadata = buildMetadata({
   path: '/',
@@ -88,10 +90,10 @@ export default async function HomePage() {
       <Hero content={heroContent} />
       <HospitalityOverview cms={section('hospitality')} />
       <FeaturedApartments properties={featured} cms={section('featured-stays')} />
-      <WhyHeavenward cms={section('why-heavenward')} />
-      <OpportunityOverview cms={section('opportunities')} />
-      <HowItWorks cms={section('how-it-works')} />
-      <TrustSection cms={section('trust')} />
+      <WhyHeavenward cms={section('why-heavenward')} points={whyPoints} />
+      <OpportunityOverview cms={section('opportunities')} categoryItems={categories} />
+      <HowItWorks cms={section('how-it-works')} hospitalitySteps={hospitalitySteps} opportunitySteps={opportunitySteps} />
+      <TrustSection cms={section('trust')} points={trustPoints} />
       <ConciergeBenefits cms={section('concierge')} />
       {section('faq')?.visible !== false && <FaqSection
         heading={section('faq')?.heading || "Common questions about Heavenward Place"}
