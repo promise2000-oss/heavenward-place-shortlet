@@ -243,7 +243,7 @@ export function InvestmentContent({ categoryItems, opportunityItems, introSectio
             </div>
           </div>
         </Container>
-      </Section>
+      </Section>}
     </>
   );
 }
