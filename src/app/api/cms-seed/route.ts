@@ -8,6 +8,7 @@ import { BRAND_FAQS, CONTACT_FAQS } from '@/data/faqs';
 import { CONCIERGE_SERVICES } from '@/data/types';
 import { BUSINESS_SERVICES, WHY_POINTS, TRUST_POINTS, PROCESS_HOSPITALITY, PROCESS_OPPORTUNITY } from '@/data/site';
 import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
+import { AVAILABILITY_BLOCKS } from '@/data/blocks';
 
 export const dynamic = 'force-static';
 
@@ -38,6 +39,7 @@ export async function GET() {
       audiences: ABOUT_AUDIENCES.map((description, index) => ({ id: `audience-${index + 1}`, description })),
       hospitalityServices: ABOUT_HOSPITALITY_SERVICES,
       trustPrinciples: ABOUT_TRUST_PRINCIPLES,
+      availabilityBlocks: AVAILABILITY_BLOCKS,
     },
   }, {
     headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600' },
