@@ -37,7 +37,6 @@ export const dynamic = 'force-dynamic';
 
 export default async function ConciergePage() {
   const cms = await getPublishedCMSContent();
-  const intro = findCMSSection(cms, '/concierge');
   const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES);
   return (
     <>
