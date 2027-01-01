@@ -18,24 +18,30 @@ export const dynamic = 'force-static';
  * records, credentials, internal notes or private booking data are exposed.
  */
 export async function GET() {
+  const publicProperties = properties.filter((property) => property.isActive);
+  const publicInsights = insightPosts.filter((post) => post.status === 'PUBLISHED');
+  const publicOpportunities = opportunities.filter((item) => item.status === 'PUBLISHED');
+  const publicBusinessOpportunities = businessOpportunities.filter((item) => item.status === 'PUBLISHED');
+  const publicCategories = opportunityCategories.filter((item) => item.isActive);
+  const publicAvailability = AVAILABILITY_BLOCKS.map(({ id, propertyId, startDate, endDate, reason, source }) => ({ id, propertyId, startDate, endDate, reason, source, note: null, bookingId: null }));
   return NextResponse.json({
     site: { name: SITE.name, tagline: SITE.tagline, description: SITE.description, homepageTitle: SITE.homepageTitle, logoUrl: '/brand/heavenward-primary.svg', faviconUrl: '/brand/house-mark.svg', contact: SITE.contact, social: SITE.social.map((item) => ({ ...item, visible: true })) },
     navigation: NAV.map((item) => ({ label: item.label, href: item.href, visible: true })),
     footer: { tagline: SITE.tagline, description: SITE.description, copyright: '© {year} Heavenward Place. All rights reserved.', backgroundColor: BRAND.black, backgroundImage: '', links: [...NAV.filter((item) => item.href !== '/opportunities'), { label: 'Business & Investment Opportunities', href: '/opportunities', visible: true }].map((item) => ({ label: item.label, href: item.href, visible: true })) },
     collections: {
-      properties,
-      insights: insightPosts,
+      properties: publicProperties,
+      insights: publicInsights,
       insightCategories,
-      opportunityCategories,
-      opportunities,
+      opportunityCategories: publicCategories,
+      opportunities: publicOpportunities,
       opportunityDisclaimer: [opportunityDisclaimer],
-      businessOpportunities,
+      businessOpportunities: publicBusinessOpportunities,
       legalPages,
       faqs: [
         ...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' })),
         ...CONTACT_FAQS.map((item) => ({ ...item, group: 'contact' })),
-        ...accommodationFaqs({ min: Math.min(...properties.map((p) => p.baseNightlyPrice)), max: Math.max(...properties.map((p) => p.baseNightlyPrice)) }, [...new Set(properties.map((p) => p.area))]).map((item) => ({ ...item, group: 'stay' })),
-        ...properties.flatMap((property) => propertyFaqs(property).map((item) => ({ ...item, group: 'property', propertySlug: property.slug }))),
+        ...accommodationFaqs({ min: Math.min(...publicProperties.map((p) => p.baseNightlyPrice)), max: Math.max(...publicProperties.map((p) => p.baseNightlyPrice)) }, [...new Set(publicProperties.map((p) => p.area))]).map((item) => ({ ...item, group: 'stay' })),
+        ...publicProperties.flatMap((property) => propertyFaqs(property).map((item) => ({ ...item, group: 'property', propertySlug: property.slug }))),
       ],
       conciergeServices: CONCIERGE_SERVICES,
       businessServices: BUSINESS_SERVICES,
@@ -48,7 +54,7 @@ export async function GET() {
       hospitalityServices: ABOUT_HOSPITALITY_SERVICES,
       trustPrinciples: ABOUT_TRUST_PRINCIPLES,
       conciergeBenefits: CONCIERGE_BENEFITS,
-      availabilityBlocks: AVAILABILITY_BLOCKS,
+      availabilityBlocks: publicAvailability,
     },
   }, {
     headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600' },
