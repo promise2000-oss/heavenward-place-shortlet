@@ -61,7 +61,7 @@ export function cmsNavigation(content: PublicCMSContent) {
 }
 
 /** Read a published CMS collection, retaining the current static records as fallback. */
-export function cmsRecords<T>(content: PublicCMSContent, key: string, fallback: T[]): T[] {
+export function cmsRecords<T>(content: PublicCMSContent, key: string, fallback: readonly T[]): T[] {
   const records = content.collections?.[key];
-  return Array.isArray(records) ? records as T[] : fallback;
+  return Array.isArray(records) ? records as T[] : [...fallback];
 }
