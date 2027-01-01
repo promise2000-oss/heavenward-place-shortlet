@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     type: 'website',
     url: absoluteUrl('/'),
     title: homepageTitle,
-    description: SITE.description,
+    description,
     siteName,
     locale: SITE.locale,
     images: [
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE.homepageTitle,
+    title: homepageTitle,
     description: SITE.description,
     images: [absoluteUrl('/opengraph-image')],
   },
