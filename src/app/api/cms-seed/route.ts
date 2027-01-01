@@ -6,7 +6,7 @@ import { businessOpportunities } from '@/data/business-opportunities';
 import { legalPages } from '@/data/legal';
 import { BRAND_FAQS, CONTACT_FAQS } from '@/data/faqs';
 import { CONCIERGE_SERVICES } from '@/data/types';
-import { BUSINESS_SERVICES, WHY_POINTS, TRUST_POINTS, PROCESS_HOSPITALITY, PROCESS_OPPORTUNITY } from '@/data/site';
+import { SITE, BUSINESS_SERVICES, WHY_POINTS, TRUST_POINTS, PROCESS_HOSPITALITY, PROCESS_OPPORTUNITY } from '@/data/site';
 import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
 import { AVAILABILITY_BLOCKS } from '@/data/blocks';
 
@@ -19,6 +19,7 @@ export const dynamic = 'force-static';
  */
 export async function GET() {
   return NextResponse.json({
+    site: { name: SITE.name, tagline: SITE.tagline, description: SITE.description, homepageTitle: SITE.homepageTitle, logoUrl: '/brand/heavenward-primary.svg', faviconUrl: '/brand/house-mark.svg', contact: SITE.contact, social: SITE.social.map((item) => ({ ...item, visible: true })) },
     collections: {
       properties,
       insights: insightPosts,
