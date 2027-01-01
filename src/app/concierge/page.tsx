@@ -8,6 +8,7 @@ import { Stagger, StaggerItem, Reveal } from '@/components/motion/Motion';
 import { CarIcon, ChefIcon, HousekeepingIcon, SparkleIcon, ToolIcon, TruckIcon } from '@/components/concierge/concierge-icons';
 import { CarIcon as CarAlt, ChefIcon as ChefAlt } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
+import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Concierge & Extended-Stay Services in Lagos',
@@ -32,7 +33,12 @@ const ICONS: Record<string, (p: { className?: string }) => React.JSX.Element> = 
   OTHER: SparkleIcon,
 };
 
-export default function ConciergePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function ConciergePage() {
+  const cms = await getPublishedCMSContent();
+  const intro = findCMSSection(cms, '/concierge');
+  const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES);
   return (
     <>
       <PageHeader
