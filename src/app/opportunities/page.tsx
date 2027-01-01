@@ -115,7 +115,7 @@ export default async function OpportunitiesPage() {
               <InterestForm disclaimerVersion={disclaimer.version} journey={null} stayAreas={areas} />
             </div>
           </Container>
-        </Section>}
+        </Section>
       </DisclaimerGate>
     </>
   );
