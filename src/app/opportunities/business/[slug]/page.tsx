@@ -19,7 +19,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const opportunity = getBusinessOpportunity(slug);
+  const cms = await getPublishedCMSContent();
+  const businessItems = cmsRecords<BusinessOpportunity>(cms, 'businessOpportunities', seedBusinessOpportunities);
+  const opportunity = businessItems.find((item) => item.slug === slug);
   if (!opportunity || opportunity.status !== 'PUBLISHED') {
     return buildMetadata({ title: 'Opportunity not found', path: `/opportunities/business/${slug}`, noIndex: true });
   }
