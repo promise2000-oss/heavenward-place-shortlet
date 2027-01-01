@@ -7,6 +7,7 @@ import { PhoneIcon } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
 import { opportunityCategories, opportunities } from '@/data/opportunities';
 import type { Opportunity, OpportunityCategory } from '@/data/types';
+import type { PublicCMSSection } from '@/lib/cms/public-content';
 
 /**
  * The INVESTMENT journey catalogue (PRD §1.1, §2).
@@ -16,21 +17,21 @@ import type { Opportunity, OpportunityCategory } from '@/data/types';
  * investment opportunities that sit under them — and nothing from the Business
  * journey, because the two journeys are kept separate.
  */
-export function InvestmentContent({ categoryItems, opportunityItems }: { categoryItems?: OpportunityCategory[]; opportunityItems?: Opportunity[] }) {
+export function InvestmentContent({ categoryItems, opportunityItems, introSection, listingSection }: { categoryItems?: OpportunityCategory[]; opportunityItems?: Opportunity[]; introSection?: PublicCMSSection; listingSection?: PublicCMSSection }) {
   const categories = categoryItems ?? opportunityCategories;
   const rows = (opportunityItems ?? opportunities).filter((o) => o.status === 'PUBLISHED');
 
   return (
     <>
       {/* Positioning */}
-      <Section tone="white">
+      {introSection?.visible !== false && <Section tone="white" style={{ backgroundColor: introSection?.backgroundColor || undefined, backgroundImage: introSection?.backgroundImage ? `url("${introSection.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Investment Opportunities"
-                title="Opportunity discovery. Not a marketplace."
-                intro="This is a curated introduction service for investment opportunities. It is designed to start a conversation with people whose interest, capital range and geography actually match a selected opportunity — not to transact publicly at scale."
+                eyebrow={introSection?.eyebrow || "Investment Opportunities"}
+                title={introSection?.heading || "Opportunity discovery. Not a marketplace."}
+                intro={introSection?.body || "This is a curated introduction service for investment opportunities. It is designed to start a conversation with people whose interest, capital range and geography actually match a selected opportunity — not to transact publicly at scale."}
               />
             </div>
             <div className="lg:col-span-7">
@@ -83,7 +84,7 @@ export function InvestmentContent({ categoryItems, opportunityItems }: { categor
       </Section>
 
       {/* Categories */}
-      <Section tone="cream-soft">
+      {listingSection?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: listingSection?.backgroundColor || undefined, backgroundImage: listingSection?.backgroundImage ? `url("${listingSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
         <Container>
           <SectionHeading
             eyebrow="Six Investment Categories"
@@ -242,7 +243,7 @@ export function InvestmentContent({ categoryItems, opportunityItems }: { categor
             </div>
           </div>
         </Container>
-      </Section>
+      </Section>}
     </>
   );
 }
