@@ -85,6 +85,12 @@ export default async function HomePage() {
   }));
 
   const posts = cmsRecords<InsightPost>(cms, 'insights', seedPosts).filter((post) => post.status === 'PUBLISHED').slice(0, 3);
+  const whyPoints = cmsRecords(cms, 'whyPoints', WHY_POINTS);
+  const categories = cmsRecords(cms, 'opportunityCategories', seedOpportunityCategories);
+  const hospitalitySteps = cmsRecords(cms, 'processHospitality', PROCESS_HOSPITALITY);
+  const opportunitySteps = cmsRecords(cms, 'processOpportunity', PROCESS_OPPORTUNITY);
+  const trustPoints = cmsRecords(cms, 'trustPoints', TRUST_POINTS);
+  const conciergeBenefits = cmsRecords(cms, 'conciergeBenefits', CONCIERGE_BENEFITS);
 
   return (
     <>
