@@ -15,7 +15,7 @@ export function Footer({ content }: { content?: FooterCMS }) {
   const year = new Date().getFullYear();
   const footerLinks = content?.links?.filter((item) => item.visible !== false) ?? NAV;
   const tagline = content?.tagline ?? SITE.tagline;
-  const description = content?.description ?? '{description}';
+  const description = content?.description ?? 'A corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation — and a trusted gateway to selected business and investment opportunities.';
 
   return (
     <footer className="section-black grid-texture-dark overflow-hidden" style={{ backgroundColor: content?.backgroundColor, backgroundImage: content?.backgroundImage ? `linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92)),url("${content.backgroundImage}")` : undefined, backgroundSize: "cover", backgroundPosition: "center" }}>
@@ -27,13 +27,11 @@ export function Footer({ content }: { content?: FooterCMS }) {
           <div className="flex flex-col items-center gap-6 text-center">
             <Logo variant="light" height={54} href={null} />
             <p className="max-w-2xl text-balance font-display text-2xl leading-tight text-white sm:text-3xl">
-              More Than A Place, It’s A Higher Calling.
+              {tagline}
             </p>
             <span className="rule-short" aria-hidden="true" />
             <p className="max-w-3xl text-pretty text-[0.95rem] leading-relaxed text-slate-300">
-              Premium corporate housing, serviced shortlet apartments and concierge services for
-              corporate clients, business travellers, expatriates and individuals — alongside a
-              curated introduction to selected business and investment opportunities.
+              {description}
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -60,9 +58,7 @@ export function Footer({ content }: { content?: FooterCMS }) {
         <div className="lg:col-span-4">
           <Logo variant="light" height={46} href={null} />
           <p className="mt-6 max-w-sm text-[0.9rem] leading-relaxed text-slate-400">
-            A corporate housing and lifestyle solutions company providing secure, comfortable and
-            premium accommodation — and a trusted gateway to selected business and investment
-            opportunities.
+            {description}
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             {SITE.social.map((s) => (
