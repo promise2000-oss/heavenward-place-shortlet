@@ -54,7 +54,7 @@ export function BookingFlow({
   initialAddOns = [],
 }: {
   property: Property;
-  bookingCopy?: Record<string, string>;
+  bookingCopy?: Record<string, string | string[]>;
   blocks: DateBlock[];
   displayPrice: number;
   /** Pre-selection carried across from the property page. */
@@ -176,12 +176,12 @@ export function BookingFlow({
               {bookingCopy?.nextStepsHeading || 'WHAT HAPPENS NEXT'}
             </p>
             <ol className="mt-4 flex flex-col gap-4">
-              {[
+              {(Array.isArray(bookingCopy?.nextSteps) ? bookingCopy.nextSteps : [
                 'We check the dates against our live schedule and confirm your residence.',
                 'You receive a final quote and an invoice. Nothing is charged yet.',
                 'We verify your identity over a secure channel, then send access details.',
                 'Your address, access instructions and concierge contact are shared before you land.',
-              ].map((text, i) => (
+              ]).map((text, i) => (
                 <li key={text} className="flex gap-3.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-black text-[0.7rem] font-bold text-black">
                     {i + 1}
