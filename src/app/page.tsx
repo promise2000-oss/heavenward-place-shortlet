@@ -87,12 +87,12 @@ export default async function HomePage() {
       <HowItWorks cms={section('how-it-works')} />
       <TrustSection cms={section('trust')} />
       <ConciergeBenefits cms={section('concierge')} />
-      <FaqSection
-        heading="Common questions about Heavenward Place"
-        intro="Direct answers about the brand, accommodation types, Lagos coverage and how enquiries work."
+      {section('faq')?.visible !== false && <FaqSection
+        heading={section('faq')?.heading || "Common questions about Heavenward Place"}
+        intro={section('faq')?.body || "Direct answers about the brand, accommodation types, Lagos coverage and how enquiries work."}
         items={BRAND_FAQS}
         path="/"
-      />
+      />}
       <InsightsTeaser posts={posts} cms={section('insights')} />
       <ContactCta cms={section('contact')} />
     </>
