@@ -80,6 +80,8 @@ export default async function PropertyPage({
 
   const availabilityBlocks = cmsRecords(cms, 'availabilityBlocks', AVAILABILITY_BLOCKS);
   const blocks = blocksForProperty(availabilityBlocks, property.id);
+  const faqRecords = cmsRecords(cms, 'faqs', propertyFaqs(property).map((item) => ({ ...item, group: 'property', propertySlug: property.slug })));
+  const pageFaqs = faqRecords.filter((item: any) => item.group === 'property' && item.propertySlug === property.slug);
 
   const facts = [
     { icon: BedIcon, label: property.bedrooms === 0 ? 'Studio' : `${property.bedrooms} bedroom${property.bedrooms === 1 ? '' : 's'}` },
@@ -397,7 +399,7 @@ export default async function PropertyPage({
       <FaqSection
         heading={`Questions about ${property.name}`}
         intro="Accommodation details, location and how to enquire about this residence."
-        items={propertyFaqs(property)}
+        items={pageFaqs}
         path={`/stay/${property.slug}`}
       />
 
