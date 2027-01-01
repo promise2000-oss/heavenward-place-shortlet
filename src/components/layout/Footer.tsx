@@ -15,7 +15,7 @@ export function Footer({ content, site }: { content?: FooterCMS; site?: FooterSi
   const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
   const social = site?.social?.filter((item) => item.visible !== false) ?? SITE.social;
   const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hello Heavenward Place, I would like to enquire about accommodation.')}`;
-  const description = content?.description ?? 'A corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation — and a trusted gateway to selected business and investment opportunities.';
+  const description = content?.description ?? site?.description ?? 'A corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation — and a trusted gateway to selected business and investment opportunities.';
 
   return (
     <footer className="section-black grid-texture-dark overflow-hidden" style={{ backgroundColor: content?.backgroundColor, backgroundImage: content?.backgroundImage ? `linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92)),url("${content.backgroundImage}")` : undefined, backgroundSize: "cover", backgroundPosition: "center" }}>
