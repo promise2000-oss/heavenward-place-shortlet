@@ -35,6 +35,7 @@ export async function GET() {
       opportunityCategories: publicCategories,
       opportunities: publicOpportunities,
       opportunityDisclaimer: [opportunityDisclaimer],
+      bookingCopy: [{ id: "booking-flow", completionEyebrow: "— Booking request", completionHeading: "One last step, and it is a real one.", completionIntro: "Your request is ready. Send it through whichever channel suits you and a member of the team will come back with confirmed availability and a final total.", nextStepsHeading: "WHAT HAPPENS NEXT", datesHeading: "When would you like to stay?", datesIntro: "Pick your dates and we will price the stay immediately. Nothing is reserved until we confirm with you.", guestsHeading: "Who is staying?", guestsIntro: "Just enough for us to prepare and to reach you about this stay.", noDocumentsHeading: "No documents needed here", noDocumentsBody: "We do not ask for a passport or ID number on this site — there is nowhere encrypted to store one. We verify your identity properly when we confirm the booking, over a secure channel and directly with you.", summaryHeading: "YOUR STAY", indicativeRateHeading: "INDICATIVE RATE", indicativeTotalLabel: "Indicative total", continueLabel: "CONTINUE", invalidDatesLabel: "SELECT VALID DATES TO CONTINUE" }],
       businessOpportunities: publicBusinessOpportunities,
       legalPages,
       faqs: [
