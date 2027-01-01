@@ -56,7 +56,7 @@ export const CONCIERGE_OPTIONS = [
  */
 const SERVICE_ICONS: Record<string, typeof CarIcon> = { PICKUP: CarIcon, PRIVATE_CHEF: ChefIcon, HOUSEKEEPING: HousekeepingIcon, MAINTENANCE: ToolIcon, TRANSPORT: TruckIcon, OTHER: SparkleIcon };
 
-export function ConciergeRequestForm({ compact = false, serviceRecords, copy = {} }: { compact?: boolean; serviceRecords?: Array<{ key: string; name: string; description: string }>; copy?: Record<string, string> }) {
+export function ConciergeRequestForm({ compact = false, serviceRecords, copy = {}, contact }: { compact?: boolean; serviceRecords?: Array<{ key: string; name: string; description: string }>; copy?: Record<string, string>; contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string } }) {
   const options = serviceRecords?.length ? serviceRecords.map((service) => ({ key: service.key, label: service.name, description: service.description, Icon: SERVICE_ICONS[service.key] ?? SparkleIcon })) : CONCIERGE_OPTIONS;
   const t = (key: string, fallback: string) => copy[key] || fallback;
   const [type, setType] = useState<string>(options[0]?.key ?? 'PICKUP');
@@ -94,6 +94,8 @@ export function ConciergeRequestForm({ compact = false, serviceRecords, copy = {
             subject={enquiry.subject}
             body={enquiry.body}
             onCopy={() => copyEnquiry(enquiry.body)}
+            copy={copy}
+            contact={contact}
           />
           <button
             type="button"
