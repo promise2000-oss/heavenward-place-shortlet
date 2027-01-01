@@ -89,7 +89,7 @@ export default async function StayPage({
   const areaOptions = [...new Set(all.map((property) => property.area))].sort();
   const typeOptions = [...new Set(all.map((property) => property.type))].sort();
   const amenityOptions = [...new Set(all.flatMap((property) => property.amenities))].sort();
-  const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES);
+  const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES).filter((service: any) => service.isActive !== false);
   const listingsSection = findCMSSection(cms, '/stay', 'stay-listings');
   const benefitsSection = findCMSSection(cms, '/stay', 'stay-benefits');
   const faqSection = findCMSSection(cms, '/stay', 'stay-faq');
