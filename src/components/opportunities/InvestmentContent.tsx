@@ -17,7 +17,7 @@ import type { PublicCMSSection } from '@/lib/cms/public-content';
  * investment opportunities that sit under them — and nothing from the Business
  * journey, because the two journeys are kept separate.
  */
-export function InvestmentContent({ categoryItems, opportunityItems, introSection, listingSection }: { categoryItems?: OpportunityCategory[]; opportunityItems?: Opportunity[]; introSection?: PublicCMSSection; listingSection?: PublicCMSSection }) {
+export function InvestmentContent({ categoryItems, opportunityItems, introSection, listingSection, opportunityListSection }: { categoryItems?: OpportunityCategory[]; opportunityItems?: Opportunity[]; introSection?: PublicCMSSection; listingSection?: PublicCMSSection; opportunityListSection?: PublicCMSSection }) {
   const categories = categoryItems ?? opportunityCategories;
   const rows = (opportunityItems ?? opportunities).filter((o) => o.status === 'PUBLISHED');
 
@@ -81,7 +81,7 @@ export function InvestmentContent({ categoryItems, opportunityItems, introSectio
             </div>
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Categories */}
       {listingSection?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: listingSection?.backgroundColor || undefined, backgroundImage: listingSection?.backgroundImage ? `url("${listingSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
@@ -137,21 +137,21 @@ export function InvestmentContent({ categoryItems, opportunityItems, introSectio
             })}
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Opportunity list */}
-      <Section tone="white">
+      {opportunityListSection?.visible !== false && <Section tone="white" style={{ backgroundColor: opportunityListSection?.backgroundColor || undefined, backgroundImage: opportunityListSection?.backgroundImage ? `url("${opportunityListSection.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <Container>
           <SectionHeading
-            eyebrow="Currently Presented"
+            eyebrow={opportunityListSection?.eyebrow || "Currently Presented"}
             display
-            title="Selected investment opportunities"
-            intro="High-level information only, and deliberately so. Nothing here is complete, independently verified by us, or investment, legal or tax advice."
+            title={opportunityListSection?.heading || "Selected investment opportunities"}
+            intro={opportunityListSection?.body || "High-level information only, and deliberately so. Nothing here is complete, independently verified by us, or investment, legal or tax advice."}
           />
 
           <div className="mt-14 flex flex-col gap-6">
             {rows.map((opportunity) => {
-              const category = opportunityCategories.find((c) => c.slug === opportunity.categorySlug);
+              const category = categories.find((c) => c.slug === opportunity.categorySlug);
               return (
                 <article
                   key={opportunity.slug}
@@ -243,7 +243,7 @@ export function InvestmentContent({ categoryItems, opportunityItems, introSectio
             </div>
           </div>
         </Container>
-      </Section>}
+      </Section>
     </>
   );
 }
