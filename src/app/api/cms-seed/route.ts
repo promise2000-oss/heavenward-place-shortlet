@@ -6,6 +6,8 @@ import { businessOpportunities } from '@/data/business-opportunities';
 import { legalPages } from '@/data/legal';
 import { BRAND_FAQS, CONTACT_FAQS } from '@/data/faqs';
 import { CONCIERGE_SERVICES } from '@/data/types';
+import { BUSINESS_SERVICES, WHY_POINTS, TRUST_POINTS, PROCESS_HOSPITALITY, PROCESS_OPPORTUNITY } from '@/data/site';
+import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
 
 export const dynamic = 'force-static';
 
@@ -27,6 +29,15 @@ export async function GET() {
       legalPages,
       faqs: [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' })), ...CONTACT_FAQS.map((item) => ({ ...item, group: 'contact' }))],
       conciergeServices: CONCIERGE_SERVICES,
+      businessServices: BUSINESS_SERVICES,
+      whyPoints: WHY_POINTS,
+      trustPoints: TRUST_POINTS,
+      processHospitality: PROCESS_HOSPITALITY,
+      processOpportunity: PROCESS_OPPORTUNITY,
+      aboutPhilosophy: ABOUT_PHILOSOPHY,
+      audiences: ABOUT_AUDIENCES.map((description, index) => ({ id: `audience-${index + 1}`, description })),
+      hospitalityServices: ABOUT_HOSPITALITY_SERVICES,
+      trustPrinciples: ABOUT_TRUST_PRINCIPLES,
     },
   }, {
     headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600' },
