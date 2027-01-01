@@ -39,6 +39,7 @@ export default async function InvestmentJourneyPage() {
   return (
     <>
       <PageHeader
+        cmsSlug="/opportunities/investment"
         eyebrow="Investment Opportunities"
         title="Six categories. Considered, not sold."
         intro="This is the Investment journey. It presents six curated investment categories at a high level — each opportunity sets out the roles of Heavenward Place and of you, the applicable terms, the risks and any expected time horizon before you decide to proceed. No returns are guaranteed."
