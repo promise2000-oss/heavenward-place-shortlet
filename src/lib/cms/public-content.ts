@@ -17,6 +17,7 @@ export type PublicCMSContent = {
   navigation?: Array<{ label: string; href: string; visible?: boolean }>;
   footer?: { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: Array<{label:string;href:string;visible?:boolean}> };
   pages?: Array<{ slug: string; name?: string; sections: PublicCMSSection[] }>;
+  collections?: Record<string, unknown[]>;
 };
 
 const FALLBACK: PublicCMSContent = {};
@@ -57,4 +58,10 @@ export function findCMSSection(
 
 export function cmsNavigation(content: PublicCMSContent) {
   return content.navigation?.filter((item) => item.visible !== false && item.label && item.href);
+}
+
+/** Read a published CMS collection, retaining the current static records as fallback. */
+export function cmsRecords<T>(content: PublicCMSContent, key: string, fallback: T[]): T[] {
+  const records = content.collections?.[key];
+  return Array.isArray(records) ? records as T[] : fallback;
 }
