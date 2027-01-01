@@ -37,12 +37,6 @@ const CATEGORIES = [
   },
 ] as const;
 
-const DETAILS = [
-  { label: 'Response time', value: 'Within one business day', Icon: TruckIcon },
-  { label: 'Concierge hours', value: 'Mon – Sat, 8:00 AM – 8:00 PM WAT', Icon: HousekeepingIcon },
-  { label: 'Guests in residence', value: 'Emergency line available 24/7', Icon: CarIcon },
-];
-
 export function ContactForm({
   initialCategory = 'GENERAL',
   copy = {},
