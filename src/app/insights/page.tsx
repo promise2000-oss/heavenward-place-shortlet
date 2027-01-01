@@ -3,21 +3,16 @@ import { buildMetadata } from '@/lib/seo';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { InsightsBrowser } from '@/components/insights/InsightsBrowser';
 import { insightPosts, insightCategories } from '@/data/insights';
-import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, getCMSPageSEO } from '@/lib/cms/public-content';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Insights — Corporate Housing & Lagos Accommodation Guides',
-  path: '/insights',
-  description:
-    'Practical guides from Heavenward Place on corporate housing in Lagos, relocating a team, shortlet and serviced accommodation, and business opportunity due diligence.',
-  keywords: [
-    'corporate housing Lagos guide',
-    'shortlet versus serviced apartments',
-    'business travel accommodation Lagos',
-    'investment education Nigeria',
-    'due diligence guide',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/insights', {
+    title: 'Insights on Corporate Housing, Hospitality & Opportunities',
+    description: 'Practical writing on corporate housing, serviced accommodation, hospitality, due diligence and selected opportunities.',
+  });
+  return buildMetadata({ ...seo, path: '/insights' });
+}
 
 export const dynamic = 'force-dynamic';
 
