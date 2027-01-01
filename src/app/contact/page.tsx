@@ -5,21 +5,16 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ContactForm, ContactDetails } from '@/components/contact/ContactForm';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { CONTACT_FAQS } from '@/data/faqs';
-import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection, getCMSPageSEO } from '@/lib/cms/public-content';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Contact & Booking Enquiries — Lagos Accommodation',
-  path: '/contact',
-  description:
-    'Contact Heavenward Place to enquire about shortlet apartments, serviced accommodation, extended stays or concierge services in Lagos. Call, email, WhatsApp or send an enquiry.',
-  keywords: [
-    'Heavenward Place booking',
-    'contact Heavenward Place',
-    'shortlet enquiry Lagos',
-    'corporate housing enquiry Lagos',
-    'serviced apartment enquiry',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/contact', {
+    title: 'Contact & Booking Enquiries — Lagos Accommodation',
+    description: 'Contact Heavenward Place to enquire about shortlet apartments, serviced accommodation, extended stays or concierge services in Lagos.',
+  });
+  return buildMetadata({ ...seo, path: '/contact' });
+}
 
 export default async function ContactPage({
   searchParams,
