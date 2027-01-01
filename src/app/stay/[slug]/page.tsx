@@ -68,7 +68,9 @@ export default async function PropertyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const property = findPropertyBySlug(slug);
+  const cms = await getPublishedCMSContent();
+  const propertyRecords = cmsRecords<Property>(cms, 'properties', seedProperties);
+  const property = propertyRecords.find((item) => item.slug === slug && item.isActive);
   if (!property) notFound();
 
   /*
