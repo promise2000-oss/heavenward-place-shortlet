@@ -6,6 +6,9 @@ import { InterestForm } from '@/components/opportunities/InterestForm';
 import { BusinessContent } from '@/components/opportunities/BusinessContent';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { businessOpportunities as seedBusinessOpportunities } from '@/data/business-opportunities';
+import type { BusinessOpportunity } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Business Opportunities',
@@ -20,7 +23,11 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export default function BusinessJourneyPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function BusinessJourneyPage() {
+  const cms = await getPublishedCMSContent();
+  const businessItems = cmsRecords<BusinessOpportunity>(cms, 'businessOpportunities', seedBusinessOpportunities);
   const disclaimer = currentDisclaimer();
 
   return (
@@ -45,7 +52,7 @@ export default function BusinessJourneyPage() {
       </PageHeader>
 
       <DisclaimerGate disclaimer={disclaimer} storageKey="business">
-        <BusinessContent />
+        <BusinessContent items={businessItems} />
 
         {/* Interest form — inherits the BUSINESS category (PRD §3) */}
         <Section tone="white" id="interest">
