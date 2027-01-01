@@ -18,6 +18,7 @@ import { latestPosts } from '@/data/insights';
 import { BRAND_FAQS } from '@/data/faqs';
 import { FaqSection } from '@/components/aeo/FaqSection';
 import type { PropertyCardData } from '@/components/stay/PropertyCard';
+import { getPublishedCMSContent, findCMSSection } from '@/lib/cms/public-content';
 
 export const metadata: Metadata = buildMetadata({
   path: '/',
@@ -42,7 +43,9 @@ export const metadata: Metadata = buildMetadata({
  * investment overview → six categories → how it works → trust → concierge &
  * long stay → insights → contact → footer.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const cms = await getPublishedCMSContent();
+  const heroContent = findCMSSection(cms, '/', 'hero');
   const featured: PropertyCardData[] = featuredProperties(3).map((property) => ({
     slug: property.slug,
     name: property.name,
@@ -75,7 +78,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero content={heroContent} />
       <HospitalityOverview />
       <FeaturedApartments properties={featured} />
       <WhyHeavenward />
