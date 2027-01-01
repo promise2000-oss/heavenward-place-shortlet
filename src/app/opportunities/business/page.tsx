@@ -29,7 +29,7 @@ export default async function BusinessJourneyPage() {
   const cms = await getPublishedCMSContent();
   const businessItems = cmsRecords<BusinessOpportunity>(cms, 'businessOpportunities', seedBusinessOpportunities);
   const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
-  const introSection = findCMSSection(cms, '/opportunities/business', 'business-intro');
+  const introSection = findCMSSection(cms, '/opportunities/business', 'business-header');
   const listingSection = findCMSSection(cms, '/opportunities/business', 'business-listings');
   const interestSection = findCMSSection(cms, '/opportunities/business', 'business-interest');
 
