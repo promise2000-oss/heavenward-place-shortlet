@@ -6,22 +6,18 @@ import { InterestForm } from '@/components/opportunities/InterestForm';
 import { BusinessContent } from '@/components/opportunities/BusinessContent';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
-import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection, getCMSPageSEO } from '@/lib/cms/public-content';
 import { businessOpportunities as seedBusinessOpportunities } from '@/data/business-opportunities';
 import type { BusinessOpportunity, Disclaimer } from '@/data/types';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Business Opportunities',
-  path: '/opportunities/business',
-  description:
-    'Frequently updated business openings where the customer and Heavenward Place’s associates facilitate the business together, each with a defined role. No promised profits, no guaranteed returns.',
-  keywords: [
-    'business opportunities Nigeria',
-    'business partnership Lagos',
-    'operating business opportunity',
-    'distribution business Nigeria',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/opportunities/business', {
+    title: 'Business Opportunities',
+    description: 'Explore business openings with defined roles for customers, Heavenward Place and business associates.',
+  });
+  return buildMetadata({ ...seo, path: '/opportunities/business' });
+}
 
 export const dynamic = 'force-dynamic';
 
