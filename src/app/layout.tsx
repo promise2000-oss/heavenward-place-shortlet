@@ -5,6 +5,7 @@ import { Analytics } from '@/components/analytics/Analytics';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SITE } from '@/data/site';
+import { getPublishedCMSContent, cmsNavigation } from '@/lib/cms/public-content';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -58,7 +59,9 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const cms = await getPublishedCMSContent();
+  const navigation = cmsNavigation(cms);
   return (
     /*
      * `data-scroll-behavior="smooth"` opts back in to the pre-v16 behaviour of
@@ -70,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <Analytics />
       </head>
-      <body className="min-h-screen bg-white antialiased">
+      <body className="min-h-screen bg-white antialiased" style={{ '--hp-brand-orange': cms.brand?.orange ?? '#FF9800', '--hp-brand-black': cms.brand?.black ?? '#000000', '--hp-brand-cream': cms.brand?.cream ?? '#FFE0B1', '--hp-brand-cream-soft': cms.brand?.creamSoft ?? '#FFF5E6', '--hp-brand-white': cms.brand?.white ?? '#FFFFFF' } as React.CSSProperties}>
         <script
           type="application/ld+json"
           // Structured data is a static, first-party constant.
@@ -81,11 +84,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <>
           <div className="flex min-h-screen flex-col">
-            <Navbar />
+            <Navbar navigation={navigation} />
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer />
+            <Footer content={cms.footer} />
           </div>
         </>
       </body>
