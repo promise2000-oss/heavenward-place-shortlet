@@ -41,7 +41,9 @@ export const dynamic = 'force-dynamic';
 
 export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const cms = await getPublishedCMSContent();
+  const posts = cmsRecords<InsightPost>(cms, 'insights', insightPosts);
+  const post = posts.find((item) => item.slug === slug);
   if (!post) notFound();
 
   const related = insightPosts
