@@ -56,7 +56,7 @@ export default async function ContactPage({
       {formSection?.visible !== false && <Section tone="white" style={{ backgroundColor: formSection?.backgroundColor || undefined, backgroundImage: formSection?.backgroundImage ? `url("${formSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5 xl:col-span-4">
-            <ContactDetails />
+            <ContactDetails site={cms.site} />
           </div>
           <div className="lg:col-span-7 xl:col-span-8">
             <Suspense fallback={<div className="skeleton h-96 w-full" />}>
