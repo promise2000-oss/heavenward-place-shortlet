@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { ArrowIcon } from './opportunity-ui';
+import type { PublicCMSSection } from '@/lib/cms/public-content';
 
 /**
  * The two journeys (PRD §2).
@@ -9,14 +10,15 @@ import { ArrowIcon } from './opportunity-ui';
  * enter. Business Opportunities and Investment Opportunities are separate from
  * here on — once a journey is selected, only that journey's content is shown.
  */
-export function JourneyChooser() {
+export function JourneyChooser({ cms }: { cms?: PublicCMSSection }) {
+  if (cms?.visible === false) return null;
   return (
-    <Section tone="cream-soft">
+    <Section tone="cream-soft" style={{ backgroundColor: cms?.backgroundColor || undefined }}>
       <Container>
         <SectionHeading
-          eyebrow="Choose Your Journey"
+          eyebrow={cms?.eyebrow || "Choose Your Journey"}
           rule
-          title="Two kinds of opportunity, kept separate"
+          title={cms?.heading || "Two kinds of opportunity, kept separate"}
           intro="Business Opportunities and Investment Opportunities are different in how they work, so each has its own journey. Pick the one that describes what you are looking for — you will only ever see that journey's content."
           align="center"
         />
