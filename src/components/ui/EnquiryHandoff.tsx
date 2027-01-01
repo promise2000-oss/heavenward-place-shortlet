@@ -80,7 +80,7 @@ export function EnquiryHandoff({
           {t('sentHeading', 'Send it, and we will take it from there.')}
         </h3>
         <p className="mt-3 text-[0.92rem] leading-relaxed text-slate-700">
-          {reference ? <>Quote reference <strong className="text-black">{reference}</strong>. </> : null}
+          {reference ? <>{t('quoteReferenceLabel', 'Quote reference')} <strong className="text-black">{reference}</strong>. </> : null}
           {fill(t('sentIntro', 'We reply to every enquiry within one business day, usually much sooner. If it is urgent, call us and we will pick it up directly.'), { phone: contact.phone || SITE.contact.phone })}
         </p>
 
