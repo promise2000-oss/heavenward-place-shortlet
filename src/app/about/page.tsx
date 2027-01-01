@@ -94,7 +94,7 @@ export default async function AboutPage() {
       />
 
       {/* Who we are */}
-      <Section tone="white">
+      {who?.visible !== false && <Section tone="white" style={{ backgroundColor: who?.backgroundColor || undefined, backgroundImage: who?.backgroundImage ? `url("${who?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading lead eyebrow={who?.eyebrow || "Who We Are"} title={who?.heading || "Two connected offerings, one standard"} />
@@ -156,10 +156,10 @@ export default async function AboutPage() {
             </Reveal>
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Philosophy */}
-      <Section tone="black">
+      {philosophy?.visible !== false && <Section tone="black" style={{ backgroundColor: philosophy?.backgroundColor || undefined, backgroundImage: philosophy?.backgroundImage ? `url("${philosophy?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
@@ -187,10 +187,10 @@ export default async function AboutPage() {
             ))}
           </Stagger>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Hospitality services */}
-      <Section tone="white">
+      {hospitality?.visible !== false && <Section tone="white" style={{ backgroundColor: hospitality?.backgroundColor || undefined, backgroundImage: hospitality?.backgroundImage ? `url("${hospitality?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading
@@ -278,10 +278,10 @@ export default async function AboutPage() {
             </Reveal>
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Business & investment concept */}
-      <Section tone="cream-soft">
+      {concept?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: concept?.backgroundColor || undefined, backgroundImage: concept?.backgroundImage ? `url("${concept?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <Container>
           <SectionHeading
             eyebrow="The Concept"
@@ -342,10 +342,10 @@ export default async function AboutPage() {
             </div>
           </Reveal>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Who we serve */}
-      <Section tone="white">
+      {audience?.visible !== false && <Section tone="white" style={{ backgroundColor: audience?.backgroundColor || undefined, backgroundImage: audience?.backgroundImage ? `url("${audience?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -370,10 +370,10 @@ export default async function AboutPage() {
             </Stagger>
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Trust */}
-      <Section tone="black">
+      {trust?.visible !== false && <Section tone="black" style={{ backgroundColor: trust?.backgroundColor || undefined, backgroundImage: trust?.backgroundImage ? `url("${trust?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
@@ -411,10 +411,10 @@ export default async function AboutPage() {
             ))}
           </div>
         </Container>
-      </Section>
+      </Section>}
 
-      <FaqSection
-        heading="About Heavenward Place — common questions"
+      {section("about-faq")?.visible !== false && <FaqSection
+        heading={section("about-faq")?.heading || "About Heavenward Place — common questions"}
         intro="Who we are, where we operate and how to reach the team."
         items={aboutFaqs.filter((f: any) =>
           /^What is Heavenward Place|^Where does Heavenward Place operate|^Who is Heavenward Place accommodation|^How can I contact Heavenward Place/.test(
@@ -422,7 +422,7 @@ export default async function AboutPage() {
           ),
         )}
         path="/about"
-      />
+      />}
     </>
   );
 }
