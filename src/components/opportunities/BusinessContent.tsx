@@ -21,8 +21,8 @@ import type { BusinessOpportunity } from '@/data/types';
  * Place itself has a defined role. No listing promises perpetual high profit or
  * a guaranteed return.
  */
-export function BusinessContent() {
-  const rows = publishedBusinessOpportunities();
+export function BusinessContent({ items }: { items?: BusinessOpportunity[] }) {
+  const rows = items ?? publishedBusinessOpportunities();
 
   return (
     <>
