@@ -43,7 +43,7 @@ export async function PageHeader({
           <video autoPlay muted loop playsInline className="h-full w-full object-cover" poster={image}>
             <source src={section.videoUrl} />
           </video>
-        ) : (
+        ) : image ? (
           <Image
             src={image}
             unoptimized
@@ -54,7 +54,7 @@ export async function PageHeader({
             sizes="100vw"
             className="object-cover"
           />
-        )}
+        ) : null}
       </Parallax>
       <div className="scrim absolute inset-0 -z-10" />
       <div className="grid-texture-dark absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
