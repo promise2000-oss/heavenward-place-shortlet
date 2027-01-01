@@ -54,7 +54,10 @@ export const CONCIERGE_OPTIONS = [
  * request and not a booking, and offers WhatsApp as the fastest route for guests
  * already in residence who need something urgently.
  */
-export function ConciergeRequestForm({ compact = false }: { compact?: boolean }) {
+const SERVICE_ICONS: Record<string, typeof CarIcon> = { PICKUP: CarIcon, PRIVATE_CHEF: ChefIcon, HOUSEKEEPING: HousekeepingIcon, MAINTENANCE: ToolIcon, TRANSPORT: TruckIcon, OTHER: SparkleIcon };
+
+export function ConciergeRequestForm({ compact = false, serviceRecords }: { compact?: boolean; serviceRecords?: Array<{ key: string; name: string; description: string }> }) {
+  const options = serviceRecords?.length ? serviceRecords.map((service) => ({ key: service.key, label: service.name, description: service.description, Icon: SERVICE_ICONS[service.key] ?? SparkleIcon })) : CONCIERGE_OPTIONS;
   const [type, setType] = useState<string>('PICKUP');
   const [mealSlot, setMealSlot] = useState<string>('');
   const [preferredTime, setPreferredTime] = useState('');
@@ -64,7 +67,7 @@ export function ConciergeRequestForm({ compact = false }: { compact?: boolean })
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const option = CONCIERGE_OPTIONS.find((o) => o.key === type);
+    const option = options.find((o) => o.key === type);
 
     setEnquiry({
       subject: `Concierge request — ${option?.label ?? type}`,
@@ -128,7 +131,7 @@ export function ConciergeRequestForm({ compact = false }: { compact?: boolean })
             SERVICE REQUESTED
           </legend>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-            {CONCIERGE_OPTIONS.map((option) => {
+            {options.map((option) => {
               const active = type === option.key;
               return (
                 <label
