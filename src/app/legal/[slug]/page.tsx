@@ -20,7 +20,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const page = getLegalPage(slug);
+  const cms = await getPublishedCMSContent();
+  const documents = cmsRecords<LegalPage>(cms, 'legalPages', legalPages);
+  const page = documents.find((item) => item.slug === slug);
   if (!page) return buildMetadata({ title: 'Legal', path: `/legal/${slug}`, noIndex: true });
   return buildMetadata({
     title: page.seoTitle || page.title,
