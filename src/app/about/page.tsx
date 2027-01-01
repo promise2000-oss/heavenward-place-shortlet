@@ -15,19 +15,14 @@ import type { OpportunityCategory } from '@/data/types';
 import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
 import { BUSINESS_SERVICES } from '@/data/site';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'About — Corporate Housing & Shortlets in Lagos',
-  path: '/about',
-  description:
-    'Learn about Heavenward Place, a Lagos shortlet and corporate housing brand offering serviced apartments, executive accommodation and concierge services for business and leisure stays.',
-  keywords: [
-    'about Heavenward Place',
-    'Heavenward Place Lagos',
-    'corporate housing company Lagos',
-    'luxury shortlet apartments Lagos',
-    'premium serviced apartments Nigeria',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/about', {
+    title: 'About Heavenward Place',
+    description: 'Heavenward Place is a corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation experiences — and a trusted gateway connecting clients to carefully selected business and investment opportunities.',
+  });
+  return buildMetadata({ ...seo, path: '/about' });
+}
 
 const VISION =
   'To become a trusted global platform where comfort, corporate hospitality and opportunity access converge, creating premium living experiences while connecting individuals, companies and investors to valuable business and investment opportunities.';
