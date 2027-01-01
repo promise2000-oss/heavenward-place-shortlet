@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
-import { getBusinessOpportunity, publishedBusinessOpportunities } from '@/data/business-opportunities';
+import { publishedBusinessOpportunities } from '@/data/business-opportunities';
 import { currentDisclaimer, areas } from '@/lib/catalog';
 import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
 import { businessOpportunities as seedBusinessOpportunities } from '@/data/business-opportunities';
