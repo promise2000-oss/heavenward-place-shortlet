@@ -55,7 +55,7 @@ export default async function AboutPage() {
   const businessServices = cmsRecords(cms, 'businessServices', BUSINESS_SERVICES);
   const trustItems = cmsRecords(cms, 'trustPrinciples', ABOUT_TRUST_PRINCIPLES);
   const aboutFaqs = cmsRecords(cms, 'faqs', [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' }))]).filter((item: any) => !item.group || item.group === 'brand');
-  const whoParagraphs = who?.body ? who.body.split(/\\n\\s*\\n/).filter(Boolean) : [
+  const whoParagraphs = who?.body ? who.body.split(/\n\s*\n/).filter(Boolean) : [
     'We are a hospitality business first. Everything about how we operate — the residences we accept, the pricing we publish, the way we handle a booking that goes wrong — is built around a simple claim: a corporate guest should not have to think about their accommodation while they are thinking about their work.',
     'Alongside that, we act as a gateway to selected business and investment opportunities. We do this carefully and within clear limits. We introduce, we explain, we facilitate discussion, and we make ourselves useful — but we do not hold, pool or manage customer funds, we do not run an open marketplace, and we never state or imply guaranteed returns.',
   ];
