@@ -5,7 +5,9 @@ import { Analytics } from '@/components/analytics/Analytics';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SITE } from '@/data/site';
-import { getPublishedCMSContent, cmsNavigation } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsNavigation, cmsRecords } from '@/lib/cms/public-content';
+import { legalPages as seedLegalPages } from '@/data/legal';
+import type { LegalPage } from '@/data/types';
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getPublishedCMSContent();
@@ -68,6 +70,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cms = await getPublishedCMSContent();
   const navigation = cmsNavigation(cms);
+  const legalDocuments = cmsRecords<LegalPage>(cms, 'legalPages', seedLegalPages).map(({ slug, title }) => ({ slug, title }));
   return (
     /*
      * `data-scroll-behavior="smooth"` opts back in to the pre-v16 behaviour of
@@ -94,7 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer content={cms.footer} site={cms.site} />
+            <Footer content={cms.footer} site={cms.site} legalDocuments={legalDocuments} />
           </div>
         </>
       </body>
