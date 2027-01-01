@@ -39,6 +39,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
   if (!page) notFound();
 
   const others = documents.filter((p) => p.slug !== page.slug);
+  const contact = { ...SITE.contact, ...(cms.site?.contact ?? {}) };
 
   return (
     <>
@@ -94,12 +95,12 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
               </p>
               <p className="mt-3 text-[0.92rem] leading-relaxed text-slate-700">
                 Contact us at{' '}
-                <a href={`mailto:${SITE.contact.email}`} className="font-semibold text-black underline">
+                <a href={`mailto:${contact.email}`} className="font-semibold text-black underline">
                   {SITE.contact.email}
                 </a>{' '}
                 or{' '}
-                <a href={`tel:${SITE.contact.phoneHref}`} className="font-semibold text-black underline">
-                  {SITE.contact.phone}
+                <a href={`tel:${contact.phoneHref}`} className="font-semibold text-black underline">
+                  {contact.phone}
                 </a>
                 . Plain-language summaries are available on the{' '}
                 <Link href="/contact" className="font-semibold text-black underline">
