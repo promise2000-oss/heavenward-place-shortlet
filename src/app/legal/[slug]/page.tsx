@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { buildMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import { getLegalPage, legalPages } from '@/data/legal';
+import { legalPages } from '@/data/legal';
 import { RichContent } from '@/components/insights/RichContent';
 import { Badge, Container } from '@/components/ui/primitives';
 import { formatDate } from '@/lib/dates';
