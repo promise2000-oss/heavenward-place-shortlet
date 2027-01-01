@@ -70,7 +70,7 @@ export default async function CMSContentPage({ params }: { params: Promise<{ cms
               </video>
             ) : section.imageUrl ? (
               <div className="relative mt-10 aspect-[16/9] overflow-hidden">
-                <Image src={section.imageUrl} alt={section.name} fill unoptimized className="object-cover" sizes="100vw" />
+                <Image src={section.imageUrl} alt={section.name || page.name || 'Page section'} fill unoptimized className="object-cover" sizes="100vw" />
               </div>
             ) : null}
           </Container>
