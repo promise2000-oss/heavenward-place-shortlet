@@ -8,7 +8,7 @@ import type { PropertyCardData } from '@/components/stay/PropertyCard';
 import { CONCIERGE_SERVICES } from '@/data/types';
 import { accommodationFaqs } from '@/data/faqs';
 import { FaqSection } from '@/components/aeo/FaqSection';
-import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
 import { properties as seedProperties } from '@/data/properties';
 import type { Property } from '@/data/types';
 
@@ -98,6 +98,9 @@ export default async function StayPage({
   const typeOptions = [...new Set(all.map((property) => property.type))].sort();
   const amenityOptions = [...new Set(all.flatMap((property) => property.amenities))].sort();
   const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES);
+  const listingsSection = findCMSSection(cms, '/stay', 'stay-listings');
+  const benefitsSection = findCMSSection(cms, '/stay', 'stay-benefits');
+  const faqSection = findCMSSection(cms, '/stay', 'stay-faq');
 
   return (
     <>
@@ -123,7 +126,7 @@ export default async function StayPage({
           />
 
           <div className="mt-16 border-t border-slate-200 pt-10">
-            <p className="eyebrow text-black">— Included with your stay</p>
+            <p className="eyebrow text-black">— {benefitsSection?.eyebrow || "Included with your stay"}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service: any) => (
                 <div key={service.key} className="border border-slate-200 bg-white p-5">
