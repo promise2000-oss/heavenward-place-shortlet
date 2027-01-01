@@ -38,6 +38,7 @@ export function Hero({ content }: { content?: HeroCMS }) {
         <Parallax distance={70} scale>
           <Image
             src={content?.backgroundImage || content?.imageUrl || HERO_IMAGE}
+            unoptimized
             alt="Premium serviced apartment living area overlooking the Lagos skyline at dusk"
             fill
             priority
