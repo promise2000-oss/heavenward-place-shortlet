@@ -70,10 +70,7 @@ export default async function AboutPage() {
             <SectionHeading lead eyebrow={who?.eyebrow || "Who We Are"} title={who?.heading || "Two connected offerings, one standard"} />
             <div className="mt-8 flex flex-col gap-6 text-[1rem] leading-relaxed text-slate-700">
               <p>
-                We are a hospitality business first. Everything about how we operate — the
-                residences we accept, the pricing we publish, the way we handle a booking that
-                goes wrong — is built around a simple claim: a corporate guest should not have to
-                think about their accommodation while they are thinking about their work.
+                {who?.body || "We are a hospitality business first. Everything about how we operate — the residences we accept, the pricing we publish, the way we handle a booking that goes wrong — is built around a simple claim: a corporate guest should not have to think about their accommodation while they are thinking about their work."}
               </p>
               <p>
                 Alongside that, we act as a gateway to selected business and investment
@@ -170,27 +167,14 @@ export default async function AboutPage() {
               intro="Our primary offering: secure, comfortable and premium shortlet accommodation, purpose-built for corporate clients, business travellers, expatriates and individuals."
             />
             <Stagger className="mt-10 flex flex-col gap-5" stagger={0.08}>
-              {[
-                {
-                  title: 'Corporate housing & shortlet accommodation',
-                  description:
-                    'Serviced residences for companies, executives, consultants, auditors, investors and visiting personnel — with options suited to both short and extended stays.',
-                },
-                {
-                  title: 'Concierge services',
-                  description:
-                    'All applicable concierge services on request, during the booking process or after check-in, handled by one team that knows your booking.',
-                },
-                {
-                  title: 'Airport / preferred-location pickup',
-                  description:
-                    'Pickup from the airport, your preferred location or an agreed pickup point. Complimentary on stays of 7 nights or more; a paid add-on for shorter stays.',
-                },
-                {
-                  title: 'Premium private chef service',
-                  description:
-                    'A private chef preparing breakfast, lunch or dinner in your residence. Three meals per week are complimentary on 7+ night stays, maximum one per day; anything beyond is a paid service.',
-              ))
+              {hospitalityServices.map((service: any) => (
+                <StaggerItem key={service.title} y={14}>
+                  <div className="edge-orange border border-slate-200 p-6">
+                    <h3 className="font-heading text-[1rem] font-extrabold text-black">{service.title}</h3>
+                    <p className="mt-2.5 text-[0.88rem] leading-relaxed text-slate-600">{service.description}</p>
+                  </div>
+                </StaggerItem>
+              ))}
             </Stagger>
             <div className="mt-9">
               <Link
