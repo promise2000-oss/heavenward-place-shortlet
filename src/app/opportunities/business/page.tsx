@@ -6,7 +6,7 @@ import { InterestForm } from '@/components/opportunities/InterestForm';
 import { BusinessContent } from '@/components/opportunities/BusinessContent';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
-import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
 import { businessOpportunities as seedBusinessOpportunities } from '@/data/business-opportunities';
 import type { BusinessOpportunity, Disclaimer } from '@/data/types';
 
@@ -29,6 +29,9 @@ export default async function BusinessJourneyPage() {
   const cms = await getPublishedCMSContent();
   const businessItems = cmsRecords<BusinessOpportunity>(cms, 'businessOpportunities', seedBusinessOpportunities);
   const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
+  const introSection = findCMSSection(cms, '/opportunities/business', 'business-intro');
+  const listingSection = findCMSSection(cms, '/opportunities/business', 'business-listings');
+  const interestSection = findCMSSection(cms, '/opportunities/business', 'business-interest');
 
   return (
     <>
@@ -52,16 +55,16 @@ export default async function BusinessJourneyPage() {
       </PageHeader>
 
       <DisclaimerGate disclaimer={disclaimer} storageKey="business">
-        <BusinessContent items={businessItems} />
+        <BusinessContent items={businessItems} introSection={introSection} listingSection={listingSection} />
 
         {/* Interest form — inherits the BUSINESS category (PRD §3) */}
-        <Section tone="white" id="interest">
+        {interestSection?.visible !== false && <Section tone="white" id="interest" style={{ backgroundColor: interestSection?.backgroundColor || undefined, backgroundImage: interestSection?.backgroundImage ? `url("${interestSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
           <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5 xl:col-span-4">
               <SectionHeading
-                eyebrow="Register Your Interest"
-                title="Start a conversation"
-                intro="One short form. A representative reviews your interest and responds personally. Because you opened this from the Business journey, your enquiry is already classified as a Business Opportunity — there is nothing extra to choose."
+                eyebrow={interestSection?.eyebrow || "Register Your Interest"}
+                title={interestSection?.heading || "Start a conversation"}
+                intro={interestSection?.body || "One short form. A representative reviews your interest and responds personally. Because you opened this from the Business journey, your enquiry is already classified as a Business Opportunity."}
               />
               <div className="mt-9 border-l-[3px] border-black bg-cream p-6">
                 <p className="font-label text-[9.5px] tracking-[0.24em] text-[#e08600]">BEFORE YOU SUBMIT</p>
@@ -78,7 +81,7 @@ export default async function BusinessJourneyPage() {
               <InterestForm disclaimerVersion={disclaimer.version} journey="BUSINESS" stayAreas={areas} />
             </div>
           </Container>
-        </Section>
+        </Section>}
       </DisclaimerGate>
     </>
   );
