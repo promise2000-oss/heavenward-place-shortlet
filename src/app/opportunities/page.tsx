@@ -8,7 +8,7 @@ import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { PROCESS_OPPORTUNITY } from '@/data/site';
 import { currentDisclaimer, areas } from '@/lib/catalog';
 import { Stagger, StaggerItem } from '@/components/motion/Motion';
-import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
 import type { Disclaimer } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
@@ -31,6 +31,8 @@ export const dynamic = 'force-dynamic';
 export default async function OpportunitiesPage() {
   const cms = await getPublishedCMSContent();
   const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
+  const journeys = findCMSSection(cms, '/opportunities', 'opportunities-journeys');
+  const process = findCMSSection(cms, '/opportunities', 'opportunities-process');
 
   return (
     <>
@@ -51,18 +53,18 @@ export default async function OpportunitiesPage() {
 
       <DisclaimerGate disclaimer={disclaimer} storageKey="opportunities">
         {/* The two journeys */}
-        <JourneyChooser />
+        <JourneyChooser cms={journeys} />
 
         {/* How it works */}
-        <Section tone="black">
+        {process?.visible !== false && <Section tone="black" style={{ backgroundColor: process?.backgroundColor || undefined }}>
           <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
           <Container className="relative">
             <SectionHeading
               tone="light"
-              eyebrow="The Process"
+              eyebrow={process?.eyebrow || "The Process"}
               lead
-              title="From interest to arrangement"
-              intro="Participation occurs only under the applicable opportunity structure and agreement. Nothing is committed until that agreement is executed."
+              title={process?.heading || "From interest to arrangement"}
+              intro={process?.body || "Participation occurs only under the applicable opportunity structure and agreement. Nothing is committed until that agreement is executed."}
               align="center"
             />
             <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
@@ -119,7 +121,7 @@ export default async function OpportunitiesPage() {
               <InterestForm disclaimerVersion={disclaimer.version} journey={null} stayAreas={areas} />
             </div>
           </Container>
-        </Section>
+        </Section>}
       </DisclaimerGate>
     </>
   );
