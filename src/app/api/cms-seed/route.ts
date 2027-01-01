@@ -4,7 +4,7 @@ import { insightPosts, insightCategories } from '@/data/insights';
 import { opportunityCategories, opportunities, opportunityDisclaimer } from '@/data/opportunities';
 import { businessOpportunities } from '@/data/business-opportunities';
 import { legalPages } from '@/data/legal';
-import { BRAND_FAQS, CONTACT_FAQS } from '@/data/faqs';
+import { BRAND_FAQS, CONTACT_FAQS, accommodationFaqs, propertyFaqs } from '@/data/faqs';
 import { CONCIERGE_SERVICES } from '@/data/types';
 import { SITE, NAV, BRAND, BUSINESS_SERVICES, WHY_POINTS, TRUST_POINTS, PROCESS_HOSPITALITY, PROCESS_OPPORTUNITY } from '@/data/site';
 import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
@@ -31,7 +31,12 @@ export async function GET() {
       opportunityDisclaimer: [opportunityDisclaimer],
       businessOpportunities,
       legalPages,
-      faqs: [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' })), ...CONTACT_FAQS.map((item) => ({ ...item, group: 'contact' }))],
+      faqs: [
+        ...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' })),
+        ...CONTACT_FAQS.map((item) => ({ ...item, group: 'contact' })),
+        ...accommodationFaqs({ min: Math.min(...properties.map((p) => p.baseNightlyPrice)), max: Math.max(...properties.map((p) => p.baseNightlyPrice)) }, [...new Set(properties.map((p) => p.area))]).map((item) => ({ ...item, group: 'stay' })),
+        ...properties.flatMap((property) => propertyFaqs(property).map((item) => ({ ...item, group: 'property', propertySlug: property.slug }))),
+      ],
       conciergeServices: CONCIERGE_SERVICES,
       businessServices: BUSINESS_SERVICES,
       whyPoints: WHY_POINTS,
