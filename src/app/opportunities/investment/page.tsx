@@ -8,7 +8,7 @@ import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
 import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
 import { opportunityCategories as seedCategories, opportunities as seedOpportunities } from '@/data/opportunities';
-import type { Opportunity, OpportunityCategory } from '@/data/types';
+import type { Opportunity, OpportunityCategory, Disclaimer } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Investment Opportunities',
@@ -30,7 +30,7 @@ export default async function InvestmentJourneyPage() {
   const cms = await getPublishedCMSContent();
   const categoryItems = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', seedCategories);
   const opportunityItems = cmsRecords<Opportunity>(cms, 'opportunities', seedOpportunities);
-  const disclaimer = currentDisclaimer();
+  const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
 
   return (
     <>
