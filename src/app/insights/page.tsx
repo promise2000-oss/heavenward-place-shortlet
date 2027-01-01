@@ -3,6 +3,7 @@ import { buildMetadata } from '@/lib/seo';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { InsightsBrowser } from '@/components/insights/InsightsBrowser';
 import { insightPosts, insightCategories } from '@/data/insights';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Insights — Corporate Housing & Lagos Accommodation Guides',
@@ -18,7 +19,12 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export default function InsightsPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function InsightsPage() {
+  const cms = await getPublishedCMSContent();
+  const posts = cmsRecords(cms, 'insights', insightPosts).filter((post: any) => post.status === 'PUBLISHED');
+  const categories = cmsRecords(cms, 'insightCategories', insightCategories);
   return (
     <>
       <PageHeader
