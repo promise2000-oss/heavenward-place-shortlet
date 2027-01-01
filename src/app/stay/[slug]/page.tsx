@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata, breadcrumbJsonLd, propertyJsonLd } from '@/lib/seo';
 import { displayNightly, indicativeWeeklyTotals } from '@/lib/pricing';
-import { findPropertyBySlug, listProperties } from '@/lib/catalog';
+import { listProperties } from '@/lib/catalog';
 import { AVAILABILITY_BLOCKS } from '@/data/blocks';
 import { blocksForProperty } from '@/lib/availability';
 import { PropertyGallery } from '@/components/stay/PropertyGallery';
