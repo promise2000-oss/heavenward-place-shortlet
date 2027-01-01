@@ -25,7 +25,7 @@ import { formatDate } from '@/lib/dates';
 export function HospitalityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="white" id="hospitality">
+    <Section tone="white" id="hospitality" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-6">
           <SectionHeading
@@ -121,7 +121,7 @@ export function HospitalityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
 export function FeaturedApartments({ properties, cms }: { properties: PropertyCardData[]; cms?: PublicCMSSection }) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="cream-soft" id="featured">
+    <Section tone="cream-soft" id="featured" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container>
         <SectionHeading
           eyebrow={cms?.eyebrow || "Available Now"}
@@ -158,7 +158,7 @@ export function FeaturedApartments({ properties, cms }: { properties: PropertyCa
 export function WhyHeavenward({ cms }: { cms?: PublicCMSSection } = {}) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="black" id="why">
+    <Section tone="black" id="why" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
       <Container className="relative">
         <SectionHeading
@@ -200,7 +200,7 @@ export function WhyHeavenward({ cms }: { cms?: PublicCMSSection } = {}) {
 export function OpportunityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="white" id="opportunities">
+    <Section tone="white" id="opportunities" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <Reveal>
@@ -287,7 +287,7 @@ export function OpportunityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
 export function HowItWorks({ cms }: { cms?: PublicCMSSection } = {}) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="cream" id="how-it-works">
+    <Section tone="cream" id="how-it-works" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container>
         <SectionHeading
           eyebrow={cms?.eyebrow || "Two Journeys"}
@@ -412,7 +412,7 @@ function TrackCard({
 export function TrustSection({ cms }: { cms?: PublicCMSSection } = {}) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="white" id="trust">
+    <Section tone="white" id="trust" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container>
         <SectionHeading
           eyebrow={cms?.eyebrow || "Trust & Transparency"}
@@ -555,7 +555,7 @@ export function ConciergeBenefits({ cms }: { cms?: PublicCMSSection } = {}) {
 export function InsightsTeaser({ posts, cms }: { posts: InsightPost[]; cms?: PublicCMSSection }) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="cream-soft" id="insights">
+    <Section tone="cream-soft" id="insights" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container>
         <SectionHeading
           eyebrow={cms?.eyebrow || "Insights"}
@@ -641,7 +641,7 @@ export function InsightsTeaser({ posts, cms }: { posts: InsightPost[]; cms?: Pub
 export function ContactCta({ cms }: { cms?: PublicCMSSection } = {}) {
   if (cms?.visible === false) return null;
   return (
-    <Section tone="black" id="contact-cta" className="overflow-hidden">
+    <Section tone="black" id="contact-cta" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }} className="overflow-hidden">
       <Parallax distance={50} className="absolute inset-0 -z-10">
         <Image
           src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=80"
