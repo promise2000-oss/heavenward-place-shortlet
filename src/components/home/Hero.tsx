@@ -23,7 +23,7 @@ const STATS = [
  * Dark, photography-led, reversed logo, orange accents, parallax image,
  * "Stay. Experience. Explore Opportunities." as the direction line.
  */
-type HeroCMS = { eyebrow?: string; heading?: string; body?: string; imageUrl?: string; backgroundImage?: string; backgroundColor?: string; visible?: boolean };
+type HeroCMS = { eyebrow?: string; heading?: string; body?: string; imageUrl?: string; backgroundImage?: string; backgroundColor?: string; videoUrl?: string; visible?: boolean };
 export function Hero({ content }: { content?: HeroCMS }) {
   const reduce = useReducedMotion();
   const mounted = useMounted();
@@ -36,7 +36,7 @@ export function Hero({ content }: { content?: HeroCMS }) {
       {/* Parallax background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Parallax distance={70} scale>
-          <Image
+          {content?.videoUrl ? <video autoPlay muted loop playsInline className="h-full w-full object-cover" poster={content?.imageUrl || HERO_IMAGE}><source src={content.videoUrl} /></video> : <Image
             src={content?.backgroundImage || content?.imageUrl || HERO_IMAGE}
             unoptimized
             alt="Premium serviced apartment living area overlooking the Lagos skyline at dusk"
@@ -45,7 +45,7 @@ export function Hero({ content }: { content?: HeroCMS }) {
             quality={85}
             sizes="100vw"
             className="object-cover"
-          />
+          />}
         </Parallax>
         <div className="scrim absolute inset-0" />
         <div className="scrim-bottom absolute inset-0 opacity-70" />
