@@ -25,6 +25,9 @@ import { formatNaira } from '@/lib/money';
 import { PropertyDetailClient } from '@/components/stay/PropertyDetailClient';
 import { FaqSection } from '@/components/aeo/FaqSection';
 import { propertyFaqs } from '@/data/faqs';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { properties as seedProperties } from '@/data/properties';
+import type { Property } from '@/data/types';
 import Link from 'next/link';
 
 export async function generateStaticParams() {
@@ -54,6 +57,8 @@ export async function generateMetadata({
     ],
   });
 }
+
+export const dynamic = 'force-dynamic';
 
 export default async function PropertyPage({
   params,
