@@ -1,0 +1,62 @@
+import type { CMSContent } from './types';
+
+export type PublicCMSSection = {
+  id: string;
+  name?: string;
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  backgroundColor?: string;
+  backgroundImage?: string;
+  visible?: boolean;
+};
+
+export type PublicCMSContent = {
+  site?: { name?: string; tagline?: string; description?: string; logoUrl?: string; faviconUrl?: string };
+  brand?: { orange?: string; black?: string; cream?: string; creamSoft?: string; white?: string };
+  navigation?: Array<{ label: string; href: string; visible?: boolean }>;
+  footer?: { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: Array<{label:string;href:string;visible?:boolean}> };
+  pages?: Array<{ slug: string; name?: string; sections: PublicCMSSection[] }>;
+};
+
+const FALLBACK: PublicCMSContent = {};
+
+export async function getPublishedCMSContent(): Promise<PublicCMSContent> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return FALLBACK;
+
+  try {
+    const response = await fetch(
+      `${url.replace(/\/$/, '')}/rest/v1/site_content_published?id=eq.heavenward-site&select=content,version`,
+      {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        next: { revalidate: 60, tags: ['heavenward-published-content'] },
+      },
+    );
+    if (!response.ok) return FALLBACK;
+    const rows = (await response.json()) as Array<{ content?: PublicCMSContent }>;
+    return rows[0]?.content ?? FALLBACK;
+  } catch {
+    // A CMS outage must never take down the public booking and enquiry site.
+    return FALLBACK;
+  }
+}
+
+export function findCMSSection(
+  content: PublicCMSContent,
+  slug: string,
+  id?: string,
+): PublicCMSSection | undefined {
+  const page = content.pages?.find((item) => item.slug === slug);
+  if (!page) return undefined;
+  return id
+    ? page.sections.find((section) => section.id === id)
+    : page.sections[0];
+}
+
+export function cmsNavigation(content: PublicCMSContent) {
+  return content.navigation?.filter((item) => item.visible !== false && item.label && item.href);
+}
