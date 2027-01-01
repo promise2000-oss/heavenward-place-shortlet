@@ -36,7 +36,7 @@ export default function ConciergePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Concierge"
+        cmsSlug="/concierge" eyebrow="Concierge"
         title="Everything around the residence, handled."
         intro="All applicable concierge services are available on request — during the booking process or at any point after check-in. One team, one booking reference, no chasing."
         image="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2200&q=80"
