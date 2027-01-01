@@ -12,7 +12,7 @@ export type PublicCMSSection = {
 };
 
 export type PublicCMSContent = {
-  site?: { name?: string; tagline?: string; description?: string; logoUrl?: string; faviconUrl?: string };
+  site?: { name?: string; tagline?: string; description?: string; logoUrl?: string; faviconUrl?: string; homepageTitle?: string; contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string }; social?: Array<{ label: string; href: string; visible?: boolean }> };
   brand?: { orange?: string; black?: string; cream?: string; creamSoft?: string; white?: string };
   navigation?: Array<{ label: string; href: string; visible?: boolean }>;
   footer?: { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: Array<{label:string;href:string;visible?:boolean}> };
