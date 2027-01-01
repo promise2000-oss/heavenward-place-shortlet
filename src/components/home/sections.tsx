@@ -31,12 +31,12 @@ export function HospitalityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
           <SectionHeading
             eyebrow={cms?.eyebrow || "Corporate Housing & Shortlet"}
             rule
-            title={
+            title={cms?.heading || (
               <>
                 A residence that works while
                 <br className="hidden sm:block" /> you do.
               </>
-            }
+            )}
             intro={cms?.body || "Every Heavenward Place residence is fully serviced, professionally secured and priced in public. We host corporate clients, business travellers, expatriates, investors and individuals who need accommodation that performs from the first night to the last."}
           />
 
@@ -118,7 +118,8 @@ export function HospitalityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
    3 · FEATURED APARTMENTS
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function FeaturedApartments({ properties }: { properties: PropertyCardData[] }) {
+export function FeaturedApartments({ properties, cms }: { properties: PropertyCardData[]; cms?: PublicCMSSection }) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="cream-soft" id="featured">
       <Container>
@@ -551,7 +552,8 @@ export function ConciergeBenefits({ cms }: { cms?: PublicCMSSection } = {}) {
    10 · INSIGHTS
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function InsightsTeaser({ posts }: { posts: InsightPost[] }) {
+export function InsightsTeaser({ posts, cms }: { posts: InsightPost[]; cms?: PublicCMSSection }) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="cream-soft" id="insights">
       <Container>
