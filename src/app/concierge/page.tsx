@@ -186,7 +186,7 @@ export default async function ConciergePage() {
           </div>
 
           <div className="lg:col-span-7 xl:col-span-8">
-            <ConciergeRequestForm serviceRecords={services} copy={conciergeCopy} />
+            <ConciergeRequestForm serviceRecords={services} copy={conciergeCopy} contact={contact} />
           </div>
         </Container>
       </Section>}
