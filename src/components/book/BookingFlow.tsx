@@ -599,8 +599,8 @@ export function BookingFlow({
                     {formatDate(checkIn, 'medium')} — {formatDate(checkOut, 'medium')}
                   </p>
                   <p className="mt-1 text-[0.85rem] text-slate-600">
-                    {quote.nights} night{quote.nights === 1 ? '' : 's'} · {guests}{' '}
-                    {guests === 1 ? 'guest' : 'guests'}
+                    {quote.nights} {quote.nights === 1 ? copy('nightsUnitSingular', 'night') : copy('nightsUnitPlural', 'nights')} · {guests}{' '}
+                    {guests === 1 ? copy('guestUnitSingular', 'guest') : copy('guestUnitPlural', 'guests')}
                   </p>
 
                   <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 text-[0.85rem]">
@@ -654,12 +654,7 @@ export function BookingFlow({
                     </div>
                   ) : quote.nightsUntilDiscountEligible > 0 ? (
                     <p className="mt-5 border border-slate-200 bg-slate-50 p-4 text-[0.8rem] leading-relaxed text-slate-600">
-                      Stay{' '}
-                      <strong className="font-semibold text-black">
-                        {quote.nightsUntilDiscountEligible} more night
-                        {quote.nightsUntilDiscountEligible === 1 ? '' : 's'}
-                      </strong>{' '}
-                      to unlock complimentary airport pickup and private-chef meals.
+                      {fillCopy(copy('moreNightsMessage', 'Stay {nights} more night(s) to unlock complimentary airport pickup and private-chef meals.'), { nights: quote.nightsUntilDiscountEligible })}
                     </p>
                   ) : null}
                 </>
@@ -677,7 +672,7 @@ export function BookingFlow({
                 <ul className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 text-[0.78rem] text-slate-600">
                   <li className="flex items-center gap-2">
                     <PlaneIcon className="h-3.5 w-3.5 shrink-0 text-[#FF9800]" />
-                    Check-in from {property.checkInTime} · out by {property.checkOutTime}
+                    {fillCopy(copy('checkInOutLine', 'Check-in from {checkIn} · out by {checkOut}'), { checkIn: property.checkInTime, checkOut: property.checkOutTime })}
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircleIcon className="h-3.5 w-3.5 shrink-0 text-[#12805c]" />
