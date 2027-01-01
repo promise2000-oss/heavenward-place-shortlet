@@ -23,17 +23,21 @@ const STATS = [
  * Dark, photography-led, reversed logo, orange accents, parallax image,
  * "Stay. Experience. Explore Opportunities." as the direction line.
  */
-export function Hero() {
+type HeroCMS = { eyebrow?: string; heading?: string; body?: string; imageUrl?: string; backgroundImage?: string; backgroundColor?: string; visible?: boolean };
+export function Hero({ content }: { content?: HeroCMS }) {
   const reduce = useReducedMotion();
   const mounted = useMounted();
+  if (content?.visible === false) return null;
+  const heroTitle = content?.heading || 'Heavenward Place | Lagos Shortlets';
+  const [heroPrimary, heroAccent] = heroTitle.split('|').map((part) => part.trim());
 
   return (
-    <section className="relative isolate overflow-hidden bg-black" aria-labelledby="hero-heading">
+    <section className="relative isolate overflow-hidden bg-black" aria-labelledby="hero-heading" style={{ backgroundColor: content?.backgroundColor || undefined }}>
       {/* Parallax background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Parallax distance={70} scale>
           <Image
-            src={HERO_IMAGE}
+            src={content?.backgroundImage || content?.imageUrl || HERO_IMAGE}
             alt="Premium serviced apartment living area overlooking the Lagos skyline at dusk"
             fill
             priority
@@ -58,23 +62,18 @@ export function Hero() {
               <Logo variant="light" height={46} href={null} className="mb-10" />
 
               <p className="eyebrow text-[#FF9800]">
-                — Official Website · Luxury Shortlets &amp; Corporate Housing · Lagos
+                — {content?.eyebrow || 'Official Website · Luxury Shortlets & Corporate Housing · Lagos'}
               </p>
 
               <h1
                 id="hero-heading"
                 className="mt-7 text-balance font-display text-[2.6rem] leading-[0.94] text-white sm:text-6xl lg:text-[4.5rem]"
               >
-                Heavenward Place
-                <br />
-                <span className="text-[#FF9800]">Lagos Shortlets</span>
+                {heroAccent ? <>{heroPrimary}<br /><span className="text-[#FF9800]">{heroAccent}</span></> : heroPrimary}
               </h1>
 
               <p className="mt-8 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-slate-200 sm:text-[1.15rem]">
-                The official Heavenward Place website for luxury shortlet apartments, serviced
-                apartments and executive accommodation in Lagos — for corporate clients,
-                business travellers, expatriates and individuals. Stay. Experience. Explore
-                Opportunities.
+                {content?.body || 'The official Heavenward Place website for luxury shortlet apartments, serviced apartments and executive accommodation in Lagos — for corporate clients, business travellers, expatriates and individuals. Stay. Experience. Explore Opportunities.'}
               </p>
 
               <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
