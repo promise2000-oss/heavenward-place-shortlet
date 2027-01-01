@@ -35,7 +35,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const cms = await getPublishedCMSContent();
   const documents = cmsRecords<LegalPage>(cms, 'legalPages', legalPages);
-  const page = documents.find((item) => item.slug === slug) ?? getLegalPage(slug);
+  const page = documents.find((item) => item.slug === slug);
   if (!page) notFound();
 
   const others = documents.filter((p) => p.slug !== page.slug);
