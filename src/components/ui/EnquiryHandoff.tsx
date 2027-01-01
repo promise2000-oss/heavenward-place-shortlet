@@ -147,7 +147,15 @@ export function EnquiryHandoff({
       </div>
 
       <p className="mt-5 text-[0.8rem] leading-relaxed text-slate-500">
-        {fill(t('preferTalkText', 'Prefer to talk? Call {phone} or email {email}.'), { phone: contact.phone || SITE.contact.phone, email: contact.email || SITE.contact.email })}
+        {t('preferTalkPrefix', 'Prefer to talk? Call')}{' '}
+        <a href={`tel:${contact.phoneHref || SITE.contact.phoneHref}`} className="link-underline-hover font-semibold text-black">
+          {contact.phone || SITE.contact.phone}
+        </a>{' '}
+        {t('preferTalkMiddle', 'or email')}{' '}
+        <a href={`mailto:${contact.email || SITE.contact.email}`} className="link-underline-hover font-semibold text-black">
+          {contact.email || SITE.contact.email}
+        </a>
+        {t('preferTalkSuffix', '.')}
       </p>
     </div>
   );
