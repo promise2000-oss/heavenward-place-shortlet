@@ -41,7 +41,7 @@ export default async function ContactPage({
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
+        cmsSlug="/contact" eyebrow="Contact"
         title="Tell us what you need. We will come back with options."
         intro="A real representative responds within one business day. Whether you are housing a team, need a residence for six weeks, or want to understand whether a specific opportunity warrants a conversation — start here."
         image="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=2200&q=80"
