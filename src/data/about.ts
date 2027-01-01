@@ -28,3 +28,9 @@ export const ABOUT_TRUST_PRINCIPLES = [
   { title: 'No custody of funds', body: 'Heavenward Place does not take custody of, hold, pool or manage customer investment funds through this website.' },
   { title: 'No guaranteed returns', body: 'Never stated, never implied, and screened out of any copy entered into the platform.' },
 ];
+
+export const CONCIERGE_BENEFITS = [
+  { threshold: '7+ nights', title: 'Complimentary airport / preferred-location pickup', description: 'A trusted driver meets you at Murtala Muhammed International Airport, Lagos, or at your preferred pickup point, and brings you straight to the residence. Share your flight details before you land and it is arranged.' },
+  { threshold: '7+ nights', title: '3 complimentary private-chef meals per week', description: 'Maximum one complimentary meal per day. You choose breakfast, lunch or dinner for each meal, subject to availability. Additional chef services beyond the allowance are charged at the published rate.' },
+  { threshold: 'Shorter stays', title: 'Pickup and chef as paid add-ons', description: 'If your stay is under seven nights you can still add airport pickup or private-chef meals to your booking. The published rate is shown in your price review before you pay — nothing is added afterwards.' },
+];
