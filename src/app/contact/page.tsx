@@ -56,7 +56,7 @@ export default async function ContactPage({
           </div>
           <div className="lg:col-span-7 xl:col-span-8">
             <Suspense fallback={<div className="skeleton h-96 w-full" />}>
-              <ContactForm initialCategory={category} copy={contactCopy} />
+              <ContactForm initialCategory={category} copy={contactCopy} contact={cms.site?.contact} />
             </Suspense>
           </div>
         </Container>
