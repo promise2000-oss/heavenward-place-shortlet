@@ -9,11 +9,16 @@ const WHATSAPP_HREF = `https://wa.me/${SITE.contact.whatsapp}?text=${encodeURICo
   'Hello Heavenward Place, I would like to enquire about accommodation.',
 )}`;
 
-export function Footer() {
+type FooterLink = { label: string; href: string; visible?: boolean };
+type FooterCMS = { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: FooterLink[] };
+export function Footer({ content }: { content?: FooterCMS }) {
   const year = new Date().getFullYear();
+  const footerLinks = content?.links?.filter((item) => item.visible !== false) ?? NAV;
+  const tagline = content?.tagline ?? SITE.tagline;
+  const description = content?.description ?? '{description}';
 
   return (
-    <footer className="section-black grid-texture-dark overflow-hidden">
+    <footer className="section-black grid-texture-dark overflow-hidden" style={{ backgroundColor: content?.backgroundColor, backgroundImage: content?.backgroundImage ? `linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92)),url("${content.backgroundImage}")` : undefined, backgroundSize: "cover", backgroundPosition: "center" }}>
       <span className="block h-[4px] w-full bg-[#FF9800]" aria-hidden="true" />
 
       {/* Tagline band */}
@@ -77,7 +82,7 @@ export function Footer() {
         <nav aria-label="Footer — company" className="lg:col-span-3">
           <h2 className="font-label text-[10px] tracking-[0.32em] text-[#FF9800]">COMPANY</h2>
           <ul className="mt-6 flex flex-col gap-3.5">
-            {NAV.map((item) => (
+            {footerLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -178,7 +183,7 @@ export function Footer() {
       <div className="border-t border-white/12">
         <div className="container-hp flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
           <p className="text-[0.78rem] text-slate-500">
-            © {year} {SITE.name}. All rights reserved.
+            {(content?.copyright ?? "© {year} Heavenward Place. All rights reserved.").replace("{year}", String(year))}
           </p>
           <p className="text-center font-label text-[9px] tracking-[0.28em] text-slate-500 sm:text-right">
             STAY. EXPERIENCE. EXPLORE OPPORTUNITIES.
