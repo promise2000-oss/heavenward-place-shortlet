@@ -31,19 +31,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const category = categories.find((item) => item.slug === slug);
   if (category) {
     return buildMetadata({
-      title: category.name,
+      title: category.seoTitle || category.name,
       path: `/opportunities/${slug}`,
-      description: category.shortDescription,
-      image: category.imageUrl,
+      description: category.seoDescription || category.shortDescription,
+      image: category.seoImage || category.imageUrl,
     });
   }
   const opportunity = listings.find((item) => item.slug === slug);
   if (opportunity) {
     return buildMetadata({
-      title: opportunity.title,
+      title: opportunity.seoTitle || opportunity.title,
       path: `/opportunities/${slug}`,
-      description: opportunity.summary,
-      image: opportunity.imageUrl,
+      description: opportunity.seoDescription || opportunity.summary,
+      image: opportunity.seoImage || opportunity.imageUrl,
     });
   }
   return buildMetadata({ title: 'Opportunity not found', path: `/opportunities/${slug}`, noIndex: true });
