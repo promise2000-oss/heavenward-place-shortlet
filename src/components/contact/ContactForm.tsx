@@ -40,10 +40,12 @@ const CATEGORIES = [
 export function ContactForm({
   initialCategory = 'GENERAL',
   copy = {},
+  contact,
 }: {
   /** Parsed from the query string by the server component. */
   initialCategory?: 'HOSPITALITY' | 'BUSINESS_INVESTMENT' | 'GENERAL';
   copy?: Record<string, string>;
+  contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string };
 }) {
   const t = (key: string, fallback: string) => copy[key] || fallback;
   const [category, setCategory] = useState<string>(initialCategory as string);
@@ -109,6 +111,8 @@ export function ContactForm({
             subject={enquiry.subject}
             body={enquiry.body}
             onCopy={() => copyEnquiry(enquiry.body)}
+            copy={copy}
+            contact={contact}
           />
           <button
             type="button"
