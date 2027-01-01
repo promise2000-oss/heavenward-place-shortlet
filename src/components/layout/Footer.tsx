@@ -5,16 +5,16 @@ import { legalNav } from '@/data/legal';
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { ArrowRight } from '@/components/ui/primitives';
 
-const WHATSAPP_HREF = `https://wa.me/${SITE.contact.whatsapp}?text=${encodeURIComponent(
-  'Hello Heavenward Place, I would like to enquire about accommodation.',
-)}`;
-
+type FooterSite = { name?: string; tagline?: string; description?: string; contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string }; social?: Array<{ label: string; href: string; visible?: boolean }> };
 type FooterLink = { label: string; href: string; visible?: boolean };
 type FooterCMS = { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: FooterLink[] };
-export function Footer({ content }: { content?: FooterCMS }) {
+export function Footer({ content, site }: { content?: FooterCMS; site?: FooterSite }) {
   const year = new Date().getFullYear();
   const footerLinks = content?.links?.filter((item) => item.visible !== false) ?? NAV;
-  const tagline = content?.tagline ?? SITE.tagline;
+  const tagline = content?.tagline ?? site?.tagline ?? SITE.tagline;
+  const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
+  const social = site?.social?.filter((item) => item.visible !== false) ?? SITE.social;
+  const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hello Heavenward Place, I would like to enquire about accommodation.')}`;
   const description = content?.description ?? 'A corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation — and a trusted gateway to selected business and investment opportunities.';
 
   return (
@@ -61,7 +61,7 @@ export function Footer({ content }: { content?: FooterCMS }) {
             {description}
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
-            {SITE.social.map((s) => (
+            {social.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
@@ -120,16 +120,16 @@ export function Footer({ content }: { content?: FooterCMS }) {
           <ul className="mt-6 flex flex-col gap-4">
             <li>
               <a
-                href={`tel:${SITE.contact.phoneHref}`}
+                href={`tel:${contact.phoneHref}`}
                 className="flex items-start gap-3 text-[0.9rem] text-slate-300 transition-colors duration-300 hover:text-white"
               >
                 <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
-                <span className="font-heading font-semibold">{SITE.contact.phone}</span>
+                <span className="font-heading font-semibold">{contact.phone}</span>
               </a>
             </li>
             <li>
               <a
-                href={`mailto:${SITE.contact.email}`}
+                href={`mailto:${contact.email}`}
                 className="flex items-start gap-3 text-[0.9rem] text-slate-300 transition-colors duration-300 hover:text-white"
               >
                 <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
@@ -138,7 +138,7 @@ export function Footer({ content }: { content?: FooterCMS }) {
             </li>
             <li>
               <a
-                href={WHATSAPP_HREF}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 text-[0.9rem] text-slate-300 transition-colors duration-300 hover:text-white"
@@ -149,11 +149,11 @@ export function Footer({ content }: { content?: FooterCMS }) {
             </li>
             <li className="flex items-start gap-3 text-[0.9rem] text-slate-300">
               <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
-              <span>{SITE.contact.address}</span>
+              <span>{contact.address}</span>
             </li>
           </ul>
           <p className="mt-5 text-[0.78rem] leading-relaxed text-slate-500">
-            {SITE.contact.hours}
+            {contact.hours}
           </p>
         </div>
       </div>
@@ -179,7 +179,7 @@ export function Footer({ content }: { content?: FooterCMS }) {
       <div className="border-t border-white/12">
         <div className="container-hp flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
           <p className="text-[0.78rem] text-slate-500">
-            {(content?.copyright ?? "© {year} Heavenward Place. All rights reserved.").replace("{year}", String(year))}
+            {(content?.copyright ?? `© {year} ${site?.name ?? SITE.name}. All rights reserved.`).replace("{year}", String(year))}
           </p>
           <p className="text-center font-label text-[9px] tracking-[0.28em] text-slate-500 sm:text-right">
             STAY. EXPERIENCE. EXPLORE OPPORTUNITIES.
