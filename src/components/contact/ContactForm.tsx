@@ -45,11 +45,13 @@ const DETAILS = [
 
 export function ContactForm({
   initialCategory = 'GENERAL',
+  copy = {},
 }: {
   /** Parsed from the query string by the server component. */
   initialCategory?: 'HOSPITALITY' | 'BUSINESS_INVESTMENT' | 'GENERAL';
+  copy?: Record<string, string>;
 }) {
-
+  const t = (key: string, fallback: string) => copy[key] || fallback;
   const [category, setCategory] = useState<string>(initialCategory as string);
   const [status, setStatus] = useState<'idle' | 'invalid' | 'ready'>('idle');
   const [message, setMessage] = useState<string | null>(null);
@@ -76,14 +78,14 @@ export function ContactForm({
     const email = str('email');
     const body = str('message');
 
-    if (name.length < 2) next.name = 'Please tell us your name';
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) next.email = 'Please enter a valid email address';
-    if (body.length < 10) next.message = 'Please add a little more detail';
+    if (name.length < 2) next.name = t('validationName', 'Please tell us your name');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) next.email = t('validationEmail', 'Please enter a valid email address');
+    if (body.length < 10) next.message = t('validationMessage', 'Please add a little more detail');
 
     if (Object.keys(next).length > 0) {
       setErrors(next);
       setStatus('invalid');
-      setMessage('Please check the highlighted fields.');
+      setMessage(t('validationSummary', 'Please check the highlighted fields.'));
       return;
     }
 
@@ -122,7 +124,7 @@ export function ContactForm({
             }}
             className="link-underline-hover mt-6 text-[0.85rem] font-semibold text-black"
           >
-            Edit my message
+            {t('editMessageLabel', 'Edit my message')}
           </button>
         </div>
       </div>
@@ -133,15 +135,15 @@ export function ContactForm({
     <form onSubmit={submit} className="border border-slate-200 bg-white">
       <span className="block h-[3px] w-full bg-[#FF9800]" aria-hidden="true" />
       <div className="p-6 sm:p-9">
-        <p className="eyebrow text-black">— Send a message</p>
-        <h2 className="mt-5 text-2xl font-extrabold text-black">How can we help?</h2>
+        <p className="eyebrow text-black">{t("formEyebrow", "— Send a message")}</p>
+        <h2 className="mt-5 text-2xl font-extrabold text-black">{t("formHeading", "How can we help?")}</h2>
         <p className="mt-3 text-[0.92rem] leading-relaxed text-slate-600">
-          Tell us what you need and a representative will respond within one business day.
+          {t('formIntro', 'Tell us what you need and a representative will respond within one business day.')}
         </p>
 
         <fieldset className="mt-8">
           <legend className="font-label text-[10px] tracking-[0.26em] text-black">
-            ENQUIRY CATEGORY <span className="text-[#FF9800]">*</span>
+            {t('categoryLegend', 'ENQUIRY CATEGORY')} <span className="text-[#FF9800]">*</span>
           </legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {CATEGORIES.map((option) => {
@@ -166,11 +168,11 @@ export function ContactForm({
                   <span className="flex items-center gap-2.5">
                     <option.Icon className="h-4.5 w-4.5 text-[#FF9800]" />
                     <span className="font-heading text-[0.88rem] font-extrabold text-black">
-                      {option.label}
+                      {option.value === 'HOSPITALITY' ? t('categoryHospitality', option.label) : option.value === 'BUSINESS_INVESTMENT' ? t('categoryBusiness', option.label) : t('categoryGeneral', option.label)}
                     </span>
                   </span>
                   <span className="text-[0.79rem] leading-relaxed text-slate-600">
-                    {option.description}
+                    {option.value === 'HOSPITALITY' ? t('categoryHospitalityDescription', option.description) : option.value === 'BUSINESS_INVESTMENT' ? t('categoryBusinessDescription', option.description) : t('categoryGeneralDescription', option.description)}
                   </span>
                 </label>
               );
@@ -179,9 +181,9 @@ export function ContactForm({
         </fieldset>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          <Input label="Full name" name="name" required autoComplete="name" error={errors.name} />
+          <Input label={t("fullNameLabel", "Full name")} name="name" required autoComplete="name" error={errors.name} />
           <Input
-            label="Email"
+            label={t("emailLabel", "Email")}
             name="email"
             type="email"
             required
@@ -189,22 +191,22 @@ export function ContactForm({
             error={errors.email}
           />
           <Input
-            label="Phone / WhatsApp (optional)"
+            label={t("phoneLabel", "Phone / WhatsApp (optional)")}
             name="phone"
             type="tel"
             autoComplete="tel"
-            hint="Include your country code if outside Nigeria."
+            hint={t("phoneHint", "Include your country code if outside Nigeria.")}
             error={errors.phone}
           />
-          <Input label="Subject (optional)" name="subject" error={errors.subject} />
+          <Input label={t("subjectLabel", "Subject (optional)")} name="subject" error={errors.subject} />
           <Textarea
-            label="Message"
+            label={t("messageLabel", "Message")}
             name="message"
             required
             rows={6}
             className="sm:col-span-2"
             maxLength={4000}
-            placeholder="Tell us what you need, where you need to be, and when."
+            placeholder={t("messagePlaceholder", "Tell us what you need, where you need to be, and when.")}
             error={errors.message}
           />
         </div>
@@ -217,24 +219,29 @@ export function ContactForm({
         <FormStatus status={status === 'ready' ? 'idle' : status} message={message} />
 
         <Button type="submit" size="lg" className="mt-7" fullWidth>
-          SEND MESSAGE
+          {t('submitLabel', 'SEND MESSAGE')}
         </Button>
 
         <p className="mt-4 text-center text-[0.78rem] leading-relaxed text-slate-500">
-          Nothing you type is stored by this site. You choose where it is sent, and we use it only
-          to reply.
+          {t('privacyNote', 'Nothing you type is stored by this site. You choose where it is sent, and we use it only to reply.')}
         </p>
       </div>
     </form>
   );
 }
 
-export function ContactDetails({ site }: { site?: { contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string } } }) {
+export function ContactDetails({ site, copy = {} }: { site?: { contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string } }; copy?: Record<string, string> }) {
+  const t = (key: string, fallback: string) => copy[key] || fallback;
   const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
+  const details = [
+    { label: t('responseTimeLabel', 'Response time'), value: t('responseTimeValue', 'Within one business day'), Icon: TruckIcon },
+    { label: t('conciergeHoursLabel', 'Concierge hours'), value: t('conciergeHoursValue', 'Mon – Sat, 8:00 AM – 8:00 PM WAT'), Icon: HousekeepingIcon },
+    { label: t('guestSupportLabel', 'Guests in residence'), value: t('guestSupportValue', 'Emergency line available 24/7'), Icon: CarIcon },
+  ];
   return (
     <div>
       <div className="border border-slate-200 p-7">
-        <p className="eyebrow text-black">— Reach us directly</p>
+        <p className="eyebrow text-black">{t('detailsEyebrow', '— Reach us directly')}</p>
         <ul className="mt-6 flex flex-col gap-5">
           <li>
             <a
@@ -246,7 +253,7 @@ export function ContactDetails({ site }: { site?: { contact?: { phone?: string; 
               </span>
               <span>
                 <span className="block font-label text-[8.5px] tracking-[0.22em] text-slate-500">
-                  PHONE
+                  {t("phoneHeading", "PHONE")}
                 </span>
                 <span className="mt-1.5 block font-heading text-[1.02rem] font-bold text-black">
                   {contact.phone}
@@ -262,10 +269,10 @@ export function ContactDetails({ site }: { site?: { contact?: { phone?: string; 
               </span>
               <span className="min-w-0">
                 <span className="block font-label text-[8.5px] tracking-[0.22em] text-slate-500">
-                  EMAIL
+                  {t("emailHeading", "EMAIL")}
                 </span>
                 <span className="mt-1.5 block break-all font-heading text-[0.98rem] font-bold text-black">
-                  {SITE.contact.email}
+                  {contact.email}
                 </span>
               </span>
             </a>
@@ -274,7 +281,7 @@ export function ContactDetails({ site }: { site?: { contact?: { phone?: string; 
           <li>
             <a
               href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-                'Hello Heavenward Place, I would like to make an enquiry.',
+                t('whatsappMessage', 'Hello Heavenward Place, I would like to make an enquiry.'),
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -285,10 +292,10 @@ export function ContactDetails({ site }: { site?: { contact?: { phone?: string; 
               </span>
               <span>
                 <span className="block font-label text-[8.5px] tracking-[0.22em] text-slate-500">
-                  WHATSAPP
+                  {t("whatsappHeading", "WHATSAPP")}
                 </span>
                 <span className="mt-1.5 block font-heading text-[0.98rem] font-bold text-black">
-                  Click to chat
+                  {t("whatsappCta", "Click to chat")}
                 </span>
               </span>
             </a>
@@ -306,7 +313,7 @@ export function ContactDetails({ site }: { site?: { contact?: { phone?: string; 
                 {contact.address}
               </span>
               <span className="mt-1 block text-[0.82rem] text-slate-500">
-                Exact residence addresses are shared with confirmed guests only.
+                {t("addressPrivacyNote", "Exact residence addresses are shared with confirmed guests only.")}
               </span>
             </span>
           </li>
@@ -314,7 +321,7 @@ export function ContactDetails({ site }: { site?: { contact?: { phone?: string; 
       </div>
 
       <ul className="mt-6 flex flex-col gap-3">
-        {DETAILS.map((detail) => (
+        {details.map((detail) => (
           <li key={detail.label} className="flex items-center gap-3.5 border border-slate-200 p-4">
             <detail.Icon className="h-4.5 w-4.5 shrink-0 text-[#FF9800]" />
             <span>
