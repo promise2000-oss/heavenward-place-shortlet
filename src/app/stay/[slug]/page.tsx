@@ -50,7 +50,7 @@ export async function generateMetadata({
     title: property.seoTitle || `${property.name} — ${sizeLabel} ${property.type} in ${property.area}, Lagos`,
     path: `/stay/${property.slug}`,
     description: property.seoDescription || `${property.shortDescription} ${sizeLabel}, ${property.bathrooms} bathroom${property.bathrooms === 1 ? '' : 's'}, up to ${property.maxGuests} guests in ${property.area}, Lagos. Published nightly rate and live availability.`,
-    image: property.seoImage || property.images.find((i) => i.isCover)?.url ?? property.images[0]?.url,
+    image: property.seoImage || (property.images.find((i) => i.isCover)?.url ?? property.images[0]?.url),
     keywords: [
       `${property.type.toLowerCase()} ${property.area.toLowerCase()}`,
       `shortlet apartments ${property.area.toLowerCase()} Lagos`,
