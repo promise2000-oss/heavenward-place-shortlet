@@ -14,6 +14,7 @@ export interface LogoProps {
   href?: string | null;
   priority?: boolean;
   showWordmark?: boolean;
+  customSrc?: string;
 }
 
 /**
