@@ -13,6 +13,8 @@ import { FaqSection } from '@/components/aeo/FaqSection';
 import { BRAND_FAQS } from '@/data/faqs';
 import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
 import type { OpportunityCategory } from '@/data/types';
+import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
+import { BUSINESS_SERVICES } from '@/data/site';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About — Corporate Housing & Shortlets in Lagos',
@@ -34,43 +36,6 @@ const VISION =
 const MISSION =
   'To consistently deliver exceptional corporate housing solutions through comfort, security and personalized services, while building a trusted ecosystem that connects businesses, investors and high-net-worth individuals to selected opportunities and growth prospects.';
 
-const PHILOSOPHY = [
-  {
-    title: 'Elegant',
-    description:
-      'Restraint and precision in everything we present — the residences we choose, the language we use and the way we handle a request.',
-  },
-  {
-    title: 'Modern',
-    description:
-      'A current, digital-first experience with published pricing, live availability and self-service booking, backed by people who answer.',
-  },
-  {
-    title: 'Trustworthy',
-    description:
-      'Published rates, verified identity, role-restricted access to guest records, and an immutable log of sensitive administrative actions.',
-  },
-  {
-    title: 'Welcoming',
-    description:
-      'From the first enquiry to the day you leave, one relationship — a team that knows your booking rather than a queue.',
-  },
-  {
-    title: 'Forward-looking',
-    description:
-      'Architecture built so a mobile app, an AI support assistant and richer integrations extend the same secure APIs rather than replace them.',
-  },
-];
-
-const AUDIENCE = [
-  'Corporate clients and organizations accommodating employees, executives, consultants, auditors and visiting partners.',
-  'Business owners and entrepreneurs seeking quality accommodation, business connections and selected opportunities.',
-  'Investors and high-net-worth individuals exploring alternative business and investment opportunities.',
-  'Cooperatives, investment clubs and other organized groups seeking selected opportunities for their members.',
-  'International visitors and expatriates seeking secure, comfortable and professionally managed accommodation.',
-  'Individuals seeking premium shortlet accommodation and lifestyle services.',
-];
-
 export const dynamic = 'force-dynamic';
 
 export default async function AboutPage() {
@@ -82,6 +47,11 @@ export default async function AboutPage() {
   const philosophy = section('about-philosophy');
   const audience = section('about-audience');
   const categories = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', opportunityCategories);
+  const philosophyItems = cmsRecords(cms, 'aboutPhilosophy', ABOUT_PHILOSOPHY);
+  const audienceItems = cmsRecords(cms, 'audiences', ABOUT_AUDIENCES.map((description) => ({ description })));
+  const hospitalityServices = cmsRecords(cms, 'hospitalityServices', ABOUT_HOSPITALITY_SERVICES);
+  const businessServices = cmsRecords(cms, 'businessServices', BUSINESS_SERVICES);
+  const trustItems = cmsRecords(cms, 'trustPrinciples', ABOUT_TRUST_PRINCIPLES);
   const aboutFaqs = cmsRecords(cms, 'faqs', [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' }))]).filter((item: any) => !item.group || item.group === 'brand');
   return (
     <>
@@ -170,7 +140,7 @@ export default async function AboutPage() {
             intro={philosophy?.body || "These are not decoration. They are the criteria we apply when we choose a residence, write a message, or handle a difficult request."}
           />
           <Stagger className="mt-14 grid gap-px bg-white/12 sm:grid-cols-2 lg:grid-cols-5" stagger={0.08}>
-            {PHILOSOPHY.map((item, index) => (
+            {philosophyItems.map((item: any, index: number) => (
               <StaggerItem key={item.title} y={14}>
                 <div className="h-full bg-black p-7">
                   <span className="font-display text-4xl text-[#FF9800]">
@@ -220,19 +190,7 @@ export default async function AboutPage() {
                   title: 'Premium private chef service',
                   description:
                     'A private chef preparing breakfast, lunch or dinner in your residence. Three meals per week are complimentary on 7+ night stays, maximum one per day; anything beyond is a paid service.',
-                },
-              ].map((service) => (
-                <StaggerItem key={service.title} y={14}>
-                  <div className="edge-orange border border-slate-200 p-6">
-                    <h3 className="font-heading text-[1rem] font-extrabold text-black">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2.5 text-[0.88rem] leading-relaxed text-slate-600">
-                      {service.description}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
+              ))
             </Stagger>
             <div className="mt-9">
               <Link
@@ -253,7 +211,7 @@ export default async function AboutPage() {
               intro="Alongside hospitality, we provide advisory support to businesses and investors. These are professional services — they are separate from, and not offered as, investment categories."
             />
             <Stagger className="mt-10 flex flex-col gap-5" stagger={0.08}>
-              {BUSINESS_SERVICES.map((service) => (
+              {businessServices.map((service: any) => (
                 <StaggerItem key={service.title} y={14}>
                   <div className="border border-black p-6">
                     <h3 className="font-heading text-[1rem] font-extrabold text-black">
@@ -357,7 +315,7 @@ export default async function AboutPage() {
           </div>
           <div className="lg:col-span-7">
             <Stagger className="grid gap-4 sm:grid-cols-2" stagger={0.06}>
-              {AUDIENCE.map((item, index) => (
+              {audienceItems.map((item: any, index: number) => (
                 <StaggerItem key={item} y={10}>
                   <div className="flex h-full gap-4 border border-slate-200 p-5">
                     <span className="font-display text-2xl text-[#FF9800]">
@@ -384,24 +342,7 @@ export default async function AboutPage() {
             align="center"
           />
           <div className="mx-auto mt-14 grid max-w-4xl gap-5 sm:grid-cols-2">
-            {[
-              {
-                title: 'Published pricing',
-                body: 'The rate you see is the rate you are charged. There is no negotiation step and no figure added after payment.',
-              },
-              {
-                title: 'Verified identity',
-                body: 'Guest identity is verified before check-in. Records are encrypted, private and visible only to role-authorised staff — and every view is logged.',
-              },
-              {
-                title: 'No custody of funds',
-                body: 'Heavenward Place does not take custody of, hold, pool or manage customer investment funds through this website.',
-              },
-              {
-                title: 'No guaranteed returns',
-                body: 'Never stated, never implied, and screened out of any copy entered into the platform.',
-              },
-            ].map((item) => (
+            {trustItems.map((item: any) => (
               <div key={item.title} className="border-l-[3px] border-[#FF9800] pl-5">
                 <h3 className="font-heading text-[0.98rem] font-extrabold text-white">
                   {item.title}
