@@ -52,9 +52,11 @@ export function BookingFlow({
   initialDates,
   initialGuests = 1,
   initialAddOns = [],
+  contact,
 }: {
   property: Property;
   bookingCopy?: Record<string, string | string[]>;
+  contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string };
   blocks: DateBlock[];
   displayPrice: number;
   /** Pre-selection carried across from the property page. */
@@ -170,6 +172,8 @@ export function BookingFlow({
               body={body}
               reference={`HP-REQ-${property.slug.slice(0, 6).toUpperCase()}-${checkIn.replace(/-/g, '').slice(4)}`}
               onCopy={() => copyEnquiry(body)}
+              copy={bookingCopy}
+              contact={contact}
             />
           </div>
 
