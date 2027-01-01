@@ -14,6 +14,7 @@ import {
   WHY_POINTS,
 } from '@/data/site';
 import type { InsightPost } from '@/data/types';
+import type { PublicCMSSection } from '@/lib/cms/public-content';
 import { formatDate } from '@/lib/dates';
 
 /* ═════════════════════════════════════════════════════════════════════════════
@@ -21,13 +22,14 @@ import { formatDate } from '@/lib/dates';
    2 · HOSPITALITY OVERVIEW
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function HospitalityOverview() {
+export function HospitalityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="white" id="hospitality">
       <Container className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-6">
           <SectionHeading
-            eyebrow="Corporate Housing & Shortlet"
+            eyebrow={cms?.eyebrow || "Corporate Housing & Shortlet"}
             rule
             title={
               <>
@@ -35,7 +37,7 @@ export function HospitalityOverview() {
                 <br className="hidden sm:block" /> you do.
               </>
             }
-            intro="Every Heavenward Place residence is fully serviced, professionally secured and priced in public. We host corporate clients, business travellers, expatriates, investors and individuals who need accommodation that performs from the first night to the last."
+            intro={cms?.body || "Every Heavenward Place residence is fully serviced, professionally secured and priced in public. We host corporate clients, business travellers, expatriates, investors and individuals who need accommodation that performs from the first night to the last."}
           />
 
           <Stagger className="mt-10 grid gap-5 sm:grid-cols-2" stagger={0.08}>
@@ -121,10 +123,10 @@ export function FeaturedApartments({ properties }: { properties: PropertyCardDat
     <Section tone="cream-soft" id="featured">
       <Container>
         <SectionHeading
-          eyebrow="Available Now"
+          eyebrow={cms?.eyebrow || "Available Now"}
           display
-          title="Featured residences"
-          intro="Live availability from our inventory. Published nightly rates, serviced inclusions and a calendar that reflects confirmed bookings in real time."
+          title={cms?.heading || "Featured residences"}
+          intro={cms?.body || "Live availability from our inventory. Published nightly rates, serviced inclusions and a calendar that reflects confirmed bookings in real time."}
           action={
             <Link
               href="/stay"
@@ -152,16 +154,17 @@ export function FeaturedApartments({ properties }: { properties: PropertyCardDat
    4 · WHY HEAVENWARD PLACE
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function WhyHeavenward() {
+export function WhyHeavenward({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="black" id="why">
       <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
       <Container className="relative">
         <SectionHeading
           tone="light"
-          eyebrow="Why Heavenward Place"
-          title="Five things that decide whether a stay actually works"
-          intro="We publish these because they are what we are judged on — not the photograph, and not the square footage."
+          eyebrow={cms?.eyebrow || "Why Heavenward Place"}
+          title={cms?.heading || "Five things that decide whether a stay actually works"}
+          intro={cms?.body || "We publish these because they are what we are judged on — not the photograph, and not the square footage."}
         />
 
         <div className="mt-16">
@@ -193,16 +196,17 @@ export function WhyHeavenward() {
    5–6 · BUSINESS & INVESTMENT OVERVIEW + CATEGORIES
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function OpportunityOverview() {
+export function OpportunityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="white" id="opportunities">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <Reveal>
             <SectionHeading
-              eyebrow="Our Second Offering"
-              title="A curated gateway to selected business and investment opportunities"
-              intro="Heavenward Place introduces carefully selected opportunities across six categories. We present them at a high level, capture your interest, and start a relationship — we do not run a public marketplace, and we do not promise returns."
+              eyebrow={cms?.eyebrow || "Our Second Offering"}
+              title={cms?.heading || "A curated gateway to selected business and investment opportunities"}
+              intro={cms?.body || "Heavenward Place introduces carefully selected opportunities across six categories. We present them at a high level, capture your interest, and start a relationship — we do not run a public marketplace, and we do not promise returns."}
             />
           </Reveal>
 
@@ -279,15 +283,16 @@ export function OpportunityOverview() {
    7 · HOW IT WORKS
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function HowItWorks() {
+export function HowItWorks({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="cream" id="how-it-works">
       <Container>
         <SectionHeading
-          eyebrow="Two Journeys"
+          eyebrow={cms?.eyebrow || "Two Journeys"}
           display
-          title="How it works"
-          intro="Two ways to work with us. Hospitality is our primary offering and stays visually dominant — but both run through the same team."
+          title={cms?.heading || "How it works"}
+          intro={cms?.body || "Two ways to work with us. Hospitality is our primary offering and stays visually dominant — but both run through the same team."}
           align="center"
         />
 
@@ -403,15 +408,16 @@ function TrackCard({
    8 · TRUST & DISCLAIMER
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function TrustSection() {
+export function TrustSection({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="white" id="trust">
       <Container>
         <SectionHeading
-          eyebrow="Trust & Transparency"
+          eyebrow={cms?.eyebrow || "Trust & Transparency"}
           lead
-          title="What we will never do"
-          intro="The commitments below are structural, not aspirational. They are enforced in the product itself — copy rules, pricing logic, document handling and data access."
+          title={cms?.heading || "What we will never do"}
+          intro={cms?.body || "The commitments below are structural, not aspirational. They are enforced in the product itself — copy rules, pricing logic, document handling and data access."}
         />
 
         <Stagger className="mt-14 grid gap-px bg-slate-200 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
@@ -469,7 +475,8 @@ export function TrustSection() {
    9 · CONCIERGE & LONG-STAY BENEFITS
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function ConciergeBenefits() {
+export function ConciergeBenefits({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   const benefits = [
     {
       threshold: '7+ nights',
@@ -496,10 +503,10 @@ export function ConciergeBenefits() {
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SectionHeading
-            eyebrow="Concierge & Long Stays"
+            eyebrow={cms?.eyebrow || "Concierge & Long Stays"}
             rule
-            title="Settle in properly, not just check in"
-            intro="The first night is easy. The value of a residence shows up in week two, when the working week is compressed and you need the place to run around you."
+            title={cms?.heading || "Settle in properly, not just check in"}
+            intro={cms?.body || "The first night is easy. The value of a residence shows up in week two, when the working week is compressed and you need the place to run around you."}
           />
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -549,9 +556,9 @@ export function InsightsTeaser({ posts }: { posts: InsightPost[] }) {
     <Section tone="cream-soft" id="insights">
       <Container>
         <SectionHeading
-          eyebrow="Insights"
-          title="Hospitality, housing and opportunity education"
-          intro="Practical writing on corporate housing, due diligence, market movement and running a business on the road."
+          eyebrow={cms?.eyebrow || "Insights"}
+          title={cms?.heading || "Hospitality, housing and opportunity education"}
+          intro={cms?.body || "Practical writing on corporate housing, due diligence, market movement and running a business on the road."}
           action={
             <Link
               href="/insights"
@@ -629,7 +636,8 @@ export function InsightsTeaser({ posts }: { posts: InsightPost[] }) {
    11 · CONTACT CTA
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function ContactCta() {
+export function ContactCta({ cms }: { cms?: PublicCMSSection } = {}) {
+  if (cms?.visible === false) return null;
   return (
     <Section tone="black" id="contact-cta" className="overflow-hidden">
       <Parallax distance={50} className="absolute inset-0 -z-10">
@@ -645,14 +653,12 @@ export function ContactCta() {
 
       <Container className="relative">
         <SectionReveal className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#FF9800]">— Talk to us</p>
+          <p className="eyebrow text-[#FF9800]">— {cms?.eyebrow || "Talk to us"}</p>
           <h2 className="mt-6 text-balance font-display text-3xl leading-tight text-white sm:text-5xl">
-            Tell us what you need. We will come back with options.
+            {cms?.heading || "Tell us what you need. We will come back with options."}
           </h2>
           <p className="mt-7 text-pretty text-[1.02rem] leading-relaxed text-slate-300">
-            Whether you are housing a team, need a residence for six weeks, or want to understand
-            whether a specific opportunity is worth a conversation — start here. A real
-            representative responds within one business day.
+            {cms?.body || "Whether you are housing a team, need a residence for six weeks, or want to understand whether a specific opportunity is worth a conversation — start here. A real representative responds within one business day."}
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
             <Link
