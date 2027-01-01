@@ -97,7 +97,7 @@ export default async function OpportunityPage({ params }: { params: Promise<Para
           summary: opportunity!.summary,
           description: opportunity!.description,
           categorySlug: opportunity!.categorySlug,
-          categoryName: getCategory(opportunity!.categorySlug)?.name ?? '',
+          categoryName: categoryItems.find((item) => item.slug === opportunity!.categorySlug)?.name ?? '',
           locationMarket: opportunity!.locationMarket,
           structure: opportunity!.structure,
           capitalRangeLabel: opportunity!.capitalRangeLabel,
