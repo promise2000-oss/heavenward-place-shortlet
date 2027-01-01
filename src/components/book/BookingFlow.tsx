@@ -46,6 +46,7 @@ type StepKey = (typeof STEPS)[number]['key'];
 
 export function BookingFlow({
   property,
+  bookingCopy,
   blocks,
   displayPrice,
   initialDates,
@@ -53,6 +54,7 @@ export function BookingFlow({
   initialAddOns = [],
 }: {
   property: Property;
+  bookingCopy?: Record<string, string>;
   blocks: DateBlock[];
   displayPrice: number;
   /** Pre-selection carried across from the property page. */
@@ -137,7 +139,7 @@ export function BookingFlow({
     guests,
     addOns: quote?.addOns.map((a) => a.name).join(', '),
     chefMeals: chefMeals || undefined,
-    'Indicative total': quote ? formatNaira(quote.total) : '',
+    '{bookingCopy?.indicativeTotalLabel || 'Indicative total'}': quote ? formatNaira(quote.total) : '',
     name: guest.fullName,
     email: guest.email,
     phone: guest.phone,
@@ -154,7 +156,7 @@ export function BookingFlow({
         <div className="mx-auto max-w-2xl">
           <p className="eyebrow text-[#e08600]">— Booking request</p>
           <h1 className="mt-5 text-balance text-3xl font-extrabold text-black sm:text-4xl">
-            One last step, and it is a real one.
+            {bookingCopy?.completionHeading || 'One last step, and it is a real one.'}
           </h1>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-slate-700">
             Your request for <strong className="text-black">{property.name}</strong> is ready. Send
@@ -173,7 +175,7 @@ export function BookingFlow({
 
           <div className="mt-8 border border-slate-200 bg-white p-6">
             <p className="font-label text-[9px] tracking-[0.24em] text-slate-500">
-              WHAT HAPPENS NEXT
+              {bookingCopy?.nextStepsHeading || 'WHAT HAPPENS NEXT'}
             </p>
             <ol className="mt-4 flex flex-col gap-4">
               {[
@@ -281,7 +283,7 @@ export function BookingFlow({
           {step === 'dates' ? (
             <section aria-labelledby="step-dates">
               <h2 id="step-dates" className="text-xl font-extrabold text-black">
-                When would you like to stay?
+                {bookingCopy?.datesHeading || 'When would you like to stay?'}
               </h2>
               <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600">
                 Pick your dates and we will price the stay immediately. Nothing is reserved until we
@@ -488,7 +490,7 @@ export function BookingFlow({
                 className="mt-9"
                 size="lg"
               >
-                {quote ? 'CONTINUE' : 'SELECT VALID DATES TO CONTINUE'}
+                {quote ? (bookingCopy?.continueLabel || 'CONTINUE') : (bookingCopy?.invalidDatesLabel || 'SELECT VALID DATES TO CONTINUE')}
               </Button>
             </section>
           ) : null}
@@ -497,13 +499,13 @@ export function BookingFlow({
           {step === 'guests' ? (
             <section aria-labelledby="step-guests">
               <h2 id="step-guests" className="text-xl font-extrabold text-black">
-                Who is staying?
+                {bookingCopy?.guestsHeading || 'Who is staying?'}
               </h2>
               <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600">
-                Just enough for us to prepare and to reach you about this stay.
+                {bookingCopy?.guestsIntro || 'Just enough for us to prepare and to reach you about this stay.'}
               </p>
 
-              <Alert tone="info" className="mt-6" title="No documents needed here">
+              <Alert tone="info" className="mt-6" title={bookingCopy?.noDocumentsHeading || "No documents needed here"}>
                 We do not ask for a passport or ID number on this site — there is nowhere encrypted
                 to store one. We verify your identity properly when we confirm the booking, over a
                 secure channel and directly with you.
@@ -591,7 +593,7 @@ export function BookingFlow({
             <span className="block h-[3px] w-full bg-[#FF9800]" aria-hidden="true" />
             <div className="p-6">
               <p className="font-label text-[9px] tracking-[0.24em] text-slate-500">
-                {quote ? 'YOUR STAY' : 'INDICATIVE RATE'}
+                {quote ? (bookingCopy?.summaryHeading || 'YOUR STAY') : (bookingCopy?.indicativeRateHeading || 'INDICATIVE RATE')}
               </p>
 
               {quote ? (
