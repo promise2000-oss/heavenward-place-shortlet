@@ -6,6 +6,7 @@ import { OPPORTUNITY_ICONS, ArrowIcon, LockIcon, MapIcon } from './opportunity-u
 import { PhoneIcon } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
 import { opportunityCategories, opportunities } from '@/data/opportunities';
+import type { Opportunity, OpportunityCategory } from '@/data/types';
 
 /**
  * The INVESTMENT journey catalogue (PRD §1.1, §2).
@@ -15,9 +16,9 @@ import { opportunityCategories, opportunities } from '@/data/opportunities';
  * investment opportunities that sit under them — and nothing from the Business
  * journey, because the two journeys are kept separate.
  */
-export function InvestmentContent() {
-  const categories = opportunityCategories;
-  const rows = opportunities.filter((o) => o.status === 'PUBLISHED');
+export function InvestmentContent({ categoryItems, opportunityItems }: { categoryItems?: OpportunityCategory[]; opportunityItems?: Opportunity[] }) {
+  const categories = categoryItems ?? opportunityCategories;
+  const rows = (opportunityItems ?? opportunities).filter((o) => o.status === 'PUBLISHED');
 
   return (
     <>
