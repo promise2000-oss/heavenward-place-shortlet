@@ -55,6 +55,10 @@ export default async function AboutPage() {
   const businessServices = cmsRecords(cms, 'businessServices', BUSINESS_SERVICES);
   const trustItems = cmsRecords(cms, 'trustPrinciples', ABOUT_TRUST_PRINCIPLES);
   const aboutFaqs = cmsRecords(cms, 'faqs', [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' }))]).filter((item: any) => !item.group || item.group === 'brand');
+  const whoParagraphs = who?.body ? who.body.split(/\\n\\s*\\n/).filter(Boolean) : [
+    'We are a hospitality business first. Everything about how we operate — the residences we accept, the pricing we publish, the way we handle a booking that goes wrong — is built around a simple claim: a corporate guest should not have to think about their accommodation while they are thinking about their work.',
+    'Alongside that, we act as a gateway to selected business and investment opportunities. We do this carefully and within clear limits. We introduce, we explain, we facilitate discussion, and we make ourselves useful — but we do not hold, pool or manage customer funds, we do not run an open marketplace, and we never state or imply guaranteed returns.',
+  ];
   return (
     <>
       <PageHeader
@@ -71,16 +75,7 @@ export default async function AboutPage() {
           <div className="lg:col-span-7">
             <SectionHeading lead eyebrow={who?.eyebrow || "Who We Are"} title={who?.heading || "Two connected offerings, one standard"} />
             <div className="mt-8 flex flex-col gap-6 text-[1rem] leading-relaxed text-slate-700">
-              <p>
-                {who?.body || "We are a hospitality business first. Everything about how we operate — the residences we accept, the pricing we publish, the way we handle a booking that goes wrong — is built around a simple claim: a corporate guest should not have to think about their accommodation while they are thinking about their work."}
-              </p>
-              <p>
-                Alongside that, we act as a gateway to selected business and investment
-                opportunities. We do this carefully and within clear limits. We introduce, we
-                explain, we facilitate discussion, and we make ourselves useful — but we do not
-                hold, pool or manage customer funds, we do not run an open marketplace, and we
-                never state or imply guaranteed returns.
-              </p>
+              {whoParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -99,8 +94,8 @@ export default async function AboutPage() {
             <Reveal>
               <Parallax distance={40} className="aspect-[4/5]">
                 <Image
-                  src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1000&q=80"
-                  alt="Executive apartment interior with skyline view"
+                  src={who?.imageUrl || "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1000&q=80"}
+                  unoptimized\n                  alt="Executive apartment interior with skyline view"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
