@@ -40,7 +40,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const property = findPropertyBySlug(slug);
+  const cms = await getPublishedCMSContent();
+  const properties = cmsRecords<Property>(cms, 'properties', seedProperties);
+  const property = properties.find((item) => item.slug === slug && item.isActive);
   if (!property) return buildMetadata({ title: 'Residence not found', path: `/stay/${slug}`, noIndex: true });
 
   const sizeLabel = property.bedrooms === 0 ? 'Studio' : `${property.bedrooms}-bedroom`;
