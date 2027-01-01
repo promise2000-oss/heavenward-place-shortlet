@@ -11,6 +11,8 @@ import { ArrowRight } from '@/components/ui/primitives';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { FaqSection } from '@/components/aeo/FaqSection';
 import { BRAND_FAQS } from '@/data/faqs';
+import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
+import type { OpportunityCategory } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About — Corporate Housing & Shortlets in Lagos',
@@ -69,7 +71,18 @@ const AUDIENCE = [
   'Individuals seeking premium shortlet accommodation and lifestyle services.',
 ];
 
-export default function AboutPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function AboutPage() {
+  const cms = await getPublishedCMSContent();
+  const section = (id: string) => findCMSSection(cms, '/about', id);
+  const who = section('about-who-we-are');
+  const vision = section('about-vision');
+  const mission = section('about-mission');
+  const philosophy = section('about-philosophy');
+  const audience = section('about-audience');
+  const categories = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', opportunityCategories);
+  const aboutFaqs = cmsRecords(cms, 'faqs', [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' }))]).filter((item: any) => !item.group || item.group === 'brand');
   return (
     <>
       <PageHeader
@@ -84,7 +97,7 @@ export default function AboutPage() {
       <Section tone="white">
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionHeading lead eyebrow="Who We Are" title="Two connected offerings, one standard" />
+            <SectionHeading lead eyebrow={who?.eyebrow || "Who We Are"} title={who?.heading || "Two connected offerings, one standard"} />
             <div className="mt-8 flex flex-col gap-6 text-[1rem] leading-relaxed text-slate-700">
               <p>
                 We are a hospitality business first. Everything about how we operate — the
@@ -104,11 +117,11 @@ export default function AboutPage() {
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               <div className="border border-black bg-black p-7">
                 <p className="eyebrow text-[#FF9800]">— Vision</p>
-                <p className="mt-5 text-[0.92rem] leading-relaxed text-slate-200">{VISION}</p>
+                <p className="mt-5 text-[0.92rem] leading-relaxed text-slate-200">{vision?.body || VISION}</p>
               </div>
               <div className="border border-black p-7">
                 <p className="eyebrow text-black">— Mission</p>
-                <p className="mt-5 text-[0.92rem] leading-relaxed text-slate-700">{MISSION}</p>
+                <p className="mt-5 text-[0.92rem] leading-relaxed text-slate-700">{mission?.body || MISSION}</p>
               </div>
             </div>
           </div>
@@ -151,10 +164,10 @@ export default function AboutPage() {
         <Container className="relative">
           <SectionHeading
             tone="light"
-            eyebrow="Brand Philosophy"
+            eyebrow={philosophy?.eyebrow || "Brand Philosophy"}
             rule
-            title="Five words that decide how we work"
-            intro="These are not decoration. They are the criteria we apply when we choose a residence, write a message, or handle a difficult request."
+            title={philosophy?.heading || "Five words that decide how we work"}
+            intro={philosophy?.body || "These are not decoration. They are the criteria we apply when we choose a residence, write a message, or handle a difficult request."}
           />
           <Stagger className="mt-14 grid gap-px bg-white/12 sm:grid-cols-2 lg:grid-cols-5" stagger={0.08}>
             {PHILOSOPHY.map((item, index) => (
@@ -278,7 +291,7 @@ export default function AboutPage() {
           />
 
           <Stagger className="mt-14 grid gap-px bg-slate-200 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
-            {opportunityCategories.map((category) => {
+            {categories.map((category) => {
               const Icon = OPPORTUNITY_ICONS[category.icon];
               return (
                 <StaggerItem key={category.slug} y={12}>
@@ -336,10 +349,10 @@ export default function AboutPage() {
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="Who We Serve"
+              eyebrow={audience?.eyebrow || "Who We Serve"}
               rule
-              title="Six audiences, one standard of service"
-              intro="We are built for guests whose time is expensive and whose trust is not."
+              title={audience?.heading || "Six audiences, one standard of service"}
+              intro={audience?.body || "We are built for guests whose time is expensive and whose trust is not."}
             />
           </div>
           <div className="lg:col-span-7">
@@ -403,7 +416,7 @@ export default function AboutPage() {
       <FaqSection
         heading="About Heavenward Place — common questions"
         intro="Who we are, where we operate and how to reach the team."
-        items={BRAND_FAQS.filter((f) =>
+        items={aboutFaqs.filter((f: any) =>
           /^What is Heavenward Place|^Where does Heavenward Place operate|^Who is Heavenward Place accommodation|^How can I contact Heavenward Place/.test(
             f.question,
           ),
