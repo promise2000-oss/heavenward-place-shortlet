@@ -9,6 +9,8 @@ import {
   opportunityCategories,
 } from '@/data/opportunities';
 import { currentDisclaimer, areas } from '@/lib/catalog';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import type { Opportunity, OpportunityCategory, Disclaimer } from '@/data/types';
 import { DisclaimerGate } from '@/components/opportunities/DisclaimerGate';
 import { OpportunityDetail } from '@/components/opportunities/OpportunityDetail';
 
@@ -46,14 +48,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({ title: 'Opportunity not found', path: `/opportunities/${slug}`, noIndex: true });
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function OpportunityPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const category = getCategory(slug);
-  const opportunity = getOpportunity(slug);
+  const cms = await getPublishedCMSContent();
+  const categoryItems = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', opportunityCategories);
+  const opportunityItems = cmsRecords<Opportunity>(cms, 'opportunities', opportunities);
+  const category = categoryItems.find((item) => item.slug === slug) ?? getCategory(slug);
+  const opportunity = opportunityItems.find((item) => item.slug === slug) ?? getOpportunity(slug);
 
   if (!category && !opportunity) notFound();
 
-  const disclaimer = currentDisclaimer();
+  const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
 
   if (category) {
     return (
@@ -61,7 +68,7 @@ export default async function OpportunityPage({ params }: { params: Promise<Para
         <OpportunityDetail
           kind="category"
           category={category}
-          opportunities={opportunitiesForCategory(category.slug).map((o) => ({
+          opportunities={opportunityItems.filter((o) => o.categorySlug === category.slug && o.status === 'PUBLISHED').map((o) => ({
             slug: o.slug,
             title: o.title,
             summary: o.summary,
@@ -97,7 +104,7 @@ export default async function OpportunityPage({ params }: { params: Promise<Para
           kind: opportunity!.kind,
           imageUrl: opportunity!.imageUrl,
         }}
-        related={opportunitiesForCategory(opportunity!.categorySlug)
+        related={opportunityItems.filter((o) => o.categorySlug === opportunity!.categorySlug && o.status === 'PUBLISHED')
           .filter((o) => o.slug !== opportunity!.slug)
           .map((o) => ({ slug: o.slug, title: o.title, summary: o.summary, riskNotice: o.riskNotice }))}
         disclaimerVersion={disclaimer.version}
