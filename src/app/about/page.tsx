@@ -73,7 +73,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About Heavenward Place"
+        cmsSlug="/about" eyebrow="About Heavenward Place"
         title="More Than A Place, It’s A Higher Calling."
         intro="Heavenward Place is a corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation experiences — and a trusted gateway connecting clients to carefully selected business and investment opportunities."
         image="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=80"
