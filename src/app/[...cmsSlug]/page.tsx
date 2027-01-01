@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ cmsSlug: 
   if (!page) return buildMetadata({ title: 'Page not found', path: slug, noIndex: true });
   const first = page.sections[0];
   return buildMetadata({
-    title: page.seoTitle || first?.heading || page.name,
+    title: page.seoTitle || first?.heading || page.name || 'Page',
     path: slug,
     description: page.seoDescription || first?.body || `Learn more about ${page.name} at Heavenward Place.`,
     image: page.ogImage || first?.imageUrl || first?.backgroundImage,
@@ -41,11 +41,11 @@ export default async function CMSContentPage({ params }: { params: Promise<{ cms
     <>
       {header?.visible !== false && <PageHeader
         cmsSlug={slug}
-        eyebrow={header?.eyebrow || page.name}
-        title={header?.heading || page.name}
+        eyebrow={header?.eyebrow || page.name || 'Page'}
+        title={header?.heading || page.name || 'Page'}
         intro={header?.body || ''}
         image={header?.imageUrl || header?.backgroundImage || ''}
-        breadcrumbs={[{ name: 'Home', url: '/' }, { name: page.name, url: slug }]}
+        breadcrumbs={[{ name: 'Home', url: '/' }, { name: page.name || 'Page', url: slug }]}
       />}
       {sections.map((section) => (
         <Section
@@ -61,7 +61,7 @@ export default async function CMSContentPage({ params }: { params: Promise<{ cms
           <Container>
             <SectionHeading
               eyebrow={section.eyebrow || undefined}
-              title={section.heading || section.name}
+              title={section.heading || section.name || page.name || 'Section'}
               intro={section.body || undefined}
             />
             {section.videoUrl ? (
