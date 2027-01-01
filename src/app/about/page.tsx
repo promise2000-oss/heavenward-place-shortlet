@@ -90,7 +90,8 @@ export default async function AboutPage() {
               <Parallax distance={40} className="aspect-[4/5]">
                 <Image
                   src={who?.imageUrl || "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1000&q=80"}
-                  unoptimized\n                  alt="Executive apartment interior with skyline view"
+                  unoptimized
+                  alt="Executive apartment interior with skyline view"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
