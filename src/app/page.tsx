@@ -45,7 +45,8 @@ export const metadata: Metadata = buildMetadata({
  */
 export default async function HomePage() {
   const cms = await getPublishedCMSContent();
-  const heroContent = findCMSSection(cms, '/', 'hero');
+  const section = (id: string) => findCMSSection(cms, '/', id);
+  const heroContent = section('hero');
   const featured: PropertyCardData[] = featuredProperties(3).map((property) => ({
     slug: property.slug,
     name: property.name,
@@ -79,21 +80,21 @@ export default async function HomePage() {
   return (
     <>
       <Hero content={heroContent} />
-      <HospitalityOverview />
-      <FeaturedApartments properties={featured} />
-      <WhyHeavenward />
-      <OpportunityOverview />
-      <HowItWorks />
-      <TrustSection />
-      <ConciergeBenefits />
+      <HospitalityOverview cms={section('hospitality')} />
+      <FeaturedApartments properties={featured} cms={section('featured-stays')} />
+      <WhyHeavenward cms={section('why-heavenward')} />
+      <OpportunityOverview cms={section('opportunities')} />
+      <HowItWorks cms={section('how-it-works')} />
+      <TrustSection cms={section('trust')} />
+      <ConciergeBenefits cms={section('concierge')} />
       <FaqSection
         heading="Common questions about Heavenward Place"
         intro="Direct answers about the brand, accommodation types, Lagos coverage and how enquiries work."
         items={BRAND_FAQS}
         path="/"
       />
-      <InsightsTeaser posts={posts} />
-      <ContactCta />
+      <InsightsTeaser posts={posts} cms={section('insights')} />
+      <ContactCta cms={section('contact')} />
     </>
   );
 }
