@@ -65,3 +65,19 @@ export function cmsRecords<T>(content: PublicCMSContent, key: string, fallback: 
   const records = content.collections?.[key];
   return Array.isArray(records) ? records as T[] : [...fallback];
 }
+
+export function getCMSPageSEO(
+  content: PublicCMSContent,
+  slug: string,
+  fallback: { title: string; description: string; keywords?: string[]; image?: string; noIndex?: boolean },
+) {
+  const page = content.pages?.find((item) => item.slug === slug);
+  const header = page?.sections[0];
+  return {
+    title: page?.seoTitle || header?.heading || fallback.title,
+    description: page?.seoDescription || header?.body || fallback.description,
+    keywords: page?.seoKeywords?.length ? page.seoKeywords : fallback.keywords,
+    image: page?.ogImage || header?.imageUrl || header?.backgroundImage || fallback.image,
+    noIndex: page?.noIndex ?? fallback.noIndex,
+  };
+}
