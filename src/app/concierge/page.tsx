@@ -38,6 +38,10 @@ export const dynamic = 'force-dynamic';
 export default async function ConciergePage() {
   const cms = await getPublishedCMSContent();
   const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES);
+  const longStay = findCMSSection(cms, '/concierge', 'long-stay');
+  const servicesSection = findCMSSection(cms, '/concierge', 'services');
+  const requestSection = findCMSSection(cms, '/concierge', 'request');
+  const processSection = findCMSSection(cms, '/concierge', 'process');
   return (
     <>
       <PageHeader
@@ -49,12 +53,12 @@ export default async function ConciergePage() {
       />
 
       {/* Long-stay benefits */}
-      <Section tone="white">
+      {longStay?.visible !== false && <Section tone="white" style={{ backgroundColor: longStay?.backgroundColor || undefined, backgroundImage: longStay?.backgroundImage ? `url("${longStay.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <Container>
           <SectionHeading
-            eyebrow="Long-Stay Benefits"
-            title="Applied automatically at seven nights"
-            intro="You do not need to request these and there is nothing to negotiate. On any booking of 7 nights or more, the following are included as standard and shown in your price review before you pay."
+            eyebrow={longStay?.eyebrow || "Long-Stay Benefits"}
+            title={longStay?.heading || "Applied automatically at seven nights"}
+            intro={longStay?.body || "You do not need to request these and there is nothing to negotiate. On any booking of 7 nights or more, the following are included as standard and shown in your price review before you pay."}
           />
 
           <div className="mt-14 grid gap-px bg-slate-200 lg:grid-cols-2">
@@ -102,20 +106,20 @@ export default async function ConciergePage() {
             </Alert>
           </Reveal>
         </Container>
-      </Section>
+      </Section>}
 
       {/* All services */}
-      <Section tone="cream-soft">
+      {servicesSection?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: servicesSection?.backgroundColor || undefined, backgroundImage: servicesSection?.backgroundImage ? `url("${servicesSection.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <Container>
           <SectionHeading
-            eyebrow="What We Offer"
+            eyebrow={servicesSection?.eyebrow || "What We Offer"}
             rule
-            title="Six services, one request form"
-            intro="Every service is available on request. Complimentary entitlements are applied automatically at the point of booking — you never have to ask for what you are already owed."
+            title={servicesSection?.heading || "Six services, one request form"}
+            intro={servicesSection?.body || "Every service is available on request. Complimentary entitlements are applied automatically at the point of booking — you never have to ask for what you are already owed."}
           />
 
           <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-            {CONCIERGE_SERVICES.map((service) => {
+            {services.map((service: any) => {
               const Icon = ICONS[service.key] ?? SparkleIcon;
               return (
                 <StaggerItem key={service.key}>
@@ -145,17 +149,17 @@ export default async function ConciergePage() {
             })}
           </Stagger>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Request form */}
-      <Section tone="white">
+      {requestSection?.visible !== false && <Section tone="white" style={{ backgroundColor: requestSection?.backgroundColor || undefined, backgroundImage: requestSection?.backgroundImage ? `url("${requestSection.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5 xl:col-span-4">
             <SectionHeading
-              eyebrow="Make a Request"
+              eyebrow={requestSection?.eyebrow || "Make a Request"}
               display
-              title="Tell us what you need"
-              intro="If you already have a booking reference, include it so we can attach the request to your stay. If you are still deciding, submit anyway — we will help with the whole arrangement."
+              title={requestSection?.heading || "Tell us what you need"}
+              intro={requestSection?.body || "If you already have a booking reference, include it so we can attach the request to your stay. If you are still deciding, submit anyway — we will help with the whole arrangement."}
             />
             <div className="mt-9 border-l-[3px] border-[#FF9800] bg-cream-soft p-6">
               <p className="font-label text-[9.5px] tracking-[0.24em] text-[#e08600]">
@@ -188,17 +192,17 @@ export default async function ConciergePage() {
             <ConciergeRequestForm />
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* How it works */}
-      <Section tone="black">
+      {processSection?.visible !== false && <Section tone="black" style={{ backgroundColor: processSection?.backgroundColor || undefined, backgroundImage: processSection?.backgroundImage ? `url("${processSection.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
             tone="light"
-            eyebrow="How It Works"
+            eyebrow={processSection?.eyebrow || "How It Works"}
             lead
-            title="Three steps, no back-and-forth"
+            title={processSection?.heading || "Three steps, no back-and-forth"}
             align="center"
           />
           <Stagger className="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-3" stagger={0.09}>
@@ -230,7 +234,7 @@ export default async function ConciergePage() {
             ))}
           </Stagger>
         </Container>
-      </Section>
+      </Section>}
     </>
   );
 }
