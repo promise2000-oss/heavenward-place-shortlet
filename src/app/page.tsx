@@ -52,8 +52,8 @@ export default async function HomePage() {
   const section = (id: string) => findCMSSection(cms, '/', id);
   const heroContent = section('hero');
   const propertyRecords = cmsRecords<Property>(cms, 'properties', seedProperties).filter((property) => property.isActive);
-  const featuredPropertiesFromCMS = propertyRecords.filter((property) => property.isFeatured).slice(0, 3);
-  const featured: PropertyCardData[] = (featuredPropertiesFromCMS.length ? featuredPropertiesFromCMS : featuredProperties(3)).map((property) => ({
+  const featuredPropertiesFromCMS = cms.collections?.properties ? propertyRecords.filter((property) => property.isFeatured).slice(0, 3) : featuredProperties(3);
+  const featured: PropertyCardData[] = featuredPropertiesFromCMS.map((property) => ({
     slug: property.slug,
     name: property.name,
     type: property.type,
