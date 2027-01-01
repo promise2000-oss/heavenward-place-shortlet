@@ -6,23 +6,18 @@ import { InterestForm } from '@/components/opportunities/InterestForm';
 import { InvestmentContent } from '@/components/opportunities/InvestmentContent';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
-import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection, getCMSPageSEO } from '@/lib/cms/public-content';
 import { opportunityCategories as seedCategories, opportunities as seedOpportunities } from '@/data/opportunities';
 import type { Opportunity, OpportunityCategory, Disclaimer } from '@/data/types';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Investment Opportunities',
-  path: '/opportunities/investment',
-  description:
-    'Six curated investment categories — agro real estate, rental income property, precious metals, precious stones, joint ventures and distribution income. Roles, terms, risks and time horizon set out up front. No guaranteed returns.',
-  keywords: [
-    'investment opportunities Lagos',
-    'agro real estate opportunity Nigeria',
-    'rental income property Nigeria',
-    'precious metals opportunity',
-    'joint venture opportunity Nigeria',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/opportunities/investment', {
+    title: 'Investment Opportunities',
+    description: 'Explore curated investment categories and selected opportunities with roles, terms, risks and time horizons clearly presented.',
+  });
+  return buildMetadata({ ...seo, path: '/opportunities/investment' });
+}
 
 export const dynamic = 'force-dynamic';
 
