@@ -56,11 +56,13 @@ export const CONCIERGE_OPTIONS = [
  */
 const SERVICE_ICONS: Record<string, typeof CarIcon> = { PICKUP: CarIcon, PRIVATE_CHEF: ChefIcon, HOUSEKEEPING: HousekeepingIcon, MAINTENANCE: ToolIcon, TRANSPORT: TruckIcon, OTHER: SparkleIcon };
 
-export function ConciergeRequestForm({ compact = false, serviceRecords }: { compact?: boolean; serviceRecords?: Array<{ key: string; name: string; description: string }> }) {
+export function ConciergeRequestForm({ compact = false, serviceRecords, copy = {} }: { compact?: boolean; serviceRecords?: Array<{ key: string; name: string; description: string }>; copy?: Record<string, string> }) {
   const options = serviceRecords?.length ? serviceRecords.map((service) => ({ key: service.key, label: service.name, description: service.description, Icon: SERVICE_ICONS[service.key] ?? SparkleIcon })) : CONCIERGE_OPTIONS;
-  const [type, setType] = useState<string>('PICKUP');
+  const t = (key: string, fallback: string) => copy[key] || fallback;
+  const [type, setType] = useState<string>(options[0]?.key ?? 'PICKUP');
   const [mealSlot, setMealSlot] = useState<string>('');
   const [preferredTime, setPreferredTime] = useState('');
+  const [flightNumber, setFlightNumber] = useState('');
   const [notes, setNotes] = useState('');
   const [status, setStatus] = useState<'idle' | 'ready'>('idle');
   const [enquiry, setEnquiry] = useState<{ subject: string; body: string } | null>(null);
@@ -75,6 +77,7 @@ export function ConciergeRequestForm({ compact = false, serviceRecords }: { comp
         service: option?.label ?? type,
         'Meal slot': mealSlot || undefined,
         'Preferred time': preferredTime || undefined,
+        'Flight number': flightNumber || undefined,
         notes: notes || undefined,
       }),
     });
@@ -100,7 +103,7 @@ export function ConciergeRequestForm({ compact = false, serviceRecords }: { comp
             }}
             className="link-underline-hover mt-6 text-[0.85rem] font-semibold text-black"
           >
-            Change my request
+            {t('changeRequestLabel', 'Change my request')}
           </button>
         </div>
       </div>
@@ -111,24 +114,22 @@ export function ConciergeRequestForm({ compact = false, serviceRecords }: { comp
     <form onSubmit={submit} className="border border-slate-200 bg-white">
       <span className="block h-[3px] w-full bg-[#FF9800]" aria-hidden="true" />
       <div className={compact ? 'p-6' : 'p-6 sm:p-8'}>
-        <p className="eyebrow text-black">— Concierge</p>
+        <p className="eyebrow text-black">{t("eyebrow", "— Concierge")}</p>
         <h2 className="mt-5 text-xl font-extrabold text-black">
-          What can we arrange?
+          {t('heading', 'What can we arrange?')}
         </h2>
         <p className="mt-3 text-[0.9rem] leading-relaxed text-slate-600">
           Tell us what you need. Our concierge team confirms every request personally — nothing
           is arranged, and nothing is charged, until we have replied.
         </p>
 
-        <Alert tone="info" title="Long-stay benefits" className="mt-6">
-          On stays of 7 nights or more, airport pickup and 3 private-chef meals per week (maximum
-          1 per day) are complimentary. Anything beyond that allowance is charged at the published
-          rate, and we will tell you before anything is charged.
+        <Alert tone="info" title={t("longStayTitle", "Long-stay benefits")} className="mt-6">
+          {t('longStayBody', 'On stays of 7 nights or more, airport pickup and 3 private-chef meals per week (maximum 1 per day) are complimentary. Anything beyond that allowance is charged at the published rate, and we will tell you before anything is charged.')}
         </Alert>
 
         <fieldset className="mt-6">
           <legend className="font-label text-[10px] tracking-[0.26em] text-black">
-            SERVICE REQUESTED
+            {t('servicesLegend', 'SERVICE REQUESTED')}
           </legend>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
             {options.map((option) => {
@@ -180,7 +181,7 @@ export function ConciergeRequestForm({ compact = false, serviceRecords }: { comp
         {type === 'PRIVATE_CHEF' ? (
           <fieldset className="mt-6">
             <legend className="font-label text-[10px] tracking-[0.26em] text-black">
-              MEAL PREFERENCE
+              {t('mealPreferenceLegend', 'MEAL PREFERENCE')}
             </legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {['BREAKFAST', 'LUNCH', 'DINNER'].map((slot) => (
@@ -200,42 +201,43 @@ export function ConciergeRequestForm({ compact = false, serviceRecords }: { comp
               ))}
             </div>
             <p className="mt-2.5 text-[0.8rem] text-slate-500">
-              On 7+ night stays, three meals per week are complimentary with a maximum of one per
-              day. Additional meals are charged at the published rate.
+              {t('mealBenefitNote', 'On 7+ night stays, three meals per week are complimentary with a maximum of one per day. Additional meals are charged at the published rate.')}
             </p>
           </fieldset>
         ) : null}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <Input
-            label="Preferred date & time"
+            label={t("preferredDateLabel", "Preferred date & time")}
             value={preferredTime}
             onChange={(e) => setPreferredTime(e.target.value)}
-            placeholder="e.g. 28th, 6:30 PM"
+            placeholder={t("preferredDatePlaceholder", "e.g. 28th, 6:30 PM")}
           />
           <Input
-            label="Flight number (for pickup)"
-            placeholder="e.g. AIB 1452"
-            hint="Only used to arrange pickup."
+            label={t("flightNumberLabel", "Flight number (for pickup)")}
+            value={flightNumber}
+            onChange={(e) => setFlightNumber(e.target.value)}
+            placeholder={t("flightNumberPlaceholder", "e.g. AIB 1452")}
+            hint={t("flightNumberHint", "Only used to arrange pickup.")}
           />
         </div>
 
         <div className="mt-4">
           <Textarea
-            label="Notes for our team"
+            label={t("notesLabel", "Notes for our team")}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
-            placeholder="Number of passengers, dietary requirements, luggage, preferred meeting point…"
+            placeholder={t("notesPlaceholder", "Number of passengers, dietary requirements, luggage, preferred meeting point…")}
           />
         </div>
 
         <Button type="submit" className="mt-6" fullWidth>
-          PREPARE MY REQUEST
+          {t('submitLabel', 'PREPARE MY REQUEST')}
         </Button>
 
         <p className="mt-4 text-center text-[0.78rem] leading-relaxed text-slate-500">
-          This prepares a message for you to send. It does not book anything on its own.
+          {t('disclaimer', 'This prepares a message for you to send. It does not book anything on its own.')}
         </p>
       </div>
     </form>
