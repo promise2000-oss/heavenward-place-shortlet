@@ -79,7 +79,7 @@ export default async function OpportunitiesPage() {
               ))}
             </Stagger>
           </Container>
-        </Section>
+        </Section>}
 
         {/* General interest form — the only place a journey selector appears */}
         <Section tone="white" id="interest">
