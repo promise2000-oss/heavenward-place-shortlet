@@ -134,7 +134,7 @@ export function Section({
     <section
       id={id}
       aria-label={label}
-      className={`relative py-16 sm:py-20 lg:py-24 ${toneClass} ${className}`}
+      className={`relative py-16 sm:py-20 lg:py-24 ${toneClass} ${className}`}\n      style={style}
     >
       {children}
     </section>
