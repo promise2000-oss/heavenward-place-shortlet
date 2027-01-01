@@ -26,10 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     return buildMetadata({ title: 'Opportunity not found', path: `/opportunities/business/${slug}`, noIndex: true });
   }
   return buildMetadata({
-    title: opportunity.title,
+    title: opportunity.seoTitle || opportunity.title,
     path: `/opportunities/business/${slug}`,
-    description: opportunity.summary,
-    image: opportunity.imageUrl,
+    description: opportunity.seoDescription || opportunity.summary,
+    image: opportunity.seoImage || opportunity.imageUrl,
   });
 }
 
