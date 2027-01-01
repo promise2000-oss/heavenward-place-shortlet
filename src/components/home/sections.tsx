@@ -15,6 +15,7 @@ import {
 } from '@/data/site';
 import type { InsightPost } from '@/data/types';
 import type { PublicCMSSection } from '@/lib/cms/public-content';
+import { CONCIERGE_BENEFITS } from '@/data/about';
 import { formatDate } from '@/lib/dates';
 
 /* ═════════════════════════════════════════════════════════════════════════════
@@ -481,28 +482,9 @@ export function TrustSection({ cms, points }: { cms?: PublicCMSSection; points?:
    9 · CONCIERGE & LONG-STAY BENEFITS
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function ConciergeBenefits({ cms }: { cms?: PublicCMSSection } = {}) {
+export function ConciergeBenefits({ cms, benefits }: { cms?: PublicCMSSection; benefits?: ReadonlyArray<{ threshold: string; title: string; description: string }> } = {}) {
   if (cms?.visible === false) return null;
-  const benefits = [
-    {
-      threshold: '7+ nights',
-      title: 'Complimentary airport / preferred-location pickup',
-      description:
-        'A trusted driver meets you at Murtala Muhammed International Airport, Lagos, or at your preferred pickup point, and brings you straight to the residence. Share your flight details before you land and it is arranged.',
-    },
-    {
-      threshold: '7+ nights',
-      title: '3 complimentary private-chef meals per week',
-      description:
-        'Maximum one complimentary meal per day. You choose breakfast, lunch or dinner for each meal, subject to availability. Additional chef services beyond the allowance are charged at the published rate.',
-    },
-    {
-      threshold: 'Shorter stays',
-      title: 'Pickup and chef as paid add-ons',
-      description:
-        'If your stay is under seven nights you can still add airport pickup or private-chef meals to your booking. The published rate is shown in your price review before you pay — nothing is added afterwards.',
-    },
-  ];
+  const benefitItems = benefits ?? CONCIERGE_BENEFITS;
 
   return (
     <Section tone="white" id="benefits">
@@ -527,7 +509,7 @@ export function ConciergeBenefits({ cms }: { cms?: PublicCMSSection } = {}) {
 
         <div className="lg:col-span-7">
           <Stagger className="flex flex-col gap-5" stagger={0.09}>
-            {benefits.map((benefit) => (
+            {benefitItems.map((benefit) => (
               <StaggerItem key={benefit.title} y={16}>
                 <div className="edge-orange flex h-full flex-col gap-4 border border-slate-200 p-7 sm:flex-row sm:gap-7">
                   <div className="shrink-0 sm:w-36">
