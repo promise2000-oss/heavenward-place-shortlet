@@ -10,7 +10,7 @@ import { DURATION, EASE } from '@/components/motion/Motion';
 import { NAV, SITE } from '@/data/site';
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '@/components/ui/icons';
 
-type NavSite = { contact?: { phone?: string; phoneHref?: string; whatsapp?: string } };
+type NavSite = { logoUrl?: string; contact?: { phone?: string; phoneHref?: string; whatsapp?: string } };
 type NavigationItem = { label: string; href: string; visible?: boolean };
 export function Navbar({ navigation, site }: { navigation?: NavigationItem[]; site?: NavSite }) {
   const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
