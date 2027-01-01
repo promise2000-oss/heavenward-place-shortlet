@@ -10,7 +10,7 @@ import { ArrowRight } from '@/components/ui/primitives';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { FaqSection } from '@/components/aeo/FaqSection';
 import { BRAND_FAQS } from '@/data/faqs';
-import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, findCMSSection, cmsRecords, getCMSPageSEO } from '@/lib/cms/public-content';
 import type { OpportunityCategory } from '@/data/types';
 import { ABOUT_PHILOSOPHY, ABOUT_AUDIENCES, ABOUT_HOSPITALITY_SERVICES, ABOUT_TRUST_PRINCIPLES } from '@/data/about';
 import { BUSINESS_SERVICES } from '@/data/site';
