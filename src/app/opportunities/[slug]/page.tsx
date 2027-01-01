@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
 import {
-  getCategory,
-  getOpportunity,
   opportunities,
   opportunitiesForCategory,
   opportunityCategories,
