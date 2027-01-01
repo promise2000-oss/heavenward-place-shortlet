@@ -305,7 +305,7 @@ export function ContactDetails({ site, copy = {} }: { site?: { contact?: { phone
             </span>
             <span>
               <span className="block font-label text-[8.5px] tracking-[0.22em] text-slate-500">
-                LOCATION
+                {t("locationHeading", "LOCATION")}
               </span>
               <span className="mt-1.5 block font-heading text-[0.98rem] font-bold text-black">
                 {contact.address}
