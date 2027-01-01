@@ -8,7 +8,7 @@ import { Stagger, StaggerItem, Reveal } from '@/components/motion/Motion';
 import { CarIcon, ChefIcon, HousekeepingIcon, SparkleIcon, ToolIcon, TruckIcon } from '@/components/concierge/concierge-icons';
 import { CarIcon as CarAlt, ChefIcon as ChefAlt } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
-import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, findCMSSection, cmsRecords, getCMSPageSEO } from '@/lib/cms/public-content';
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getPublishedCMSContent();
