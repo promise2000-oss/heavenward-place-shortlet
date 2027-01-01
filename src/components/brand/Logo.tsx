@@ -38,6 +38,7 @@ export function Logo({
   href = '/',
   priority = false,
   showWordmark = true,
+  customSrc,
 }: LogoProps) {
   const light = variant === 'light';
   const wordColor = light ? '#FFFFFF' : '#000000';
@@ -46,8 +47,9 @@ export function Logo({
 
   const mark = <HouseMark variant={variant} className="h-full w-auto shrink-0" />;
 
-  const lockup =
-    style === 'mark' ? (
+  const lockup = customSrc && customSrc !== '/brand/heavenward-primary.svg' ? (
+    <img src={customSrc} alt={SITE.name} style={{ height, width: 'auto', maxWidth: height * 5 }} />
+  ) : style === 'mark' ? (
       mark
     ) : style === 'stacked' ? (
       /*
