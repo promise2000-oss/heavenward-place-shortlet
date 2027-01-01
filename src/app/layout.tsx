@@ -84,11 +84,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <>
           <div className="flex min-h-screen flex-col">
-            <Navbar navigation={navigation} />
+            <Navbar navigation={navigation} site={cms.site} />
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer content={cms.footer} />
+            <Footer content={cms.footer} site={cms.site} />
           </div>
         </>
       </body>
