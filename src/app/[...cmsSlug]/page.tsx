@@ -21,10 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ cmsSlug: 
   if (!page) return buildMetadata({ title: 'Page not found', path: slug, noIndex: true });
   const first = page.sections[0];
   return buildMetadata({
-    title: page.name,
+    title: page.seoTitle || first?.heading || page.name,
     path: slug,
-    description: first?.body || first?.heading || `Learn more about ${page.name} at Heavenward Place.`,
-    image: first?.imageUrl || first?.backgroundImage,
+    description: page.seoDescription || first?.body || `Learn more about ${page.name} at Heavenward Place.`,
+    image: page.ogImage || first?.imageUrl || first?.backgroundImage,
+    keywords: page.seoKeywords,
+    noIndex: page.noIndex,
   });
 }
 
