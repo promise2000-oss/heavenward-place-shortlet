@@ -229,7 +229,8 @@ export function ContactForm({
   );
 }
 
-export function ContactDetails() {
+export function ContactDetails({ site }: { site?: { contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string } } }) {
+  const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
   return (
     <div>
       <div className="border border-slate-200 p-7">
@@ -237,7 +238,7 @@ export function ContactDetails() {
         <ul className="mt-6 flex flex-col gap-5">
           <li>
             <a
-              href={`tel:${SITE.contact.phoneHref}`}
+              href={`tel:${contact.phoneHref}`}
               className="group flex items-start gap-4"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#FF9800] text-black transition-colors duration-400 group-hover:bg-[#FF9800]">
@@ -248,14 +249,14 @@ export function ContactDetails() {
                   PHONE
                 </span>
                 <span className="mt-1.5 block font-heading text-[1.02rem] font-bold text-black">
-                  {SITE.contact.phone}
+                  {contact.phone}
                 </span>
               </span>
             </a>
           </li>
 
           <li>
-            <a href={`mailto:${SITE.contact.email}`} className="group flex items-start gap-4">
+            <a href={`mailto:${contact.email}`} className="group flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#FF9800] text-black transition-colors duration-400 group-hover:bg-[#FF9800]">
                 <MailIcon className="h-5 w-5" />
               </span>
@@ -272,7 +273,7 @@ export function ContactDetails() {
 
           <li>
             <a
-              href={`https://wa.me/${SITE.contact.whatsapp}?text=${encodeURIComponent(
+              href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
                 'Hello Heavenward Place, I would like to make an enquiry.',
               )}`}
               target="_blank"
@@ -302,7 +303,7 @@ export function ContactDetails() {
                 LOCATION
               </span>
               <span className="mt-1.5 block font-heading text-[0.98rem] font-bold text-black">
-                {SITE.contact.address}
+                {contact.address}
               </span>
               <span className="mt-1 block text-[0.82rem] text-slate-500">
                 Exact residence addresses are shared with confirmed guests only.
