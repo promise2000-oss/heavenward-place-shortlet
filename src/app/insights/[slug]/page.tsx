@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { buildMetadata, articleJsonLd, breadcrumbJsonLd } from '@/lib/seo';
 import { getPost, insightPosts, insightCategories } from '@/data/insights';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import type { InsightPost } from '@/data/types';
 import { formatDate } from '@/lib/dates';
 import { RichContent, ArticleCard, slugify } from '@/components/insights/RichContent';
 import { Container, Badge } from '@/components/ui/primitives';
@@ -18,7 +20,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const cms = await getPublishedCMSContent();
+  const posts = cmsRecords<InsightPost>(cms, 'insights', insightPosts);
+  const categories = cmsRecords(cms, 'insightCategories', insightCategories);
+  const post = posts.find((item) => item.slug === slug) ?? getPost(slug);
   if (!post) return buildMetadata({ title: 'Article not found', path: `/insights/${slug}`, noIndex: true });
 
   return buildMetadata({
@@ -31,6 +36,8 @@ export async function generateMetadata({
     keywords: post.tags,
   });
 }
+
+export const dynamic = 'force-dynamic';
 
 export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -47,7 +54,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   );
 
   const categoryLabel =
-    insightCategories.find((c) => c.slug === post.category)?.label ?? post.category;
+    categories.find((c) => c.slug === post.category)?.label ?? post.category;
 
   return (
     <>
