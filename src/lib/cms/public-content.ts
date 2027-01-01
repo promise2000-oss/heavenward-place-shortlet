@@ -1,5 +1,3 @@
-import type { CMSContent } from './types';
-
 export type PublicCMSSection = {
   id: string;
   name?: string;
