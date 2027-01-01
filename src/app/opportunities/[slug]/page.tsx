@@ -27,7 +27,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const category = getCategory(slug);
+  const cms = await getPublishedCMSContent();
+  const categories = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', opportunityCategories);
+  const listings = cmsRecords<Opportunity>(cms, 'opportunities', opportunities);
+  const category = categories.find((item) => item.slug === slug);
   if (category) {
     return buildMetadata({
       title: category.name,
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       image: category.imageUrl,
     });
   }
-  const opportunity = getOpportunity(slug);
+  const opportunity = listings.find((item) => item.slug === slug);
   if (opportunity) {
     return buildMetadata({
       title: opportunity.title,
