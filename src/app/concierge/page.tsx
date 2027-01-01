@@ -10,19 +10,14 @@ import { CarIcon as CarAlt, ChefIcon as ChefAlt } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
 import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Concierge & Extended-Stay Services in Lagos',
-  path: '/concierge',
-  description:
-    'Airport pickup, private chef, housekeeping, chauffeur hire and in-apartment support for Heavenward Place shortlet and corporate stays in Lagos, including 7+ night complimentary benefits.',
-  keywords: [
-    'concierge services Lagos',
-    'airport pickup Lagos',
-    'private chef Lagos',
-    'chauffeur hire Nigeria',
-    'corporate housing concierge',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/concierge', {
+    title: 'Concierge & Long-Stay Services',
+    description: 'Airport pickup, private-chef meals, housekeeping, technical support and concierge services for guests staying at Heavenward Place residences.',
+  });
+  return buildMetadata({ ...seo, path: '/concierge' });
+}
 
 const ICONS: Record<string, (p: { className?: string }) => React.JSX.Element> = {
   PICKUP: CarIcon,
