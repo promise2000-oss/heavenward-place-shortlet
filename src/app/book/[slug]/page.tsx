@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
 import { displayNightly } from '@/lib/pricing';
-import { findPropertyBySlug } from '@/lib/catalog';
 import { AVAILABILITY_BLOCKS } from '@/data/blocks';
 import { blocksForProperty } from '@/lib/availability';
 import { BookingFlow } from '@/components/book/BookingFlow';
@@ -73,7 +72,7 @@ export default async function BookPage({
   return (
     <BookingFlow
       property={property}
-      blocks={blocksForProperty(AVAILABILITY_BLOCKS, property.id)}
+      blocks={blocksForProperty(cmsRecords(cms, 'availabilityBlocks', AVAILABILITY_BLOCKS), property.id)}
       displayPrice={displayNightly(property, 'HOSPITALITY')}
       initialDates={checkIn && checkOut ? { checkIn, checkOut } : undefined}
       initialGuests={guests}
