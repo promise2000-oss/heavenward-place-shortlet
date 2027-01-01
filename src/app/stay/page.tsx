@@ -114,18 +114,18 @@ export default async function StayPage({
 
       <div className="bg-slate-50 py-14 sm:py-16">
         <div className="container-hp">
-          <StayBrowser
+          {listingsSection?.visible !== false && <StayBrowser
             all={initial}
             initialFilters={initialFilters}
             priceCeiling={Math.ceil(bounds.max / 1_000_000) * 1_000_000}
             facets={{
-              areas,
-              types: propertyTypes,
-              amenities: allAmenities,
+              areas: areaOptions,
+              types: typeOptions,
+              amenities: amenityOptions,
             }}
-          />
+          />}
 
-          <div className="mt-16 border-t border-slate-200 pt-10">
+          {benefitsSection?.visible !== false && <div className="mt-16 border-t border-slate-200 pt-10">
             <p className="eyebrow text-black">— {benefitsSection?.eyebrow || "Included with your stay"}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service: any) => (
@@ -142,16 +142,16 @@ export default async function StayPage({
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
         </div>
       </div>
 
-      <FaqSection
-        heading="Shortlet & serviced apartment questions"
-        intro="Published rates, Lagos neighbourhoods, long-stay benefits and how to enquire."
-        items={accommodationFaqs(bounds, areas)}
+      {faqSection?.visible !== false && <FaqSection
+        heading={faqSection?.heading || "Shortlet & serviced apartment questions"}
+        intro={faqSection?.body || "Published rates, Lagos neighbourhoods, long-stay benefits and how to enquire."}
+        items={accommodationFaqs(bounds, areaOptions)}
         path="/stay"
-      />
+      />}
     </>
   );
 }
