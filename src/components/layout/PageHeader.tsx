@@ -39,16 +39,22 @@ export async function PageHeader({
   return (
     <section className="relative isolate overflow-hidden bg-black" style={{ backgroundColor: section?.backgroundColor || undefined }}>
       <Parallax distance={60} className="absolute inset-0 -z-10">
-        <Image
-          src={image}
-          unoptimized
-          alt=""
-          fill
-          priority
-          quality={80}
-          sizes="100vw"
-          className="object-cover"
-        />
+        {section?.videoUrl ? (
+          <video autoPlay muted loop playsInline className="h-full w-full object-cover" poster={image}>
+            <source src={section.videoUrl} />
+          </video>
+        ) : (
+          <Image
+            src={image}
+            unoptimized
+            alt=""
+            fill
+            priority
+            quality={80}
+            sizes="100vw"
+            className="object-cover"
+          />
+        )}
       </Parallax>
       <div className="scrim absolute inset-0 -z-10" />
       <div className="grid-texture-dark absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
