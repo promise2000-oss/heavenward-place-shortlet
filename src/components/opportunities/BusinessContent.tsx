@@ -7,6 +7,7 @@ import { PhoneIcon } from '@/components/ui/icons';
 import { SITE } from '@/data/site';
 import { publishedBusinessOpportunities } from '@/data/business-opportunities';
 import type { BusinessOpportunity } from '@/data/types';
+import type { PublicCMSSection } from '@/lib/cms/public-content';
 
 /**
  * The BUSINESS journey catalogue (PRD §1.2, §2).
@@ -21,20 +22,20 @@ import type { BusinessOpportunity } from '@/data/types';
  * Place itself has a defined role. No listing promises perpetual high profit or
  * a guaranteed return.
  */
-export function BusinessContent({ items }: { items?: BusinessOpportunity[] }) {
+export function BusinessContent({ items, introSection, listingSection }: { items?: BusinessOpportunity[]; introSection?: PublicCMSSection; listingSection?: PublicCMSSection }) {
   const rows = items ?? publishedBusinessOpportunities();
 
   return (
     <>
       {/* Positioning */}
-      <Section tone="white">
+      {introSection?.visible !== false && <Section tone="white" style={{ backgroundColor: introSection?.backgroundColor || undefined, backgroundImage: introSection?.backgroundImage ? `url("${introSection.backgroundImage}")` : undefined, backgroundSize: 'cover' }}>
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Business Opportunities"
-                title="Run a business, with defined roles on every side."
-                intro="Business Opportunities are openings we add and update as they arise — based on market openings, customer demand, operating seasons and cash-flow potential. In this model the customer and Heavenward Place’s business associates facilitate the business together, each performing a different role."
+                eyebrow={introSection?.eyebrow || "Business Opportunities"}
+                title={introSection?.heading || "Run a business, with defined roles on every side."}
+                intro={introSection?.body || "Business Opportunities are openings we add and update as they arise — based on market openings, customer demand, operating seasons and cash-flow potential. In this model the customer and Heavenward Place’s business associates facilitate the business together, each performing a different role."}
               />
             </div>
             <div className="lg:col-span-7">
@@ -82,16 +83,16 @@ export function BusinessContent({ items }: { items?: BusinessOpportunity[] }) {
             </div>
           </div>
         </Container>
-      </Section>
+      </Section>}
 
       {/* Listings */}
-      <Section tone="cream-soft">
+      {listingSection?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: listingSection?.backgroundColor || undefined, backgroundImage: listingSection?.backgroundImage ? `url("${listingSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
         <Container>
           <SectionHeading
-            eyebrow="Currently Open"
+            eyebrow={listingSection?.eyebrow || "Currently Open"}
             display
-            title="Business opportunities"
-            intro="Each listing sets out who does what. Detailed responsibilities, costs, risks, duration and commercial terms are discussed privately and recorded in the applicable agreement."
+            title={listingSection?.heading || "Business opportunities"}
+            intro={listingSection?.body || "Each listing sets out who does what. Detailed responsibilities, costs, risks, duration and commercial terms are discussed privately and recorded in the applicable agreement."}
           />
 
           <div className="mt-14 flex flex-col gap-8">
@@ -122,7 +123,7 @@ export function BusinessContent({ items }: { items?: BusinessOpportunity[] }) {
             </div>
           </div>
         </Container>
-      </Section>
+      </Section>}
     </>
   );
 }
