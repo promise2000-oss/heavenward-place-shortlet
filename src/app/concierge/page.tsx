@@ -33,6 +33,7 @@ export const dynamic = 'force-dynamic';
 export default async function ConciergePage() {
   const cms = await getPublishedCMSContent();
   const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES).filter((service: any) => service.isActive !== false);
+  const conciergeCopy = cmsRecords<Record<string, string>>(cms, 'conciergeCopy', [])[0] ?? {};
   const longStay = findCMSSection(cms, '/concierge', 'long-stay');
   const servicesSection = findCMSSection(cms, '/concierge', 'services');
   const requestSection = findCMSSection(cms, '/concierge', 'request');
@@ -185,7 +186,7 @@ export default async function ConciergePage() {
           </div>
 
           <div className="lg:col-span-7 xl:col-span-8">
-            <ConciergeRequestForm serviceRecords={services} />
+            <ConciergeRequestForm serviceRecords={services} copy={conciergeCopy} />
           </div>
         </Container>
       </Section>}
