@@ -302,12 +302,12 @@ export default async function AboutPage() {
           <div className="lg:col-span-7">
             <Stagger className="grid gap-4 sm:grid-cols-2" stagger={0.06}>
               {audienceItems.map((item: any, index: number) => (
-                <StaggerItem key={item} y={10}>
+                <StaggerItem key={item.id ?? index} y={10}>
                   <div className="flex h-full gap-4 border border-slate-200 p-5">
                     <span className="font-display text-2xl text-[#FF9800]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <p className="text-[0.88rem] leading-relaxed text-slate-700">{item}</p>
+                    <p className="text-[0.88rem] leading-relaxed text-slate-700">{item.description}</p>
                   </div>
                 </StaggerItem>
               ))}
