@@ -62,6 +62,8 @@ export function BookingFlow({
   initialGuests?: number;
   initialAddOns?: string[];
 }) {
+  const copy = (key: string, fallback: string) => typeof bookingCopy?.[key] === 'string' ? bookingCopy[key] as string : fallback;
+  const fillCopy = (value: string, replacements: Record<string, string | number>) => Object.entries(replacements).reduce((result, [key, replacement]) => result.replaceAll(`{${key}}`, String(replacement)), value);
   const [step, setStep] = useState<StepKey>('dates');
   const [checkIn, setCheckIn] = useState(initialDates?.checkIn ?? '');
   const [checkOut, setCheckOut] = useState(initialDates?.checkOut ?? '');
@@ -94,10 +96,10 @@ export function BookingFlow({
 
     const check = checkAvailability(property, checkIn, checkOut, blocks);
     if (!check.available) {
-      return { quote: null, blockedReason: check.reason ?? 'Those dates are not available' };
+      return { quote: null, blockedReason: check.reason ?? copy('unavailableDatesMessage', 'Those dates are not available') };
     }
     if (guests > property.maxGuests) {
-      return { quote: null, blockedReason: `This residence takes up to ${property.maxGuests} guests` };
+      return { quote: null, blockedReason: fillCopy(copy('maxGuestsMessage', 'This residence takes up to {maxGuests} guests'), { maxGuests: property.maxGuests }) };
     }
 
     return {
@@ -117,9 +119,9 @@ export function BookingFlow({
 
   function validateGuest() {
     const errors: Record<string, string> = {};
-    if (guest.fullName.trim().length < 2) errors.fullName = 'Please tell us your name';
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(guest.email)) errors.email = 'Please enter a valid email address';
-    if (guest.phone.replace(/[^\d]/g, '').length < 7) errors.phone = 'Please enter a contact number';
+    if (guest.fullName.trim().length < 2) errors.fullName = copy('validationName', 'Please tell us your name');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(guest.email)) errors.email = copy('validationEmail', 'Please enter a valid email address');
+    if (guest.phone.replace(/[^\d]/g, '').length < 7) errors.phone = copy('validationPhone', 'Please enter a contact number');
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   }
@@ -173,7 +175,7 @@ export function BookingFlow({
 
           <div className="mt-8 border border-slate-200 bg-white p-6">
             <p className="font-label text-[9px] tracking-[0.24em] text-slate-500">
-              {bookingCopy?.nextStepsHeading || 'WHAT HAPPENS NEXT'}
+              {copy('nextStepsHeading', 'WHAT HAPPENS NEXT')}
             </p>
             <ol className="mt-4 flex flex-col gap-4">
               {(Array.isArray(bookingCopy?.nextSteps) ? bookingCopy.nextSteps : [
@@ -197,13 +199,13 @@ export function BookingFlow({
               href={`/stay/${property.slug}`}
               className="inline-flex items-center justify-center border border-black px-7 py-3.5 font-label text-[10.5px] tracking-[0.2em] text-black transition-colors duration-400 hover:bg-black hover:text-white"
             >
-              BACK TO THE RESIDENCE
+              {copy('backToResidenceLabel', 'BACK TO THE RESIDENCE')}
             </Link>
             <Link
               href="/stay"
               className="inline-flex items-center justify-center border border-[#FF9800] px-7 py-3.5 font-label text-[10.5px] tracking-[0.2em] text-black transition-colors duration-400 hover:bg-[#FF9800]"
             >
-              EXPLORE MORE
+              {copy('exploreMoreLabel', 'EXPLORE MORE')}
             </Link>
           </div>
         </div>
@@ -228,7 +230,7 @@ export function BookingFlow({
           </div>
         ) : null}
         <div className="min-w-0 flex-1">
-          <p className="font-label text-[9px] tracking-[0.24em] text-[#e08600]">YOUR RESIDENCE</p>
+          <p className="font-label text-[9px] tracking-[0.24em] text-[#e08600]">{copy('residenceLabel', 'YOUR RESIDENCE')}</p>
           <h1 className="mt-2 text-xl font-extrabold text-black">{property.name}</h1>
           <p className="mt-1 text-[0.85rem] text-slate-600">
             {property.type} · {property.area} · up to {property.maxGuests} guests ·{' '}
@@ -239,13 +241,13 @@ export function BookingFlow({
           href={`/stay/${property.slug}`}
           className="link-underline-hover shrink-0 text-[0.82rem] font-semibold text-black"
         >
-          View residence
+          {copy('viewResidenceLabel', 'View residence')}
         </Link>
       </div>
 
       {/* Stepper */}
-      <ol className="mt-8 flex items-center gap-2 sm:gap-4" aria-label="Booking progress">
-        {STEPS.map((s, i) => {
+      <ol className="mt-8 flex items-center gap-2 sm:gap-4" aria-label={copy('progressLabel', 'Booking progress')}>
+        {STEPS.map((s, i) => { const stepLabel = s.key === 'dates' ? copy('stepDates', 'Dates') : s.key === 'guests' ? copy('stepGuests', 'Your details') : copy('stepReview', 'Review');
           const currentIndex = STEPS.findIndex((x) => x.key === step);
           const state = i < currentIndex ? 'done' : i === currentIndex ? 'current' : 'todo';
           return (
@@ -265,7 +267,7 @@ export function BookingFlow({
                   state === 'todo' ? 'text-slate-400' : 'text-black'
                 }`}
               >
-                {s.label.toUpperCase()}
+                {stepLabel.toUpperCase()}
               </span>
               {i < STEPS.length - 1 ? (
                 <span className="h-px flex-1 bg-slate-200" aria-hidden="true" />
@@ -293,7 +295,7 @@ export function BookingFlow({
                     htmlFor="check-in"
                     className="font-label text-[9px] tracking-[0.22em] text-slate-500"
                   >
-                    CHECK-IN
+                    {copy('checkInLabel', 'CHECK-IN')}
                   </label>
                   <input
                     id="check-in"
@@ -312,7 +314,7 @@ export function BookingFlow({
                     htmlFor="check-out"
                     className="font-label text-[9px] tracking-[0.22em] text-slate-500"
                   >
-                    CHECK-OUT
+                    {copy('checkOutLabel', 'CHECK-OUT')}
                   </label>
                   <input
                     id="check-out"
@@ -328,7 +330,7 @@ export function BookingFlow({
                     htmlFor="guests"
                     className="font-label text-[9px] tracking-[0.22em] text-slate-500"
                   >
-                    GUESTS
+                    {copy('guestsLabel', 'GUESTS')}
                   </label>
                   <select
                     id="guests"
@@ -339,7 +341,7 @@ export function BookingFlow({
                     {Array.from({ length: Math.max(1, property.maxGuests) }, (_, i) => i + 1).map(
                       (n) => (
                         <option key={n} value={n}>
-                          {n} {n === 1 ? 'guest' : 'guests'}
+                          {n} {n === 1 ? copy('guestSingular', 'guest') : copy('guestPlural', 'guests')}
                         </option>
                       ),
                     )}
@@ -349,12 +351,12 @@ export function BookingFlow({
 
               {property.minStayNights > 1 ? (
                 <p className="mt-4 text-[0.83rem] text-slate-500">
-                  This residence has a {property.minStayNights}-night minimum stay.
+                  {fillCopy(copy('minStayMessage', 'This residence has a {nights}-night minimum stay.'), { nights: property.minStayNights })}
                 </p>
               ) : null}
 
               {blockedReason ? (
-                <Alert tone="danger" className="mt-6" title="Those dates will not work">
+                <Alert tone="danger" className="mt-6" title={copy('unavailableHeading', 'Those dates will not work')}>
                   {blockedReason}
                 </Alert>
               ) : null}
@@ -363,7 +365,7 @@ export function BookingFlow({
               {quote ? (
                 <div className="mt-9">
                   <p className="font-label text-[9.5px] tracking-[0.24em] text-black">
-                    ADD SERVICES TO YOUR STAY
+                    {copy('addServicesHeading', 'ADD SERVICES TO YOUR STAY')}
                   </p>
                   <div className="mt-4 flex flex-col gap-3">
                     {paidAddOns.map((addOn) => {
@@ -404,7 +406,7 @@ export function BookingFlow({
                                   {formatNaira(addOn.price * chefMeals)}
                                 </span>
                                 <span className="block font-label text-[8px] tracking-[0.2em] text-slate-500">
-                                  {formatNaira(addOn.price)} PER MEAL
+                                  {formatNaira(addOn.price)} {copy('perMealLabel', 'PER MEAL')}
                                 </span>
                               </span>
                               <span className="flex items-center border border-black/20">
@@ -412,7 +414,7 @@ export function BookingFlow({
                                   type="button"
                                   onClick={() => setChefMeals((n) => Math.max(0, n - 1))}
                                   disabled={chefMeals === 0}
-                                  aria-label={`Remove one ${addOn.name}`}
+                                  aria-label={fillCopy(copy('removeOneLabel', 'Remove one {name}'), { name: addOn.name })}
                                   className="h-9 w-9 border-r border-black/20 text-lg leading-none text-black transition-colors duration-300 hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black"
                                 >
                                   −
@@ -427,7 +429,7 @@ export function BookingFlow({
                                   type="button"
                                   onClick={() => setChefMeals((n) => Math.min(max, n + 1))}
                                   disabled={chefMeals >= max}
-                                  aria-label={`Add one ${addOn.name}`}
+                                  aria-label={fillCopy(copy('addOneLabel', 'Add one {name}'), { name: addOn.name })}
                                   className="h-9 w-9 border-l border-black/20 text-lg leading-none text-black transition-colors duration-300 hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black"
                                 >
                                   +
@@ -471,7 +473,7 @@ export function BookingFlow({
                               {formatNaira(addOn.price)}
                             </span>
                             <span className="block font-label text-[8px] tracking-[0.2em] text-slate-500">
-                              {addOn.unit === 'per_night' ? 'PER NIGHT' : 'PER STAY'}
+                              {addOn.unit === 'per_night' ? copy('perNightLabel', 'PER NIGHT') : copy('perStayLabel', 'PER STAY')}
                             </span>
                           </span>
                         </label>
@@ -508,7 +510,7 @@ export function BookingFlow({
 
               <div className="mt-7 grid gap-5 sm:grid-cols-2">
                 <Input
-                  label="Full name"
+                  label={copy('fullNameLabel', 'Full name')}
                   id="g-name"
                   value={guest.fullName}
                   onChange={(e) => setGuest({ ...guest, fullName: e.target.value })}
@@ -517,7 +519,7 @@ export function BookingFlow({
                   required
                 />
                 <Input
-                  label="Email"
+                  label={copy('emailLabel', 'Email')}
                   id="g-email"
                   type="email"
                   value={guest.email}
@@ -527,7 +529,7 @@ export function BookingFlow({
                   required
                 />
                 <Input
-                  label="Phone"
+                  label={copy('phoneLabel', 'Phone')}
                   id="g-phone"
                   type="tel"
                   value={guest.phone}
@@ -537,45 +539,45 @@ export function BookingFlow({
                   required
                 />
                 <Input
-                  label="Nationality"
+                  label={copy('nationalityLabel', 'Nationality')}
                   id="g-nat"
                   value={guest.nationality}
                   onChange={(e) => setGuest({ ...guest, nationality: e.target.value })}
                   autoComplete="country-name"
                 />
                 <Input
-                  label="Arrival time (optional)"
+                  label={copy('arrivalTimeLabel', 'Arrival time (optional)')}
                   id="g-arrival"
                   value={guest.arrivalTime}
                   onChange={(e) => setGuest({ ...guest, arrivalTime: e.target.value })}
-                  placeholder="e.g. 18:30"
+                  placeholder={copy('arrivalTimePlaceholder', 'e.g. 18:30')}
                 />
                 <Input
-                  label="Flight number (optional)"
+                  label={copy('flightNumberLabel', 'Flight number (optional)')}
                   id="g-flight"
                   value={guest.flightNumber}
                   onChange={(e) => setGuest({ ...guest, flightNumber: e.target.value })}
-                  placeholder="e.g. AIB 1452"
+                  placeholder={copy('flightNumberPlaceholder', 'e.g. AIB 1452')}
                 />
               </div>
 
               <div className="mt-5">
                 <Textarea
-                  label="Anything we should know? (optional)"
+                  label={copy('notesLabel', 'Anything we should know? (optional)')}
                   id="g-notes"
                   rows={4}
                   value={guest.notes}
                   onChange={(e) => setGuest({ ...guest, notes: e.target.value })}
-                  placeholder="Dietary requirements, accessibility needs, a colleague joining you, an early arrival…"
+                  placeholder={copy('notesPlaceholder', 'Dietary requirements, accessibility needs, a colleague joining you, an early arrival…')}
                 />
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button variant="outline" onClick={() => setStep('dates')}>
-                  BACK
+                  {copy('backLabel', 'BACK')}
                 </Button>
                 <Button onClick={submit} size="lg">
-                  REVIEW REQUEST
+                  {copy('reviewRequestLabel', 'REVIEW REQUEST')}
                 </Button>
               </div>
             </section>
@@ -608,19 +610,19 @@ export function BookingFlow({
                     />
                     {quote.weeklyDiscount > 0 ? (
                       <Row
-                        label="Weekly rate discount"
+                        label={copy('weeklyDiscountLabel', 'Weekly rate discount')}
                         value={`−${formatNaira(quote.weeklyDiscount)}`}
                         tone="credit"
                       />
                     ) : null}
                     {quote.addOns.length > 0 ? (
-                      <Row label="Services" value={formatNaira(quote.addOnsSubtotal)} />
+                      <Row label={copy('servicesLabel', 'Services')} value={formatNaira(quote.addOnsSubtotal)} />
                     ) : null}
                     {quote.cleaningFee > 0 ? (
-                      <Row label="Cleaning & setup" value={formatNaira(quote.cleaningFee)} />
+                      <Row label={copy('cleaningSetupLabel', 'Cleaning & setup')} value={formatNaira(quote.cleaningFee)} />
                     ) : null}
                     {quote.serviceCharge > 0 ? (
-                      <Row label="Service charge" value={formatNaira(quote.serviceCharge)} />
+                      <Row label={copy('serviceChargeLabel', 'Service charge')} value={formatNaira(quote.serviceCharge)} />
                     ) : null}
 
                     <div className="mt-2 flex items-end justify-between border-t border-black pt-4">
@@ -636,7 +638,7 @@ export function BookingFlow({
                   {quote.complimentaryBenefits.length > 0 ? (
                     <div className="mt-5 border border-[#FF9800]/40 bg-[#FF9800]/[0.08] p-4">
                       <p className="font-label text-[9px] tracking-[0.22em] text-[#e08600]">
-                        COMPLIMENTARY
+                        {copy('complimentaryLabel', 'COMPLIMENTARY')}
                       </p>
                       <ul className="mt-3 flex flex-col gap-2.5">
                         {quote.complimentaryBenefits.map((b) => (
@@ -663,16 +665,14 @@ export function BookingFlow({
                 </>
               ) : (
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-slate-600">
-                  Choose your dates and the full breakdown appears here, including any long-stay
-                  benefits.
+                  {copy('emptySummaryMessage', 'Choose your dates and the full breakdown appears here, including any long-stay benefits.')}
                 </p>
               )}
 
               <div className="mt-6 border-t border-slate-100 pt-5">
                 <p className="flex gap-2.5 text-[0.78rem] leading-relaxed text-slate-600">
                   <LockIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#12805c]" />
-                  This total is an indication. We re-confirm availability and send a final quote
-                  before anything is reserved or charged.
+                  {copy('totalDisclaimer', 'This total is an indication. We re-confirm availability and send a final quote before anything is reserved or charged.')}
                 </p>
                 <ul className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 text-[0.78rem] text-slate-600">
                   <li className="flex items-center gap-2">
@@ -681,7 +681,7 @@ export function BookingFlow({
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircleIcon className="h-3.5 w-3.5 shrink-0 text-[#12805c]" />
-                    Free cancellation up to 7 days before check-in
+                    {copy('cancellationLine', 'Free cancellation up to 7 days before check-in')}
                   </li>
                 </ul>
               </div>
