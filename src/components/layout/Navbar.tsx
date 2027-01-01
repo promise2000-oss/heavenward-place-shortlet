@@ -14,7 +14,9 @@ const WHATSAPP_HREF = `https://wa.me/${SITE.contact.whatsapp}?text=${encodeURICo
   'Hello Heavenward Place, I would like to enquire about accommodation.',
 )}`;
 
-export function Navbar() {
+type NavigationItem = { label: string; href: string; visible?: boolean };
+export function Navbar({ navigation }: { navigation?: NavigationItem[] }) {
+  const items = (navigation?.filter((item) => item.visible !== false) ?? NAV).filter((item) => item.label && item.href);
   const pathname = usePathname();
   /*
    * The mobile menu and the account dropdown are keyed by the route they were
@@ -127,7 +129,7 @@ export function Navbar() {
 
           <nav aria-label="Primary" className="hidden xl:block">
             <ul className="flex items-center gap-9">
-              {NAV.map((item) => (
+              {items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
