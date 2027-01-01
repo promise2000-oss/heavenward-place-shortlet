@@ -106,7 +106,7 @@ export default async function StayPage({
         breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Stay With Us', url: '/stay' }]}
       />
 
-      <div className="bg-slate-50 py-14 sm:py-16">
+      <div className="bg-slate-50 py-14 sm:py-16" style={{ backgroundColor: listingsSection?.backgroundColor || undefined, backgroundImage: listingsSection?.backgroundImage ? `url("${listingsSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
         <div className="container-hp">
           {listingsSection?.visible !== false && <StayBrowser
             all={initial}
@@ -119,7 +119,7 @@ export default async function StayPage({
             }}
           />}
 
-          {benefitsSection?.visible !== false && <div className="mt-16 border-t border-slate-200 pt-10">
+          {benefitsSection?.visible !== false && <div className="mt-16 border-t border-slate-200 pt-10" style={{ backgroundColor: benefitsSection?.backgroundColor || undefined, backgroundImage: benefitsSection?.backgroundImage ? `url("${benefitsSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
             <p className="eyebrow text-black">— {benefitsSection?.eyebrow || "Included with your stay"}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service: any) => (
