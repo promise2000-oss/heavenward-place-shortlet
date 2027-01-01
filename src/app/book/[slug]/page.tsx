@@ -74,6 +74,7 @@ export default async function BookPage({
     <BookingFlow
       property={property}
       bookingCopy={bookingCopy}
+      contact={cms.site?.contact}
       blocks={blocksForProperty(cmsRecords(cms, 'availabilityBlocks', AVAILABILITY_BLOCKS), property.id)}
       displayPrice={displayNightly(property, 'HOSPITALITY')}
       initialDates={checkIn && checkOut ? { checkIn, checkOut } : undefined}
