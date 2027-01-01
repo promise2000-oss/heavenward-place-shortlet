@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { HouseMark } from './HouseMark';
 import { SITE } from '@/data/site';
 
@@ -48,7 +49,7 @@ export function Logo({
   const mark = <HouseMark variant={variant} className="h-full w-auto shrink-0" />;
 
   const lockup = customSrc && customSrc !== '/brand/heavenward-primary.svg' ? (
-    <img src={customSrc} alt={SITE.name} style={{ height, width: 'auto', maxWidth: height * 5 }} />
+    <Image src={customSrc} alt={SITE.name} width={height * 5} height={height} unoptimized style={{ height, width: 'auto', maxWidth: height * 5 }} />
   ) : style === 'mark' ? (
       mark
     ) : style === 'stacked' ? (
