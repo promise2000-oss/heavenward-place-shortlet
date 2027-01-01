@@ -43,6 +43,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const cms = await getPublishedCMSContent();
   const posts = cmsRecords<InsightPost>(cms, 'insights', insightPosts);
+  const categories = cmsRecords(cms, 'insightCategories', insightCategories);
   const post = posts.find((item) => item.slug === slug);
   if (!post) notFound();
 
