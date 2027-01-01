@@ -8,26 +8,18 @@ import type { PropertyCardData } from '@/components/stay/PropertyCard';
 import { CONCIERGE_SERVICES } from '@/data/types';
 import { accommodationFaqs } from '@/data/faqs';
 import { FaqSection } from '@/components/aeo/FaqSection';
-import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection, getCMSPageSEO } from '@/lib/cms/public-content';
 import { properties as seedProperties } from '@/data/properties';
 import type { Property } from '@/data/types';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Luxury Shortlet & Serviced Apartments in Lagos',
-  path: '/stay',
-  description:
-    'Explore Heavenward Place shortlet apartments, serviced apartments, executive suites and corporate accommodation in Lagos — Victoria Island, Ikoyi, Lekki Phase 1, Ikeja and Italoh. Published nightly rates in NGN.',
-  keywords: [
-    'shortlet apartments Lagos',
-    'luxury shortlet apartments Lagos',
-    'serviced apartments Lagos',
-    'furnished apartments for rent Lagos',
-    'corporate accommodation Lagos',
-    'executive apartments Lagos',
-    'short-term apartment rentals Lagos',
-    'long stay accommodation Lagos',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/stay', {
+    title: 'Luxury Shortlet & Serviced Apartments in Lagos',
+    description: 'Explore Heavenward Place shortlet apartments, serviced apartments, executive suites and corporate accommodation in Lagos — with published nightly rates in NGN.',
+  });
+  return buildMetadata({ ...seo, path: '/stay' });
+}
 
 export const dynamic = 'force-dynamic';
 
