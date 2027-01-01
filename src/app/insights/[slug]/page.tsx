@@ -23,7 +23,7 @@ export async function generateMetadata({
   const cms = await getPublishedCMSContent();
   const posts = cmsRecords<InsightPost>(cms, 'insights', insightPosts);
   const categories = cmsRecords(cms, 'insightCategories', insightCategories);
-  const post = posts.find((item) => item.slug === slug) ?? getPost(slug);
+  const post = posts.find((item) => item.slug === slug);
   if (!post) return buildMetadata({ title: 'Article not found', path: `/insights/${slug}`, noIndex: true });
 
   return buildMetadata({
