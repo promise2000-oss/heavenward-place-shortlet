@@ -10,12 +10,11 @@ import { DURATION, EASE } from '@/components/motion/Motion';
 import { NAV, SITE } from '@/data/site';
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '@/components/ui/icons';
 
-const WHATSAPP_HREF = `https://wa.me/${SITE.contact.whatsapp}?text=${encodeURIComponent(
-  'Hello Heavenward Place, I would like to enquire about accommodation.',
-)}`;
-
+type NavSite = { contact?: { phone?: string; phoneHref?: string; whatsapp?: string } };
 type NavigationItem = { label: string; href: string; visible?: boolean };
-export function Navbar({ navigation }: { navigation?: NavigationItem[] }) {
+export function Navbar({ navigation, site }: { navigation?: NavigationItem[]; site?: NavSite }) {
+  const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
+  const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hello Heavenward Place, I would like to enquire about accommodation.')}`;
   const items = (navigation?.filter((item) => item.visible !== false) ?? NAV).filter((item) => item.label && item.href);
   const pathname = usePathname();
   /*
@@ -72,14 +71,14 @@ export function Navbar({ navigation }: { navigation?: NavigationItem[] }) {
           </p>
           <div className="flex items-center gap-6">
             <a
-              href={`tel:${SITE.contact.phoneHref}`}
+              href={`tel:${contact.phoneHref}`}
               className="link-underline-hover font-label text-[9.5px] tracking-[0.3em] text-white/85 hover:text-white"
             >
-              {SITE.contact.phone}
+              {contact.phone}
             </a>
             <span className="h-3 w-px bg-white/25" aria-hidden="true" />
             <a
-              href={WHATSAPP_HREF}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="link-underline-hover flex items-center gap-1.5 font-label text-[9.5px] tracking-[0.3em] text-[#FF9800]"
