@@ -6,6 +6,9 @@ import { InterestForm } from '@/components/opportunities/InterestForm';
 import { InvestmentContent } from '@/components/opportunities/InvestmentContent';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { opportunityCategories as seedCategories, opportunities as seedOpportunities } from '@/data/opportunities';
+import type { Opportunity, OpportunityCategory } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Investment Opportunities',
@@ -21,7 +24,12 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export default function InvestmentJourneyPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function InvestmentJourneyPage() {
+  const cms = await getPublishedCMSContent();
+  const categoryItems = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', seedCategories);
+  const opportunityItems = cmsRecords<Opportunity>(cms, 'opportunities', seedOpportunities);
   const disclaimer = currentDisclaimer();
 
   return (
@@ -46,7 +54,7 @@ export default function InvestmentJourneyPage() {
       </PageHeader>
 
       <DisclaimerGate disclaimer={disclaimer} storageKey="investment">
-        <InvestmentContent />
+        <InvestmentContent categoryItems={categoryItems} opportunityItems={opportunityItems} />
 
         {/* Interest form — inherits the INVESTMENT category (PRD §3) */}
         <Section tone="white" id="interest">
