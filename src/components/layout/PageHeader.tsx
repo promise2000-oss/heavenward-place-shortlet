@@ -3,13 +3,14 @@ import Link from 'next/link';
 import { Container } from '@/components/ui/primitives';
 import { Reveal, Parallax } from '@/components/motion/Motion';
 import { breadcrumbJsonLd } from '@/lib/seo';
+import { getPublishedCMSContent, findCMSSection } from '@/lib/cms/public-content';
 
 /**
  * Shared page header.
  * Dark, photography-led, reversed logo treatment with an orange rule —
  * consistent across every non-home page.
  */
-export function PageHeader({
+export async function PageHeader({
   eyebrow,
   title,
   intro,
@@ -17,6 +18,7 @@ export function PageHeader({
   breadcrumbs,
   children,
   compact = false,
+  cmsSlug,
 }: {
   eyebrow: string;
   title: string;
@@ -25,9 +27,17 @@ export function PageHeader({
   breadcrumbs?: Array<{ name: string; url: string }>;
   children?: React.ReactNode;
   compact?: boolean;
+  cmsSlug?: string;
 }) {
+  const cms = cmsSlug ? await getPublishedCMSContent() : undefined;
+  const section = cms && cmsSlug ? findCMSSection(cms, cmsSlug) : undefined;
+  if (section?.visible === false) return null;
+  eyebrow = section?.eyebrow || eyebrow;
+  title = section?.heading || title;
+  intro = section?.body || intro;
+  image = section?.backgroundImage || section?.imageUrl || image;
   return (
-    <section className="relative isolate overflow-hidden bg-black">
+    <section className="relative isolate overflow-hidden bg-black" style={{ backgroundColor: section?.backgroundColor || undefined }}>
       <Parallax distance={60} className="absolute inset-0 -z-10">
         <Image
           src={image}
