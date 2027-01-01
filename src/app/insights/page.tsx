@@ -22,7 +22,7 @@ export default function InsightsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Insights"
+        cmsSlug="/insights" eyebrow="Insights"
         title="Practical writing, not marketing filler."
         intro="Corporate housing, opportunity education, market movement and running a business on the road — written for people who have to make decisions."
         image="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=2200&q=80"
