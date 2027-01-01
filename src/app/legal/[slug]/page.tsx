@@ -7,6 +7,8 @@ import { RichContent } from '@/components/insights/RichContent';
 import { Badge, Container } from '@/components/ui/primitives';
 import { formatDate } from '@/lib/dates';
 import { SITE } from '@/data/site';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import type { LegalPage } from '@/data/types';
 
 export function generateStaticParams() {
   return legalPages.map((p) => ({ slug: p.slug }));
@@ -27,12 +29,16 @@ export async function generateMetadata({
   });
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const page = getLegalPage(slug);
+  const cms = await getPublishedCMSContent();
+  const documents = cmsRecords<LegalPage>(cms, 'legalPages', legalPages);
+  const page = documents.find((item) => item.slug === slug) ?? getLegalPage(slug);
   if (!page) notFound();
 
-  const others = legalPages.filter((p) => p.slug !== page.slug);
+  const others = documents.filter((p) => p.slug !== page.slug);
 
   return (
     <>
