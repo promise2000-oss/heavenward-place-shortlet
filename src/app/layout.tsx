@@ -7,17 +7,22 @@ import { Footer } from '@/components/layout/Footer';
 import { SITE } from '@/data/site';
 import { getPublishedCMSContent, cmsNavigation } from '@/lib/cms/public-content';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const siteName = cms.site?.name ?? SITE.name;
+  const homepageTitle = cms.site?.homepageTitle ?? SITE.homepageTitle;
+  const description = cms.site?.description ?? SITE.description;
+  return {
   metadataBase: new URL(SITE.url),
   title: {
-    default: SITE.homepageTitle,
-    template: `%s | ${SITE.name}`,
+    default: homepageTitle,
+    template: `%s | ${siteName}`,
   },
-  description: SITE.description,
-  applicationName: SITE.name,
-  authors: [{ name: SITE.name }],
-  creator: SITE.name,
-  publisher: SITE.name,
+  description,
+  applicationName: siteName,
+  authors: [{ name: siteName }],
+  creator: siteName,
+  publisher: siteName,
   formatDetection: { telephone: true, address: false, email: true },
   manifest: '/manifest.webmanifest',
   icons: {
@@ -32,12 +37,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: absoluteUrl('/'),
-    title: SITE.homepageTitle,
+    title: homepageTitle,
     description: SITE.description,
-    siteName: SITE.name,
+    siteName,
     locale: SITE.locale,
     images: [
-      { url: absoluteUrl('/opengraph-image'), width: 1200, height: 630, alt: SITE.homepageTitle },
+      { url: absoluteUrl('/opengraph-image'), width: 1200, height: 630, alt: homepageTitle },
     ],
   },
   twitter: {
@@ -46,7 +51,8 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [absoluteUrl('/opengraph-image')],
   },
-};
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
