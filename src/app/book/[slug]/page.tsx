@@ -55,7 +55,7 @@ export default async function BookPage({
    * discount, the long-stay pickup and private-chef benefits. None of that is
    * content we want to exist only once JavaScript has run.
    */
-  const bookingCopy = cmsRecords<Record<string, string>>(cms, 'bookingCopy', [])[0] ?? {};
+  const bookingCopy = cmsRecords<Record<string, string | string[]>>(cms, 'bookingCopy', [])[0] ?? {};
   const query = await searchParams;
   const str = (key: string) => {
     const value = query[key];
