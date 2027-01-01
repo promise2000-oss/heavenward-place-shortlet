@@ -5,7 +5,7 @@ import { legalNav } from '@/data/legal';
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { ArrowRight } from '@/components/ui/primitives';
 
-type FooterSite = { name?: string; tagline?: string; description?: string; contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string }; social?: Array<{ label: string; href: string; visible?: boolean }> };
+type FooterSite = { name?: string; logoUrl?: string; tagline?: string; description?: string; contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string }; social?: Array<{ label: string; href: string; visible?: boolean }> };
 type FooterLink = { label: string; href: string; visible?: boolean };
 type FooterCMS = { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: FooterLink[] };
 export function Footer({ content, site, legalDocuments }: { content?: FooterCMS; site?: FooterSite; legalDocuments?: Array<{ slug: string; title: string }> }) {
@@ -26,7 +26,7 @@ export function Footer({ content, site, legalDocuments }: { content?: FooterCMS;
       <div className="border-b border-white/12">
         <div className="container-hp py-14 sm:py-16">
           <div className="flex flex-col items-center gap-6 text-center">
-            <Logo variant="light" height={54} href={null} />
+            <Logo variant="light" height={54} href={null} customSrc={site?.logoUrl} />
             <p className="max-w-2xl text-balance font-display text-2xl leading-tight text-white sm:text-3xl">
               {tagline}
             </p>
@@ -57,7 +57,7 @@ export function Footer({ content, site, legalDocuments }: { content?: FooterCMS;
       {/* Link columns */}
       <div className="container-hp grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
-          <Logo variant="light" height={46} href={null} />
+          <Logo variant="light" height={46} href={null} customSrc={site?.logoUrl} />
           <p className="mt-6 max-w-sm text-[0.9rem] leading-relaxed text-slate-400">
             {description}
           </p>
