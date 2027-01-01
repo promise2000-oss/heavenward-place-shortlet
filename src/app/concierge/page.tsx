@@ -42,6 +42,7 @@ export default async function ConciergePage() {
   const servicesSection = findCMSSection(cms, '/concierge', 'services');
   const requestSection = findCMSSection(cms, '/concierge', 'request');
   const processSection = findCMSSection(cms, '/concierge', 'process');
+  const contact = { ...SITE.contact, ...(cms.site?.contact ?? {}) };
   return (
     <>
       <PageHeader
@@ -172,7 +173,7 @@ export default async function ConciergePage() {
             </div>
             <div className="mt-6 flex flex-col gap-3">
               <a
-                href={`tel:${SITE.contact.phoneHref}`}
+                href={`tel:${contact.phoneHref}`}
                 className="flex items-center gap-3 border border-slate-200 p-4 transition-colors duration-300 hover:border-black"
               >
                 <CarAlt className="h-5 w-5 text-[#FF9800]" />
@@ -181,7 +182,7 @@ export default async function ConciergePage() {
                     CALL CONCIERGE
                   </span>
                   <span className="mt-1 block font-heading text-[0.98rem] font-bold text-black">
-                    {SITE.contact.phone}
+                    {contact.phone}
                   </span>
                 </span>
               </a>
