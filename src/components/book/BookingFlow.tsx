@@ -139,7 +139,7 @@ export function BookingFlow({
     guests,
     addOns: quote?.addOns.map((a) => a.name).join(', '),
     chefMeals: chefMeals || undefined,
-    '{bookingCopy?.indicativeTotalLabel || 'Indicative total'}': quote ? formatNaira(quote.total) : '',
+    'Indicative total': quote ? formatNaira(quote.total) : '',
     name: guest.fullName,
     email: guest.email,
     phone: guest.phone,
@@ -154,14 +154,12 @@ export function BookingFlow({
     return (
       <div className="container-hp py-16 sm:py-20">
         <div className="mx-auto max-w-2xl">
-          <p className="eyebrow text-[#e08600]">— Booking request</p>
+          <p className="eyebrow text-[#e08600]">{bookingCopy?.completionEyebrow || "— Booking request"}</p>
           <h1 className="mt-5 text-balance text-3xl font-extrabold text-black sm:text-4xl">
             {bookingCopy?.completionHeading || 'One last step, and it is a real one.'}
           </h1>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-slate-700">
-            Your request for <strong className="text-black">{property.name}</strong> is ready. Send
-            it through whichever channel suits you and a member of the team will come back with
-            confirmed availability and a final total.
+            {bookingCopy?.completionIntro || 'Your request for'} <strong className="text-black">{property.name}</strong> {bookingCopy?.completionOutro || 'is ready. Send it through whichever channel suits you and a member of the team will come back with confirmed availability and a final total.'}
           </p>
 
           <div className="mt-8">
@@ -286,8 +284,7 @@ export function BookingFlow({
                 {bookingCopy?.datesHeading || 'When would you like to stay?'}
               </h2>
               <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600">
-                Pick your dates and we will price the stay immediately. Nothing is reserved until we
-                confirm with you.
+                {bookingCopy?.datesIntro || "Pick your dates and we will price the stay immediately. Nothing is reserved until we confirm with you."}
               </p>
 
               <div className="mt-7 grid gap-5 sm:grid-cols-3">
@@ -506,9 +503,7 @@ export function BookingFlow({
               </p>
 
               <Alert tone="info" className="mt-6" title={bookingCopy?.noDocumentsHeading || "No documents needed here"}>
-                We do not ask for a passport or ID number on this site — there is nowhere encrypted
-                to store one. We verify your identity properly when we confirm the booking, over a
-                secure channel and directly with you.
+                {bookingCopy?.noDocumentsBody || "We do not ask for a passport or ID number on this site — there is nowhere encrypted to store one. We verify your identity properly when we confirm the booking, over a secure channel and directly with you."}
               </Alert>
 
               <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -630,7 +625,7 @@ export function BookingFlow({
 
                     <div className="mt-2 flex items-end justify-between border-t border-black pt-4">
                       <span className="font-heading text-[0.95rem] font-extrabold text-black">
-                        Indicative total
+                        {bookingCopy?.indicativeTotalLabel || 'Indicative total'}
                       </span>
                       <span className="font-display text-2xl text-black">
                         {formatNaira(quote.total)}
