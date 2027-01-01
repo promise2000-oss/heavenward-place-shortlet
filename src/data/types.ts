@@ -42,6 +42,9 @@ export interface PaidAddOn {
 }
 
 export interface Property {
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
   id: string;
   slug: string;
   name: string;
@@ -84,6 +87,9 @@ export interface Property {
 }
 
 export interface OpportunityCategory {
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
   id: string;
   slug: OpportunityCategorySlug;
   name: string;
@@ -107,6 +113,9 @@ export type OpportunityIconKey =
   | 'distribution';
 
 export interface Opportunity {
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
   id: string;
   categorySlug: OpportunityCategorySlug;
   slug: string;
@@ -147,6 +156,9 @@ export type OpportunityJourney = 'BUSINESS' | 'INVESTMENT';
  * perpetual high profit or a guaranteed return.
  */
 export interface BusinessOpportunity {
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
   id: string;
   slug: string;
   title: string;
