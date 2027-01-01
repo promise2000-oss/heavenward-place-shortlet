@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
  * `/book/simulated-checkout` — routes deleted long ago — as live pages.
  * `dynamicParams = false` turns them into real 404s.
  */
-export const dynamicParams = false;
+// CMS-managed property slugs may be added after deployment; unknown slugs still call notFound().
 
 export function generateStaticParams() {
   return properties.map((property) => ({ slug: property.slug }));
