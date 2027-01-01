@@ -44,7 +44,7 @@ export default async function BookPage({
 }) {
   const { slug } = await params;
   const cms = await getPublishedCMSContent();
-  const property = cmsRecords<Property>(cms, 'properties', properties).find((item) => item.slug === slug && item.isActive) ?? findPropertyBySlug(slug);
+  const property = cmsRecords<Property>(cms, 'properties', properties).find((item) => item.slug === slug && item.isActive);
   if (!property) notFound();
 
   /*
