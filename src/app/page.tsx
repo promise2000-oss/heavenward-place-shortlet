@@ -18,7 +18,11 @@ import { latestPosts } from '@/data/insights';
 import { BRAND_FAQS } from '@/data/faqs';
 import { FaqSection } from '@/components/aeo/FaqSection';
 import type { PropertyCardData } from '@/components/stay/PropertyCard';
-import { getPublishedCMSContent, findCMSSection } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, findCMSSection, cmsRecords } from '@/lib/cms/public-content';
+import { properties as seedProperties } from '@/data/properties';
+import type { Property } from '@/data/types';
+import type { InsightPost } from '@/data/types';
+import { insightPosts as seedPosts } from '@/data/insights';
 
 export const metadata: Metadata = buildMetadata({
   path: '/',
@@ -47,7 +51,9 @@ export default async function HomePage() {
   const cms = await getPublishedCMSContent();
   const section = (id: string) => findCMSSection(cms, '/', id);
   const heroContent = section('hero');
-  const featured: PropertyCardData[] = featuredProperties(3).map((property) => ({
+  const propertyRecords = cmsRecords<Property>(cms, 'properties', seedProperties).filter((property) => property.isActive);
+  const featuredPropertiesFromCMS = propertyRecords.filter((property) => property.isFeatured).slice(0, 3);
+  const featured: PropertyCardData[] = (featuredPropertiesFromCMS.length ? featuredPropertiesFromCMS : featuredProperties(3)).map((property) => ({
     slug: property.slug,
     name: property.name,
     type: property.type,
@@ -75,7 +81,7 @@ export default async function HomePage() {
     availability: null,
   }));
 
-  const posts = latestPosts(3);
+  const posts = cmsRecords<InsightPost>(cms, 'insights', seedPosts).filter((post) => post.status === 'PUBLISHED').slice(0, 3);
 
   return (
     <>
@@ -90,7 +96,7 @@ export default async function HomePage() {
       {section('faq')?.visible !== false && <FaqSection
         heading={section('faq')?.heading || "Common questions about Heavenward Place"}
         intro={section('faq')?.body || "Direct answers about the brand, accommodation types, Lagos coverage and how enquiries work."}
-        items={BRAND_FAQS}
+        items={cmsRecords(cms, 'faqs', [...BRAND_FAQS.map((item) => ({ ...item, group: 'brand' }))]).filter((item: any) => !item.group || item.group === 'brand')}
         path="/"
       />}
       <InsightsTeaser posts={posts} cms={section('insights')} />
