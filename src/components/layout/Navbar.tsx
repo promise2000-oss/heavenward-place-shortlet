@@ -242,15 +242,15 @@ export function Navbar({ navigation, site }: { navigation?: NavigationItem[]; si
                     Enquire
                   </LinkButton>
                   <a
-                    href={`tel:${SITE.contact.phoneHref}`}
+                    href={`tel:${contact.phoneHref}`}
                     className="inline-flex w-full items-center justify-center gap-2.5 border border-black px-4 py-2.5 font-label text-[11px] uppercase tracking-[0.18em] text-black transition-colors duration-300 hover:bg-black hover:text-white"
                   >
                     <PhoneIcon className="h-3.5 w-3.5" />
-                    {SITE.contact.phone}
+                    {contact.phone}
                   </a>
                 </div>
                 <a
-                  href={WHATSAPP_HREF}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 flex items-center justify-center gap-2 font-label text-[9.5px] tracking-[0.24em] text-black"
