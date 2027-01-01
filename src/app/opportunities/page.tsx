@@ -8,23 +8,17 @@ import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { PROCESS_OPPORTUNITY } from '@/data/site';
 import { currentDisclaimer, areas } from '@/lib/catalog';
 import { Stagger, StaggerItem } from '@/components/motion/Motion';
-import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection, getCMSPageSEO } from '@/lib/cms/public-content';
 import type { Disclaimer } from '@/data/types';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Business & Investment Opportunities',
-  path: '/opportunities',
-  description:
-    'Two separate journeys: curated Investment Opportunities across six categories, and frequently updated Business Opportunities. Each with defined roles and no guaranteed returns.',
-  keywords: [
-    'business opportunities Nigeria',
-    'investment opportunities Lagos',
-    'agro real estate opportunity',
-    'rental income property Nigeria',
-    'joint venture opportunity Nigeria',
-    'opportunity discovery platform',
-  ],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedCMSContent();
+  const seo = getCMSPageSEO(cms, '/opportunities', {
+    title: 'Business & Investment Opportunities',
+    description: 'Explore selected business and investment opportunities introduced by Heavenward Place with clear roles, terms and risk information.',
+  });
+  return buildMetadata({ ...seo, path: '/opportunities' });
+}
 
 export const dynamic = 'force-dynamic';
 
