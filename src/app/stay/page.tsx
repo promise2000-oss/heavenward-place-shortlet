@@ -8,6 +8,9 @@ import type { PropertyCardData } from '@/components/stay/PropertyCard';
 import { CONCIERGE_SERVICES } from '@/data/types';
 import { accommodationFaqs } from '@/data/faqs';
 import { FaqSection } from '@/components/aeo/FaqSection';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { properties as seedProperties } from '@/data/properties';
+import type { Property } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Luxury Shortlet & Serviced Apartments in Lagos',
@@ -25,6 +28,8 @@ export const metadata: Metadata = buildMetadata({
     'long stay accommodation Lagos',
   ],
 });
+
+export const dynamic = 'force-dynamic';
 
 export default async function StayPage({
   searchParams,
@@ -58,7 +63,8 @@ export default async function StayPage({
 
   // Server-render the default (Hospitality) view so the page is indexable and
   // fast; the client then applies filters against the live API.
-  const all = listProperties();
+  const cms = await getPublishedCMSContent();
+  const all = cmsRecords<Property>(cms, 'properties', seedProperties).filter((property) => property.isActive);
   const initial: PropertyCardData[] = all.slice(0, 9).map((property) => ({
     slug: property.slug,
     name: property.name,
@@ -86,7 +92,12 @@ export default async function StayPage({
     availability: null,
   }));
 
-  const bounds = publishedPriceBounds();
+  const prices = all.map((property) => property.baseNightlyPrice);
+  const bounds = prices.length ? { min: Math.min(...prices), max: Math.max(...prices) } : publishedPriceBounds();
+  const areaOptions = [...new Set(all.map((property) => property.area))].sort();
+  const typeOptions = [...new Set(all.map((property) => property.type))].sort();
+  const amenityOptions = [...new Set(all.flatMap((property) => property.amenities))].sort();
+  const services = cmsRecords(cms, 'conciergeServices', CONCIERGE_SERVICES);
 
   return (
     <>
@@ -114,7 +125,7 @@ export default async function StayPage({
           <div className="mt-16 border-t border-slate-200 pt-10">
             <p className="eyebrow text-black">— Included with your stay</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {CONCIERGE_SERVICES.map((service) => (
+              {services.map((service: any) => (
                 <div key={service.key} className="border border-slate-200 bg-white p-5">
                   <h3 className="font-heading text-[0.95rem] font-extrabold text-black">
                     {service.name}
