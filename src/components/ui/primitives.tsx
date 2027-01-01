@@ -113,12 +113,14 @@ export function Section({
   tone = 'white',
   id,
   label,
+  style,
 }: {
   children: ReactNode;
   className?: string;
   tone?: 'white' | 'cream' | 'cream-soft' | 'black' | 'soft';
   id?: string;
   label?: string;
+  style?: React.CSSProperties;
 }) {
   const toneClass =
     tone === 'cream'
@@ -134,7 +136,8 @@ export function Section({
     <section
       id={id}
       aria-label={label}
-      className={`relative py-16 sm:py-20 lg:py-24 ${toneClass} ${className}`}\n      style={style}
+      className={`relative py-16 sm:py-20 lg:py-24 ${toneClass} ${className}`}
+      style={style}
     >
       {children}
     </section>
