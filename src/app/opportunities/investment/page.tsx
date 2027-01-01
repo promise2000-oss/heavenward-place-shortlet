@@ -6,7 +6,7 @@ import { InterestForm } from '@/components/opportunities/InterestForm';
 import { InvestmentContent } from '@/components/opportunities/InvestmentContent';
 import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { currentDisclaimer, areas } from '@/lib/catalog';
-import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import { getPublishedCMSContent, cmsRecords, findCMSSection } from '@/lib/cms/public-content';
 import { opportunityCategories as seedCategories, opportunities as seedOpportunities } from '@/data/opportunities';
 import type { Opportunity, OpportunityCategory, Disclaimer } from '@/data/types';
 
@@ -31,6 +31,10 @@ export default async function InvestmentJourneyPage() {
   const categoryItems = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', seedCategories);
   const opportunityItems = cmsRecords<Opportunity>(cms, 'opportunities', seedOpportunities);
   const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
+  const introSection = findCMSSection(cms, '/opportunities/investment', 'investment-intro');
+  const listingSection = findCMSSection(cms, '/opportunities/investment', 'investment-listings');
+  const opportunityListSection = findCMSSection(cms, '/opportunities/investment', 'investment-offers');
+  const interestSection = findCMSSection(cms, '/opportunities/investment', 'investment-interest');
 
   return (
     <>
@@ -54,16 +58,16 @@ export default async function InvestmentJourneyPage() {
       </PageHeader>
 
       <DisclaimerGate disclaimer={disclaimer} storageKey="investment">
-        <InvestmentContent categoryItems={categoryItems} opportunityItems={opportunityItems} />
+        <InvestmentContent categoryItems={categoryItems} opportunityItems={opportunityItems} introSection={introSection} listingSection={listingSection} opportunityListSection={opportunityListSection} />
 
         {/* Interest form — inherits the INVESTMENT category (PRD §3) */}
-        <Section tone="white" id="interest">
+        {interestSection?.visible !== false && <Section tone="white" id="interest" style={{ backgroundColor: interestSection?.backgroundColor || undefined, backgroundImage: interestSection?.backgroundImage ? `url("${interestSection.backgroundImage}")` : undefined, backgroundSize: "cover" }}>
           <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5 xl:col-span-4">
               <SectionHeading
-                eyebrow="Register Your Interest"
-                title="Start a conversation"
-                intro="One short form. A representative reviews your interest and responds personally. Because you opened this from the Investment journey, your enquiry is already classified as an Investment Opportunity — there is nothing extra to choose."
+                eyebrow={interestSection?.eyebrow || "Register Your Interest"}
+                title={interestSection?.heading || "Start a conversation"}
+                intro={interestSection?.body || "One short form. A representative reviews your interest and responds personally. Because you opened this from the Investment journey, your enquiry is already classified as an Investment Opportunity."}
               />
               <div className="mt-9 border-l-[3px] border-black bg-cream p-6">
                 <p className="font-label text-[9.5px] tracking-[0.24em] text-[#e08600]">BEFORE YOU SUBMIT</p>
@@ -80,7 +84,7 @@ export default async function InvestmentJourneyPage() {
               <InterestForm disclaimerVersion={disclaimer.version} journey="INVESTMENT" stayAreas={areas} />
             </div>
           </Container>
-        </Section>
+        </Section>}
       </DisclaimerGate>
     </>
   );
