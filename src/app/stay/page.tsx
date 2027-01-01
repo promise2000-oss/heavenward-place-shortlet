@@ -3,7 +3,7 @@ import { buildMetadata } from '@/lib/seo';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { StayBrowser } from '@/components/stay/StayBrowser';
 import { displayNightly, indicativeWeeklyTotals } from '@/lib/pricing';
-import { listProperties, publishedPriceBounds, areas, propertyTypes, allAmenities } from '@/lib/catalog';
+import { publishedPriceBounds } from '@/lib/catalog';
 import type { PropertyCardData } from '@/components/stay/PropertyCard';
 import { CONCIERGE_SERVICES } from '@/data/types';
 import { accommodationFaqs } from '@/data/faqs';
