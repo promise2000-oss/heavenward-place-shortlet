@@ -8,6 +8,8 @@ import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { PROCESS_OPPORTUNITY } from '@/data/site';
 import { currentDisclaimer, areas } from '@/lib/catalog';
 import { Stagger, StaggerItem } from '@/components/motion/Motion';
+import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
+import type { Disclaimer } from '@/data/types';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Business & Investment Opportunities',
@@ -24,8 +26,11 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export default function OpportunitiesPage() {
-  const disclaimer = currentDisclaimer();
+export const dynamic = 'force-dynamic';
+
+export default async function OpportunitiesPage() {
+  const cms = await getPublishedCMSContent();
+  const disclaimer = cmsRecords<Disclaimer>(cms, 'opportunityDisclaimer', [currentDisclaimer()])[0] ?? currentDisclaimer();
 
   return (
     <>
