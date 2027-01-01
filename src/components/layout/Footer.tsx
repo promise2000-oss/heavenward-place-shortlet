@@ -8,12 +8,13 @@ import { ArrowRight } from '@/components/ui/primitives';
 type FooterSite = { name?: string; tagline?: string; description?: string; contact?: { phone?: string; phoneHref?: string; email?: string; whatsapp?: string; address?: string; hours?: string }; social?: Array<{ label: string; href: string; visible?: boolean }> };
 type FooterLink = { label: string; href: string; visible?: boolean };
 type FooterCMS = { tagline?: string; description?: string; copyright?: string; backgroundColor?: string; backgroundImage?: string; links?: FooterLink[] };
-export function Footer({ content, site }: { content?: FooterCMS; site?: FooterSite }) {
+export function Footer({ content, site, legalDocuments }: { content?: FooterCMS; site?: FooterSite; legalDocuments?: Array<{ slug: string; title: string }> }) {
   const year = new Date().getFullYear();
   const footerLinks = content?.links?.filter((item) => item.visible !== false) ?? NAV;
   const tagline = content?.tagline ?? site?.tagline ?? SITE.tagline;
   const contact = { ...SITE.contact, ...(site?.contact ?? {}) };
   const social = site?.social?.filter((item) => item.visible !== false) ?? SITE.social;
+  const legalLinks = legalDocuments ?? legalNav;
   const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hello Heavenward Place, I would like to enquire about accommodation.')}`;
   const description = content?.description ?? site?.description ?? 'A corporate housing and lifestyle solutions company providing secure, comfortable and premium accommodation — and a trusted gateway to selected business and investment opportunities.';
 
@@ -94,7 +95,7 @@ export function Footer({ content, site }: { content?: FooterCMS; site?: FooterSi
         <nav aria-label="Footer — legal" className="lg:col-span-2">
           <h2 className="font-label text-[10px] tracking-[0.32em] text-[#FF9800]">LEGAL</h2>
           <ul className="mt-6 flex flex-col gap-3.5">
-            {legalNav.map((item) => (
+            {legalLinks.map((item) => (
               <li key={item.slug}>
                 <Link
                   href={`/legal/${item.slug}`}
