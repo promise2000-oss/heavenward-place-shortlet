@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 import { Container, Section, SectionHeading, Badge } from '@/components/ui/primitives';
 import { Reveal, Stagger, StaggerItem, Parallax } from '@/components/motion/Motion';
-import { BUSINESS_SERVICES } from '@/data/site';
 import { OPPORTUNITY_ICONS } from '@/components/ui/icons';
 import { opportunityCategories } from '@/data/opportunities';
 import Image from 'next/image';
@@ -46,6 +45,9 @@ export default async function AboutPage() {
   const mission = section('about-mission');
   const philosophy = section('about-philosophy');
   const audience = section('about-audience');
+  const hospitality = section('hospitality-services');
+  const concept = section('opportunity-concept');
+  const trust = section('trust');
   const categories = cmsRecords<OpportunityCategory>(cms, 'opportunityCategories', opportunityCategories);
   const philosophyItems = cmsRecords(cms, 'aboutPhilosophy', ABOUT_PHILOSOPHY);
   const audienceItems = cmsRecords(cms, 'audiences', ABOUT_AUDIENCES.map((description) => ({ description })));
@@ -161,10 +163,10 @@ export default async function AboutPage() {
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading
-              eyebrow="What We Do"
-              title="Hospitality services"
+              eyebrow={hospitality?.eyebrow || "What We Do"}
+              title={hospitality?.heading || "Hospitality services"}
               display
-              intro="Our primary offering: secure, comfortable and premium shortlet accommodation, purpose-built for corporate clients, business travellers, expatriates and individuals."
+              intro={hospitality?.body || "Our primary offering: secure, comfortable and premium shortlet accommodation, purpose-built for corporate clients, business travellers, expatriates and individuals."}
             />
             <Stagger className="mt-10 flex flex-col gap-5" stagger={0.08}>
               {hospitalityServices.map((service: any) => (
@@ -226,9 +228,9 @@ export default async function AboutPage() {
       {concept?.visible !== false && <Section tone="cream-soft" style={{ backgroundColor: concept?.backgroundColor || undefined, backgroundImage: concept?.backgroundImage ? `url("${concept?.backgroundImage}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <Container>
           <SectionHeading
-            eyebrow="The Concept"
-            title="Business & Investment Opportunities"
-            intro="A curated opportunity-discovery service, presented with clarity about both what it is and what it is not."
+            eyebrow={concept?.eyebrow || "The Concept"}
+            title={concept?.heading || "Business & Investment Opportunities"}
+            intro={concept?.body || "A curated opportunity-discovery service, presented with clarity about both what it is and what it is not."}
             align="center"
           />
 
@@ -320,9 +322,9 @@ export default async function AboutPage() {
         <Container className="relative">
           <SectionHeading
             tone="light"
-            eyebrow="Trust & Professionalism"
+            eyebrow={trust?.eyebrow || "Trust & Professionalism"}
             lead
-            title="Where trust is enforced, not promised"
+            title={trust?.heading || "Where trust is enforced, not promised"}
             align="center"
           />
           <div className="mx-auto mt-14 grid max-w-4xl gap-5 sm:grid-cols-2">
