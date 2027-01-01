@@ -36,6 +36,7 @@ export default async function BusinessJourneyPage() {
   return (
     <>
       <PageHeader
+        cmsSlug="/opportunities/business"
         eyebrow="Business Opportunities"
         title="Openings we add and update as they arise."
         intro="This is the Business journey. Here the customer and Heavenward Place’s business associates facilitate the business together, each performing a different role — and Heavenward Place has a defined role in every listing. No business is promised to generate high profits indefinitely, and no return is guaranteed. Detailed terms are agreed privately."
