@@ -155,8 +155,9 @@ export function FeaturedApartments({ properties, cms }: { properties: PropertyCa
    4 · WHY HEAVENWARD PLACE
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function WhyHeavenward({ cms }: { cms?: PublicCMSSection } = {}) {
+export function WhyHeavenward({ cms, points }: { cms?: PublicCMSSection; points?: ReadonlyArray<{ title: string; description: string }> } = {}) {
   if (cms?.visible === false) return null;
+  const visiblePoints = points ?? WHY_POINTS;
   return (
     <Section tone="black" id="why" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="grid-texture-dark absolute inset-0 opacity-70" aria-hidden="true" />
@@ -171,7 +172,7 @@ export function WhyHeavenward({ cms }: { cms?: PublicCMSSection } = {}) {
         <div className="mt-16">
           <DrawRule />
           <Stagger className="grid sm:grid-cols-2 lg:grid-cols-5" stagger={0.08}>
-            {WHY_POINTS.map((point, index) => (
+            {visiblePoints.map((point, index) => (
               <StaggerItem key={point.title}>
                 <div className="flex h-full flex-col border-b border-white/12 py-9 pr-6 lg:border-b-0 lg:border-r lg:pr-7 lg:last:border-r-0">
                   <span className="font-display text-5xl text-[#FF9800]">
@@ -197,8 +198,9 @@ export function WhyHeavenward({ cms }: { cms?: PublicCMSSection } = {}) {
    5–6 · BUSINESS & INVESTMENT OVERVIEW + CATEGORIES
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function OpportunityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
+export function OpportunityOverview({ cms, categoryItems }: { cms?: PublicCMSSection; categoryItems?: typeof opportunityCategories } = {}) {
   if (cms?.visible === false) return null;
+  const categories = categoryItems ?? opportunityCategories;
   return (
     <Section tone="white" id="opportunities" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -284,8 +286,10 @@ export function OpportunityOverview({ cms }: { cms?: PublicCMSSection } = {}) {
    7 · HOW IT WORKS
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function HowItWorks({ cms }: { cms?: PublicCMSSection } = {}) {
+export function HowItWorks({ cms, hospitalitySteps, opportunitySteps }: { cms?: PublicCMSSection; hospitalitySteps?: ReadonlyArray<{ title: string; description: string }>; opportunitySteps?: ReadonlyArray<{ title: string; description: string }> } = {}) {
   if (cms?.visible === false) return null;
+  const hospitalityJourney = hospitalitySteps ?? PROCESS_HOSPITALITY;
+  const opportunityJourney = opportunitySteps ?? PROCESS_OPPORTUNITY;
   return (
     <Section tone="cream" id="how-it-works" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container>
@@ -303,7 +307,7 @@ export function HowItWorks({ cms }: { cms?: PublicCMSSection } = {}) {
             eyebrow="Journey One"
             title="Hospitality"
             subtitle="Stay in comfort & luxury"
-            steps={PROCESS_HOSPITALITY}
+            steps={hospitalityJourney}
             cta={{ href: '/stay', label: 'Book your stay' }}
           />
           <TrackCard
@@ -311,7 +315,7 @@ export function HowItWorks({ cms }: { cms?: PublicCMSSection } = {}) {
             eyebrow="Journey Two"
             title="Business & Investment"
             subtitle="Explore opportunities & experience premium hospitality"
-            steps={PROCESS_OPPORTUNITY}
+            steps={opportunityJourney}
             cta={{ href: '/opportunities', label: 'Register your interest' }}
           />
         </div>
@@ -409,8 +413,9 @@ function TrackCard({
    8 · TRUST & DISCLAIMER
    ═════════════════════════════════════════════════════════════════════════════ */
 
-export function TrustSection({ cms }: { cms?: PublicCMSSection } = {}) {
+export function TrustSection({ cms, points }: { cms?: PublicCMSSection; points?: ReadonlyArray<{ title: string; description: string }> } = {}) {
   if (cms?.visible === false) return null;
+  const visiblePoints = points ?? TRUST_POINTS;
   return (
     <Section tone="white" id="trust" style={{ backgroundColor: cms?.backgroundColor || undefined, backgroundImage: (cms?.backgroundImage || cms?.imageUrl) ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${cms?.backgroundImage || cms?.imageUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <Container>
@@ -422,7 +427,7 @@ export function TrustSection({ cms }: { cms?: PublicCMSSection } = {}) {
         />
 
         <Stagger className="mt-14 grid gap-px bg-slate-200 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
-          {TRUST_POINTS.map((point) => (
+          {visiblePoints.map((point) => (
             <StaggerItem key={point.title} y={12}>
               <div className="h-full bg-white p-7">
                 <span className="block h-[3px] w-10 bg-[#FF9800]" aria-hidden="true" />
