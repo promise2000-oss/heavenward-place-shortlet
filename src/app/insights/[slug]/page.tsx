@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { buildMetadata, articleJsonLd, breadcrumbJsonLd } from '@/lib/seo';
-import { getPost, insightPosts, insightCategories } from '@/data/insights';
+import { insightPosts, insightCategories } from '@/data/insights';
 import { getPublishedCMSContent, cmsRecords } from '@/lib/cms/public-content';
 import type { InsightPost } from '@/data/types';
 import { formatDate } from '@/lib/dates';
